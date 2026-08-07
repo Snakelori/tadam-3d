@@ -3,2298 +3,439 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tadam-3D</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <title>TADAM-3D — L'Art de Créer l'Utile</title>
+  <meta name="description" content="TADAM-3D, créations en impression 3D nées d'une passion tech et d'un défi de bureau. Boutique bientôt disponible.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
-      --bg:#f0f2f5; --bg2:#ffffff; --bg3:#e8eaed; --border:#d0d4da;
-      --accent:#1a6bff; --accent2:#0050e6; --text:#1a1d23; --text2:#555e6e; --text3:#8a94a6;
-      --teal:#00a882; --amber:#b06000; --red:#e03030; --radius:10px;
-      --font-mono:'Space Mono',monospace; --font-sans:'DM Sans',sans-serif;
+      --dark: #080c14;
+      --dark2: #0f1520;
+      --teal: #00d4aa;
+      --teal2: #00a887;
+      --blue: #1a6bff;
+      --insta: #e1306c;
+      --etsy: #f56400;
+      --text: #f0f4ff;
+      --text2: #8a9bbf;
+      --font: 'Space Grotesk', sans-serif;
+      --mono: 'Space Mono', monospace;
     }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;min-height:100vh;}
 
-    /* LOGIN */
-    #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;}
-    .login-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:400px;box-shadow:0 4px 24px rgba(0,0,0,0.08);}
-    .login-logo{height:120px;width:auto;display:block;margin:0 auto 16px;}
-    .login-subtitle{color:var(--text3);font-size:13px;margin-bottom:32px;font-family:var(--font-mono);}
-    .login-error{background:#fdecea;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;display:none;}
-    .login-error.show{display:block;}
+    html { scroll-behavior: smooth; }
 
-    /* HEADER */
-    header{border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;background:var(--bg2);box-shadow:0 1px 4px rgba(0,0,0,0.06);}
-    .logo{height:44px;width:auto;display:block;}
-    .header-right{display:flex;align-items:center;gap:16px;}
-    .header-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);font-family:var(--font-mono);}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--text3);}
-    .dot.online{background:var(--teal);box-shadow:0 0 6px var(--teal);}
-    .user-info{font-family:var(--font-mono);font-size:11px;color:var(--text3);}
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-    /* NAV */
-    nav{border-bottom:1px solid var(--border);padding:0 24px;display:flex;background:var(--bg2);}
-    .nav-btn{font-family:var(--font-mono);font-size:13px;font-weight:700;padding:14px 20px;border:none;background:none;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:0.3px;}
-    .nav-btn:hover{color:var(--text);}
-    .nav-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+    /* ── ANIMATED BACKGROUND ── */
+    .bg-anim {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .bg-anim::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,170,0.12) 0%, transparent 70%);
+      top: -200px; left: -200px;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .bg-anim::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,107,255,0.1) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(120px, 80px) scale(1.2); } }
+    @keyframes drift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-100px, -60px) scale(1.15); } }
 
-    /* MAIN */
-    main{padding:24px;max-width:1200px;margin:0 auto;}
-    .page{display:none;}
-    .page.active{display:block;}
-    #app-screen{display:none;}
+    .grid-lines {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,212,170,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,170,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
 
-    /* SECTION */
-    .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
-    .section-title{font-family:var(--font-mono);font-size:14px;color:var(--text);letter-spacing:0.3px;font-weight:700;}
-    .count-badge{font-family:var(--font-mono);font-size:11px;background:var(--bg3);border:1px solid var(--border);padding:3px 10px;border-radius:20px;color:var(--text2);}
+    /* ── LAYOUT ── */
+    .wrapper { position: relative; z-index: 1; }
 
-    /* BTN */
-    .btn{font-family:var(--font-mono);font-size:12px;font-weight:700;padding:10px 18px;border-radius:var(--radius);cursor:pointer;border:none;transition:all .15s;letter-spacing:0.3px;display:inline-flex;align-items:center;gap:7px;}
-    .btn-primary{background:var(--accent);color:#fff;}
-    .btn-primary:hover{background:var(--accent2);transform:translateY(-1px);}
-    .btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border);}
-    .btn-ghost:hover{border-color:var(--text3);}
-    .btn-danger{background:transparent;color:var(--red);border:1px solid var(--red);}
-    .btn-danger:hover{background:var(--red);color:#fff;}
-    .btn-warning{background:transparent;color:var(--amber);border:1px solid var(--amber);}
-    .btn-warning:hover{background:var(--amber);color:#fff;}
-    .btn-sm{padding:6px 12px;font-size:11px;}
-    .btn-logout{background:transparent;color:var(--text3);border:1px solid var(--border);font-size:11px;padding:6px 12px;}
-    .btn-logout:hover{color:var(--red);border-color:var(--red);}
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
 
-    /* STATS */
-    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:28px;}
-    .stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
-    .stat-label{font-family:var(--font-mono);font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
-    .stat-value{font-family:var(--font-mono);font-size:22px;font-weight:700;}
-    .stat-value.teal{color:var(--teal);}
-    .stat-value.amber{color:var(--amber);}
-    .stat-value.accent{color:var(--accent);}
+    .logo-wrap {
+      animation: float 6s ease-in-out infinite;
+      margin-bottom: 32px;
+    }
+    .logo-wrap img {
+      width: 200px; max-width: 60vw;
+      filter: drop-shadow(0 0 30px rgba(0,212,170,0.4));
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
 
-    /* TABLE */
-    .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg2);box-shadow:0 1px 4px rgba(0,0,0,0.04);}
-    table{width:100%;border-collapse:collapse;}
-    thead{background:var(--bg3);}
-    th{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;padding:12px 16px;text-align:left;white-space:nowrap;}
-    td{padding:13px 16px;border-top:1px solid var(--border);font-size:14px;vertical-align:middle;}
-    tr:hover td{background:#f5f7fa;}
-    .empty-row td{text-align:center;color:var(--text3);font-family:var(--font-mono);font-size:12px;padding:40px;}
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,212,170,0.12);
+      border: 1px solid rgba(0,212,170,0.35);
+      color: var(--teal);
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 7px 18px; border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,170,0.5); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,212,170,0); }
+    }
 
-    /* BADGES */
-    .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-family:var(--font-mono);font-size:11px;font-weight:700;}
-    .badge-pla{background:#e6f7f2;color:#0a7a5a;}
-    .badge-petg{background:#e6f0fb;color:#1a6bff;}
-    .badge-abs{background:#fdecea;color:var(--red);}
-    .badge-tpu{background:#fef3e2;color:var(--amber);}
-    .badge-other{background:var(--bg3);color:var(--text2);}
-    .badge-yes{background:#e6f7f2;color:#0a7a5a;}
-    .badge-no{background:var(--bg3);color:var(--text3);}
-    .color-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,0.15);vertical-align:middle;margin-right:7px;}
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 30%, var(--teal) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-    /* MODAL */
-    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;}
-    .modal-overlay.open{opacity:1;pointer-events:all;}
-    .modal{background:var(--bg2);border:1px solid var(--border);border-radius:14px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:28px;transform:translateY(20px);transition:transform .2s;box-shadow:0 8px 40px rgba(0,0,0,0.12);}
-    .modal-overlay.open .modal{transform:translateY(0);}
-    .modal-title{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:24px;letter-spacing:0.5px;}
+    .hero p.tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text2);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
 
-    /* FORM */
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-    .form-group{display:flex;flex-direction:column;gap:6px;}
-    .form-group.full{grid-column:1/-1;}
-    label{font-family:var(--font-mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
-    input,select,textarea{background:#fff;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 13px;font-family:var(--font-sans);font-size:14px;transition:border-color .15s;outline:none;}
-    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,107,255,0.1);}
-    input::placeholder{color:var(--text3);}
-    select option{background:#fff;color:var(--text);}
-    .calc-field{background:#e8f5f0;border-color:#a0dcc8;color:#0a7a5a;font-family:var(--font-mono);font-size:13px;}
-    .form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;}
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      justify-content: center;
+    }
 
-    /* SETTINGS */
-    .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
-    .settings-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
-    .settings-card-title{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-    .list-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;margin-bottom:6px;background:var(--bg3);}
-    .list-item:last-child{margin-bottom:0;}
-    .list-item-name{font-size:14px;font-weight:500;}
-    .list-item-actions{display:flex;gap:6px;}
-    .add-item-row{display:flex;gap:8px;margin-top:12px;}
-    .add-item-row input{flex:1;}
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-family: var(--font); font-size: 1rem; font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+    .btn-insta {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(225,48,108,0.35);
+    }
+    .btn-insta:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(225,48,108,0.5); }
 
-    /* LOADING */
-    .loading{text-align:center;padding:40px;color:var(--text3);font-family:var(--font-mono);font-size:12px;}
-    .spinner{display:inline-block;width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;margin-right:10px;vertical-align:middle;}
-    @keyframes spin{to{transform:rotate(360deg);}}
+    .btn-etsy {
+      background: var(--etsy);
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(245,100,0,0.35);
+    }
+    .btn-etsy:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(245,100,0,0.5); }
 
-    /* TOAST */
-    .toast{position:fixed;bottom:24px;right:24px;z-index:300;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 20px;font-family:var(--font-mono);font-size:12px;transform:translateY(80px);opacity:0;transition:all .3s;box-shadow:0 4px 16px rgba(0,0,0,0.1);}
-    .toast.show{transform:translateY(0);opacity:1;}
-    .toast.success{border-color:var(--teal);color:var(--teal);}
-    .toast.error{border-color:var(--red);color:var(--red);}
+    .scroll-hint {
+      margin-top: 64px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text2); font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+      animation: fadeUp 2s 1.5s ease both;
+    }
+    .scroll-arrow { font-size: 22px; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
-    /* EDIT INLINE */
-    .edit-input{padding:5px 8px;font-size:13px;border-radius:6px;border:1px solid var(--accent);background:#fff;color:var(--text);width:140px;}
+    /* ── STORY ── */
+    .story {
+      padding: 100px 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
 
-    /* SOUS-ONGLETS */
-    .subnav{display:flex;border-bottom:2px solid var(--border);margin-bottom:24px;gap:0;overflow-x:auto;}
-    .subnav-btn{font-family:var(--font-mono);font-size:12px;font-weight:700;padding:10px 18px;border:none;background:none;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;}
-    .subnav-btn:hover{color:var(--text);}
-    .subnav-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
-    .subpage{display:none;}
-    .subpage.active{display:block;}
+    .section-label {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
 
-    /* CALCUL PRIX */
-    .calc-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
-    .calc-section-title{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
-    .result-field{background:#e8f5f0;border:1px solid #a0dcc8;color:#0a7a5a;font-family:var(--font-mono);font-size:13px;font-weight:700;}
-    .result-highlight{background:#1a6bff;color:#fff;border-radius:var(--radius);padding:14px 18px;font-family:var(--font-mono);font-size:14px;font-weight:700;margin-top:6px;}
+    .story h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 48px;
+    }
 
-    /* FORM SECTION TITLE */
-    .form-section-title{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin:16px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+    .story-blocks {
+      display: flex; flex-direction: column; gap: 40px;
+    }
 
-    /* IMPORT */
-    .import-drop{border:2px dashed var(--border);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:border-color .2s;background:var(--bg);}
-    .import-drop:hover,.import-drop.dragover{border-color:var(--accent);background:#f0f5ff;}
-    .import-drop input[type=file]{display:none;}
-    .import-drop-icon{font-size:32px;margin-bottom:8px;}
-    .import-drop-label{font-family:var(--font-mono);font-size:12px;color:var(--text2);}
-    .import-drop-sub{font-size:11px;color:var(--text3);margin-top:4px;}
-    .import-preview-wrap{max-height:220px;overflow-y:auto;border-radius:var(--radius);border:1px solid var(--border);margin-top:12px;}
-    .import-preview-wrap table{font-size:12px;}
-    .import-preview-wrap td,.import-preview-wrap th{padding:8px 12px;}
-    .import-dup-row{background:#fef3e2;}
-    .import-info{font-family:var(--font-mono);font-size:12px;color:var(--text2);margin-bottom:8px;}
-    .dup-box{background:#fef3e2;border:1px solid var(--amber);border-radius:8px;padding:12px 16px;margin-top:12px;}
-    .dup-box strong{color:var(--amber);}
-    .dup-actions{display:flex;gap:10px;margin-top:10px;}
-    .btn-dup-active-ignore{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;}
-    .btn-dup-active-overwrite{background:var(--amber)!important;color:#fff!important;border-color:var(--amber)!important;}
+    .story-block {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
 
-    @media(max-width:600px){
-      main{padding:16px;}
-      .form-grid{grid-template-columns:1fr;}
-      .stats-row{grid-template-columns:1fr 1fr;}
-      header{padding:0 16px;}
-      nav{padding:0 12px;overflow-x:auto;}
-      .nav-btn{padding:12px 14px;}
-      .settings-grid{grid-template-columns:1fr;}
+    .story-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(0,212,170,0.1);
+      border: 1px solid rgba(0,212,170,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .story-block p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #c8d4ee;
+    }
+
+    .story-block strong { color: var(--text); }
+
+    .quote-block {
+      margin: 48px 0;
+      padding: 28px 32px;
+      border-left: 3px solid var(--teal);
+      background: rgba(0,212,170,0.06);
+      border-radius: 0 12px 12px 0;
+    }
+    .quote-block p {
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .quote-block cite {
+      display: block; margin-top: 12px;
+      font-family: var(--mono); font-size: 12px;
+      color: var(--text2); font-style: normal;
+    }
+
+    /* ── COMING SOON ── */
+    .soon {
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .soon-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(26,107,255,0.08));
+      border: 1px solid rgba(0,212,170,0.2);
+      border-radius: 24px;
+      padding: 56px 40px;
+    }
+    .soon h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .soon p {
+      color: var(--text2);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .soon-features {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center;
+    }
+    .soon-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text2);
+      font-family: var(--mono); font-size: 12px;
+      padding: 8px 16px; border-radius: 100px;
+    }
+
+    /* ── SOCIAL SECTION ── */
+    .social {
+      padding: 80px 24px 120px;
+      text-align: center;
+    }
+    .social h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .social p {
+      color: var(--text2); font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+    .social-btns {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      justify-content: center;
+    }
+    .btn-lg {
+      padding: 20px 48px;
+      font-size: 1.1rem;
+      border-radius: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer p {
+      font-family: var(--mono); font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 8px;
+    }
+    footer a.app-link {
+      font-family: var(--mono); font-size: 11px;
+      color: rgba(255,255,255,0.15);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    footer a.app-link:hover { color: rgba(255,255,255,0.4); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      max-width: 800px; margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,212,170,0.3), transparent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .story-block { grid-template-columns: 1fr; }
+      .story-icon { width: 40px; height: 40px; font-size: 18px; }
+      .soon-inner { padding: 36px 24px; }
+      .btn-lg { padding: 16px 32px; font-size: 1rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-box">
-    <img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="login-logo">
-    <div class="login-subtitle">Accès sécurisé — connectez-vous</div>
-    <div class="login-error" id="login-error"></div>
-    <form onsubmit="doLogin(event)">
-      <div class="form-group" style="margin-bottom:14px">
-        <label>Email</label>
-        <input type="email" id="login-email" placeholder="votre@email.fr" required>
-      </div>
-      <div class="form-group" style="margin-bottom:24px">
-        <label>Mot de passe</label>
-        <input type="password" id="login-password" placeholder="••••••••" required>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="btn-login">Connexion</button>
-    </form>
-  </div>
-</div>
+<div class="bg-anim"></div>
+<div class="grid-lines"></div>
 
-<!-- APP -->
-<div id="app-screen">
-  <header>
-    <img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo">
-    <div class="header-right">
-      <div class="header-status"><div class="dot" id="status-dot"></div><span id="status-text">Connecté</span></div>
-      <span class="user-info" id="user-email"></span>
-      <button class="btn btn-logout" onclick="doLogout()">Déconnexion</button>
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="logo-wrap">
+      <img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D">
     </div>
-  </header>
-  <nav>
-    <button class="nav-btn active" onclick="showPage('filaments',event)">🧵 Filaments</button>
-    <button class="nav-btn" onclick="showPage('accessoires',event)">🛒 Accessoires</button>
-    <button class="nav-btn" onclick="showPage('parametres',event)">⚙️ Paramètres</button>
-    <button class="nav-btn" onclick="showPage('objets',event)">🛍️ Objets à vendre</button>
-    <button class="nav-btn" onclick="showPage('importexport',event)">📤 Import / Export</button>
-  </nav>
-  <main>
-
-    <!-- FILAMENTS -->
-    <div class="page active" id="page-filaments">
-      <div class="stats-row">
-        <div class="stat-card"><div class="stat-label">Bobines en stock</div><div class="stat-value accent" id="stat-total">—</div></div>
-        <div class="stat-card"><div class="stat-label">Valeur totale</div><div class="stat-value teal" id="stat-valeur">—</div></div>
-        <div class="stat-card"><div class="stat-label">Matières différentes</div><div class="stat-value amber" id="stat-matieres">—</div></div>
-        <div class="stat-card"><div class="stat-label">Bobines entamées</div><div class="stat-value" id="stat-entamees">—</div></div>
-      </div>
-      <div class="section-header">
-        <div style="display:flex;align-items:center;gap:12px">
-          <span class="section-title">Stock filaments</span>
-          <span class="count-badge" id="count-filaments">0</span>
-        </div>
-        <button class="btn btn-primary" onclick="openAddFilament()">+ Ajouter</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID Bobine</th><th>Marque</th><th>Couleur</th><th>Matière</th><th>Poids (g)</th><th>Prix (€)</th><th>€/g</th><th>Qté</th><th>Entamé</th><th>Fournisseur</th><th></th></tr></thead>
-          <tbody id="tbody-filaments"><tr class="empty-row"><td colspan="11"><span class="spinner"></span>Chargement...</td></tr></tbody>
-        </table>
-      </div>
+    <div class="badge"><span class="badge-dot"></span>Nouveau contenu bientôt</div>
+    <h1>L'Art de<br>Créer l'Utile</h1>
+    <p class="tagline">Des créations en impression 3D pensées pour réinventer les objets du quotidien — nées d'une passion tech et d'un défi de bureau.</p>
+    <div class="hero-ctas">
+      <a href="https://www.instagram.com/tadam3d/" target="_blank" rel="noopener" class="btn btn-insta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.etsy.com/fr/shop/Tadam3D" target="_blank" rel="noopener" class="btn btn-etsy">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.104 4.034c0-.896.16-1.04 1.6-1.28l.512-.064V2h-6.56v.69l.512.064c1.44.24 1.6.384 1.6 1.28v14.208c0 .96-.16 1.04-1.664 1.28l-.448.064V20h6.56v-.69l-.512-.064c-1.44-.24-1.6-.32-1.6-1.28V4.034zm5.504 7.52c1.44 0 2.176-.8 2.496-2.624h.72v6.08h-.72c-.32-1.888-1.056-2.688-2.496-2.688H13.2v3.776c0 1.408.48 1.76 2.496 1.76 2.912 0 4.032-1.024 4.8-3.872l.64.16-.448 4.672H8.48v-.69l.512-.064c1.44-.24 1.6-.384 1.6-1.28V4.034c0-.896-.16-1.04-1.6-1.28l-.512-.064V2h12.352l.32 4.16-.64.128C19.744 3.84 18.72 2.88 16.128 2.88c-2.016 0-2.496.352-2.496 1.76v5.504l1.976-.59z"/></svg>
+        Boutique Etsy
+      </a>
     </div>
-
-    <!-- ACCESSOIRES -->
-    <div class="page" id="page-accessoires">
-      <div class="stats-row">
-        <div class="stat-card"><div class="stat-label">Produits référencés</div><div class="stat-value accent" id="stat-acc-total">—</div></div>
-        <div class="stat-card"><div class="stat-label">Total investi</div><div class="stat-value teal" id="stat-acc-valeur">—</div></div>
-        <div class="stat-card"><div class="stat-label">Inclus dans coût</div><div class="stat-value amber" id="stat-acc-inclus">—</div></div>
-      </div>
-      <div class="section-header">
-        <div style="display:flex;align-items:center;gap:12px">
-          <span class="section-title">Achats accessoires</span>
-          <span class="count-badge" id="count-accessoires">0</span>
-        </div>
-        <button class="btn btn-primary" onclick="openAddAccessoire()">+ Ajouter</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Produit</th><th>Type</th><th>Date achat</th><th>Qté</th><th>Prix total</th><th>Prix unitaire</th><th>€/impression</th><th>Dans coût</th><th>Fournisseur</th><th></th></tr></thead>
-          <tbody id="tbody-accessoires"><tr class="empty-row"><td colspan="10"><span class="spinner"></span>Chargement...</td></tr></tbody>
-        </table>
-      </div>
+    <div class="scroll-hint">
+      <span>Mon histoire</span>
+      <span class="scroll-arrow">↓</span>
     </div>
+  </section>
 
-    <!-- PARAMETRES -->
-    <div class="page" id="page-parametres">
-      <div class="section-header"><span class="section-title">Paramètres — Listes de référence</span></div>
-      <div class="settings-grid">
+  <div class="divider"></div>
 
-        <!-- MARQUES -->
-        <div class="settings-card">
-          <div class="settings-card-title">🏷️ Marques de filament</div>
-          <div id="list-marques"><div class="loading"><span class="spinner"></span></div></div>
-          <div class="add-item-row">
-            <input type="text" id="new-marque" placeholder="Nouvelle marque...">
-            <button class="btn btn-primary btn-sm" onclick="addItem('ref_marques','new-marque','list-marques',loadMarques)">+ Ajouter</button>
-          </div>
-        </div>
+  <!-- STORY -->
+  <section class="story">
+    <div class="section-label">// Mon histoire</div>
+    <h2>D'un bourdonnement<br>à une aventure</h2>
 
-        <!-- COULEURS -->
-        <div class="settings-card">
-          <div class="settings-card-title">🎨 Couleurs</div>
-          <div id="list-couleurs"><div class="loading"><span class="spinner"></span></div></div>
-          <div class="add-item-row">
-            <input type="text" id="new-couleur" placeholder="Nouvelle couleur...">
-            <button class="btn btn-primary btn-sm" onclick="addItem('ref_couleurs','new-couleur','list-couleurs',loadCouleurs)">+ Ajouter</button>
-          </div>
-        </div>
+    <div class="story-blocks">
 
-        <!-- MATIERES -->
-        <div class="settings-card">
-          <div class="settings-card-title">🧪 Matières</div>
-          <div id="list-matieres"><div class="loading"><span class="spinner"></span></div></div>
-          <div class="add-item-row">
-            <input type="text" id="new-matiere" placeholder="Nouvelle matière...">
-            <button class="btn btn-primary btn-sm" onclick="addItem('ref_matieres','new-matiere','list-matieres',loadMatieres)">+ Ajouter</button>
-          </div>
-        </div>
-
-        <!-- FORMATS BOBINES -->
-        <div class="settings-card">
-          <div class="settings-card-title">🎡 Formats de bobines</div>
-          <div id="list-formats"><div class="loading"><span class="spinner"></span></div></div>
-          <div class="add-item-row">
-            <input type="text" id="new-format" placeholder="Nouveau format...">
-            <button class="btn btn-primary btn-sm" onclick="addItem('ref_formats_bobines','new-format','list-formats',loadFormats)">+ Ajouter</button>
-          </div>
-        </div>
-
-        <!-- TYPES ACCESSOIRES -->
-        <div class="settings-card">
-          <div class="settings-card-title">📦 Types d'accessoires</div>
-          <div id="list-types-acc"><div class="loading"><span class="spinner"></span></div></div>
-          <div class="add-item-row">
-            <input type="text" id="new-type-acc" placeholder="Nouveau type...">
-            <button class="btn btn-primary btn-sm" onclick="addItem('ref_types_accessoires','new-type-acc','list-types-acc',loadTypesAcc)">+ Ajouter</button>
-          </div>
-        </div>
-
-        <!-- FOURNISSEURS -->
-        <div class="settings-card">
-          <div class="settings-card-title">🏪 Fournisseurs</div>
-          <div id="list-fournisseurs-params"><div class="loading"><span class="spinner"></span></div></div>
-          <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="openModal('modal-fournisseur')">+ Ajouter un fournisseur</button>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- OBJETS À VENDRE -->
-    <div class="page" id="page-objets">
-      <div class="subnav">
-        <button class="subnav-btn active" onclick="showSubPage('objets','catalogue',event)">📦 Catalogue</button>
-        <button class="subnav-btn" onclick="showSubPage('objets','consommables',event)">🧴 Consommables</button>
-        <button class="subnav-btn" onclick="showSubPage('objets','paramcalcul',event)">⚙️ Paramètres de calcul</button>
-        <button class="subnav-btn" onclick="showSubPage('objets','calculprix',event)">💰 Calcul du prix</button>
+      <div class="story-block">
+        <div class="story-icon">⚡</div>
+        <p>Tout a commencé par un bourdonnement. Un bruit de fond rythmé, presque hypnotique, qui a fini par remplacer le tic-tac de la montre dans mon salon. Le jour où j'ai posé les yeux sur une imprimante 3D, mon cerveau a instantanément basculé. <strong>Des bobines de filament se transformant couche après couche en objets réels, utiles et tangibles</strong> — c'était magique.</p>
       </div>
 
-      <!-- SOUS-PAGE : CATALOGUE -->
-      <div class="subpage active" id="subpage-catalogue">
-        <div class="stats-row">
-          <div class="stat-card"><div class="stat-label">Objets référencés</div><div class="stat-value accent" id="stat-obj-total">—</div></div>
-          <div class="stat-card"><div class="stat-label">Multi couleur</div><div class="stat-value teal" id="stat-obj-multi">—</div></div>
-          <div class="stat-card"><div class="stat-label">Catégories</div><div class="stat-value amber" id="stat-obj-cats">—</div></div>
-        </div>
-        <div class="section-header">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="section-title">Objets à vendre</span>
-            <span class="count-badge" id="count-objets">0</span>
-          </div>
-          <button class="btn btn-primary" onclick="openAddObjet()">+ Ajouter</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Nom</th><th>Catégorie</th><th>Couleur principale</th><th>Nb pièces</th><th>Multi couleur</th><th>Temps total</th><th></th></tr></thead>
-            <tbody id="tbody-objets"><tr class="empty-row"><td colspan="7">Cliquez sur "+ Ajouter" pour créer un objet</td></tr></tbody>
-          </table>
-        </div>
+      <div class="story-block">
+        <div class="story-icon">🏠</div>
+        <p>Très vite, la maison est devenue un laboratoire. Mon cercle familial a servi de crash-test involontaire. Ma table basse a vu défiler des prototypes en tout genre. Mes proches souriaient poliment en recevant leur douzième gadget imprimé en PLA, en me répétant gentiment : <strong>"C'est vraiment super… mais on n'a plus de place."</strong></p>
       </div>
 
-      <!-- SOUS-PAGE : CONSOMMABLES -->
-      <div class="subpage" id="subpage-consommables">
-        <div class="section-header">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="section-title">Consommables</span>
-            <span class="count-badge" id="count-consommables">0</span>
-          </div>
-          <button class="btn btn-primary" onclick="openAddConsommable()">+ Ajouter</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Produit</th><th>Fournisseur</th><th>Date achat</th><th>Qté</th><th>Prix unitaire (€)</th><th>Coûts/produit (€)</th><th></th></tr></thead>
-            <tbody id="tbody-consommables"><tr class="empty-row"><td colspan="7">Cliquez sur "+ Ajouter"</td></tr></tbody>
-          </table>
-        </div>
+      <div class="quote-block">
+        <p>"C'est bien beau de nous impressionner le midi, mais pourquoi tu n'en ferais pas ton métier ? Même pas cap de les vendre !"</p>
+        <cite>— Un collègue, à la machine à café</cite>
       </div>
 
-      <!-- SOUS-PAGE : PARAMÈTRES DE CALCUL -->
-      <div class="subpage" id="subpage-paramcalcul">
-        <div class="section-header"><span class="section-title">Paramètres de calcul du prix</span></div>
-        <form id="form-paramcalcul" onsubmit="saveParamCalcul(event)">
-          <input type="hidden" id="param-edit-id">
-          <div class="settings-grid">
-
-            <div class="settings-card">
-              <div class="settings-card-title">⚡ Consommation électrique</div>
-              <div class="form-group" style="margin-bottom:10px"><label>Prix moyen KWh opérateur (€)</label><input type="number" name="prix_kwh" step="0.001" placeholder="0.18" oninput="updateTotalCoutHeure()"></div>
-              <div class="form-group" style="margin-bottom:10px"><label>Consommation moyenne Imprimante (KWh)</label><input type="number" name="conso_imprimante" step="0.01" min="0" placeholder="0.15" oninput="updateTotalCoutHeure()"></div>
-              <div class="form-group"><label>Total coût heure (calculé €/h)</label><input type="text" id="preview-cout-heure-elec" class="calc-field" readonly placeholder="€/h"></div>
-            </div>
-
-            <div class="settings-card">
-              <div class="settings-card-title">🖨️ Utilisation imprimante</div>
-              <div class="form-group" style="margin-bottom:10px"><label>Coût moyen d'usure par produit (€)</label><input type="number" name="usure_par_produit" step="0.01" placeholder="0.10"></div>
-              <div class="form-group" style="margin-bottom:10px"><label>Coût maintenance par produit (€)</label><input type="number" name="cout_maintenance" step="0.01" placeholder="0.05"></div>
-              <div class="form-group"><label>Taux horaire main d'œuvre (€/h)</label><input type="number" name="taux_horaire_mo" step="0.01" placeholder="15.00"></div>
-            </div>
-
-            <div class="settings-card">
-              <div class="settings-card-title">📋 Coûts fixes</div>
-              <div class="form-group"><label>Coût logistique unitaire (€)</label><input type="number" name="cout_logistique_unitaire" step="0.01" placeholder="0.50"></div>
-            </div>
-
-            <div class="settings-card">
-              <div class="settings-card-title">🛒 Frais vente en ligne</div>
-              <div class="form-group" style="margin-bottom:10px"><label>Coût fiche produit (€)</label><input type="number" name="cout_fiche_produit" step="0.01" placeholder="0.00" oninput="updateCoutFichePreview()"></div>
-              <div class="form-group" style="margin-bottom:10px"><label>Nb produits pour rentabilité</label><input type="number" name="nb_produit_rentabilite" step="1" placeholder="100" oninput="updateCoutFichePreview()"></div>
-              <div class="form-group" style="margin-bottom:10px">
-                <label>Coût unitaire fiche produit (calculé)</label>
-                <input type="text" id="preview-cout-fiche" class="calc-field" readonly>
-              </div>
-              <div class="form-group" style="margin-bottom:10px"><label>Site de mise en vente</label><input type="text" name="site_vente" placeholder="ex: Etsy, Leboncoin..."></div>
-              <div class="form-group" style="margin-bottom:10px"><label>Coût mise en vente d'un produit (€)</label><input type="number" name="cout_mise_en_vente" step="0.01" placeholder="0.20"></div>
-              <div class="form-group"><label>% charge de vente en ligne</label><input type="number" name="pct_charge_vente" step="0.01" placeholder="0.20" value="0.20"></div>
-            </div>
-
-            <div class="settings-card">
-              <div class="settings-card-title">💰 Vente & Fiscalité</div>
-              <div class="form-group" style="margin-bottom:10px"><label>Taux de marge de vente (ex: 3 = 300%)</label><input type="number" name="taux_marge_vente" step="0.01" placeholder="3.00" value="3.00"></div>
-              <div class="form-group" style="margin-bottom:10px"><label>URSSAF (%)</label><input type="number" name="taux_ursaff" step="0.001" placeholder="0.123" value="0.123"></div>
-              <div class="form-group"><label>Impôt (%)</label><input type="number" name="taux_impot" step="0.01" placeholder="0.29" value="0.29"></div>
-            </div>
-
-          </div>
-          <div style="margin-top:20px;display:flex;justify-content:flex-end">
-            <button type="submit" class="btn btn-primary">💾 Enregistrer les paramètres</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- SOUS-PAGE : CALCUL DU PRIX -->
-      <div class="subpage" id="subpage-calculprix">
-        <div class="section-header">
-          <span class="section-title">Calcul du prix des produits</span>
-          <button class="btn btn-primary" onclick="openAddCalculPrix()">+ Nouveau calcul</button>
-        </div>
-        <div class="table-wrap" style="margin-bottom:20px">
-          <table>
-            <thead><tr><th>Produit</th><th>Coût réel</th><th>Coût avec échec</th><th>Prix vente (sans échec)</th><th>Prix vente (avec échec)</th><th>Prix moyen constaté</th><th>Date</th><th></th></tr></thead>
-            <tbody id="tbody-calculprix"><tr class="empty-row"><td colspan="8">Cliquez sur "+ Nouveau calcul"</td></tr></tbody>
-          </table>
-        </div>
+      <div class="story-block">
+        <div class="story-icon">🎯</div>
+        <p>Dans le monde des passionnés, il y a une règle d'or : <strong>ne jamais me prendre au mot.</strong> L'idée a germé. Et si la 3D pouvait véritablement réinventer les objets du quotidien ? Le pari était lancé. C'est de ce savant mélange entre tech, défi de bureau et envie folle de partager <strong>qu'est née TADAM-3D.</strong></p>
       </div>
 
     </div>
+  </section>
 
-    <!-- IMPORT / EXPORT -->
-    <div class="page" id="page-importexport">
-      <div class="section-header"><span class="section-title">Import / Export</span></div>
-      <div class="settings-grid">
+  <div class="divider"></div>
 
-        <!-- EXPORT -->
-        <div class="settings-card">
-          <div class="settings-card-title">⬇ Exporter les données</div>
-          <p style="font-size:13px;color:var(--text2);margin-bottom:16px">Sélectionnez les données à exporter, puis choisissez le format.</p>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px">
-              <input type="checkbox" id="exp-filaments" checked style="width:16px;height:16px;accent-color:var(--accent)">
-              🧵 Filaments
-            </label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px">
-              <input type="checkbox" id="exp-accessoires" checked style="width:16px;height:16px;accent-color:var(--accent)">
-              🛒 Accessoires
-            </label>
-          </div>
-          <p style="font-size:11px;color:var(--text3);margin-bottom:16px;font-family:var(--font-mono)">Si les deux sont sélectionnés → 2 fichiers séparés</p>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost" onclick="exportSelected('csv')">📄 CSV</button>
-            <button class="btn btn-primary" onclick="exportSelected('xlsx')">📊 Excel</button>
-          </div>
-        </div>
-
-        <!-- IMPORT -->
-        <div class="settings-card">
-          <div class="settings-card-title">⬆ Importer des filaments</div>
-          <p style="font-size:13px;color:var(--text2);margin-bottom:16px">Importez votre stock depuis un fichier CSV ou Excel (.xlsx).</p>
-          <div style="margin-bottom:20px">
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text3);margin-bottom:8px">Colonnes attendues :</div>
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text2);background:var(--bg3);border-radius:6px;padding:10px;line-height:1.8">
-              id_bobine, marque, couleur, type_matiere,<br>format_bobine, refill, entame, poids_g,<br>prix_euros, quantite, date_mise_en_stock
-            </div>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost" onclick="downloadImportTemplate()">⬇ Modèle CSV</button>
-            <button class="btn btn-primary" onclick="openImportModal()">⬆ Importer un fichier</button>
-          </div>
-        </div>
-
+  <!-- COMING SOON -->
+  <section class="soon">
+    <div class="soon-inner">
+      <div class="section-label" style="margin-bottom:20px">// Bientôt disponible</div>
+      <h2>Du nouveau contenu<br>arrive très bientôt ✨</h2>
+      <p>De nouvelles créations, des projets inédits et bien plus encore sont en cours de préparation. Restez connectés pour ne rien manquer !</p>
+      <div class="soon-features">
+        <span class="soon-tag">🌱 Nouvelles créations</span>
+        <span class="soon-tag">🛠 Designs exclusifs</span>
+        <span class="soon-tag">📦 Nouvelles collections</span>
+        <span class="soon-tag">🎨 Objets personnalisables</span>
       </div>
     </div>
+  </section>
 
-  </main>
-</div>
-
-<!-- MODAL FILAMENT -->
-<div class="modal-overlay" id="modal-filament">
-  <div class="modal">
-    <div class="modal-title" id="modal-fil-title">+ NOUVEAU FILAMENT</div>
-    <form id="form-filament" onsubmit="saveFilament(event)">
-      <input type="hidden" id="fil-edit-id">
-      <div class="form-grid">
-        <div class="form-group"><label>ID Bobine *</label><input type="text" name="id_bobine" placeholder="ex: PLA-BLK-001" required></div>
-        <div class="form-group"><label>Marque *</label><select name="marque" required id="sel-marque"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Couleur *</label><select name="couleur" required id="sel-couleur"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Matière *</label><select name="type_matiere" required id="sel-matiere"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Format bobine</label><select name="format_bobine" id="sel-format"><option value="Standard">Standard</option></select></div>
-        <div class="form-group"><label>Fournisseur</label><select name="fournisseur_id" id="sel-fourn-fil"><option value="">— Aucun —</option></select></div>
-        <div class="form-group"><label>Poids total (g) *</label><input type="number" name="poids_g" placeholder="1000" min="1" required oninput="calcPrixG()"></div>
-        <div class="form-group"><label>Prix d'achat (€) *</label><input type="number" name="prix_euros" placeholder="24.90" step="0.01" min="0" required oninput="calcPrixG()"></div>
-        <div class="form-group"><label>Prix / gramme (calculé)</label><input type="text" class="calc-field" id="preview-prix-g" readonly placeholder="0.0000 €/g"></div>
-        <div class="form-group"><label>Quantité</label><input type="number" name="quantite" value="1" min="1"></div>
-        <div class="form-group"><label>Date mise en stock</label><input type="date" name="date_mise_en_stock" id="date-stock"></div>
-        <div class="form-group" style="display:flex;flex-direction:row;align-items:center;gap:12px;padding-top:20px">
-          <input type="checkbox" name="refill" id="chk-refill" style="width:18px;height:18px;accent-color:var(--accent)">
-          <label for="chk-refill" style="text-transform:none;font-size:14px;cursor:pointer">Refill</label>
-          <input type="checkbox" name="entame" id="chk-entame" style="width:18px;height:18px;accent-color:var(--accent)">
-          <label for="chk-entame" style="text-transform:none;font-size:14px;cursor:pointer">Entamée</label>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-filament')">Annuler</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-fil">Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL ACCESSOIRE -->
-<div class="modal-overlay" id="modal-accessoire">
-  <div class="modal">
-    <div class="modal-title" id="modal-acc-title">+ NOUVEL ACCESSOIRE</div>
-    <form id="form-accessoire" onsubmit="saveAccessoire(event)">
-      <input type="hidden" id="acc-edit-id">
-      <div class="form-grid">
-        <div class="form-group full"><label>Nom du produit *</label><input type="text" name="produit" placeholder="ex: Papier de verre 400" required></div>
-        <div class="form-group"><label>Type *</label><select name="type_produit" required id="sel-type-acc"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Fournisseur</label><select name="fournisseur_id" id="sel-fourn-acc"><option value="">— Aucun —</option></select></div>
-        <div class="form-group"><label>Date d'achat</label><input type="date" name="date_achat" id="date-achat"></div>
-        <div class="form-group"><label>Quantité achetée *</label><input type="number" name="quantite" placeholder="10" min="0.01" step="0.01" required oninput="calcPrixUnit()"></div>
-        <div class="form-group"><label>Prix total (€) *</label><input type="number" name="prix_total_euros" placeholder="5.90" step="0.01" min="0" required oninput="calcPrixUnit()"></div>
-        <div class="form-group"><label>Prix unitaire (calculé)</label><input type="text" class="calc-field" id="preview-prix-unit" readonly placeholder="0.0000 €/unité"></div>
-        <div class="form-group"><label>Prix par impression (€)</label><input type="number" name="prix_par_impression" placeholder="0.05" step="0.0001" min="0"></div>
-        <div class="form-group"><label>Stock restant</label><input type="number" name="stock_restant" placeholder="Idem quantité" step="0.01" min="0"></div>
-        <div class="form-group"><label>Durée de vie (HH:mm)</label><input type="text" name="duree_vie" id="acc-duree-vie" placeholder="ex: 200:00" oninput="calcCoutHeure()"></div>
-        <div class="form-group"><label>Coûts/h (calculé)</label><input type="text" id="acc-cout-heure" class="calc-field" readonly placeholder="€/h"></div>
-        <div class="form-group" style="display:flex;flex-direction:row;align-items:center;gap:12px;padding-top:20px">
-          <input type="checkbox" name="inclure_dans_cout" id="chk-inclure" checked style="width:18px;height:18px;accent-color:var(--accent)">
-          <label for="chk-inclure" style="text-transform:none;font-size:14px;cursor:pointer">Inclure dans coût d'impression</label>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-accessoire')">Annuler</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-acc">Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL FOURNISSEUR -->
-<div class="modal-overlay" id="modal-fournisseur">
-  <div class="modal">
-    <div class="modal-title" id="modal-fourn-title">+ NOUVEAU FOURNISSEUR</div>
-    <form id="form-fournisseur" onsubmit="saveFournisseur(event)">
-      <input type="hidden" name="fourn_id" id="fourn-edit-id">
-      <div class="form-grid">
-        <div class="form-group full"><label>Nom *</label><input type="text" name="nom" placeholder="ex: 3DJake" required></div>
-        <div class="form-group full"><label>Site web</label><input type="url" name="site_web" placeholder="https://..."></div>
-        <div class="form-group full"><label>Commentaire</label><textarea name="commentaire" rows="2" placeholder="Notes, délais de livraison..."></textarea></div>
-      </div>
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-fournisseur')">Annuler</button>
-        <button type="submit" class="btn btn-primary">Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL EDIT ITEM -->
-<div class="modal-overlay" id="modal-edit-item">
-  <div class="modal" style="max-width:360px">
-    <div class="modal-title">✏️ MODIFIER</div>
-    <input type="hidden" id="edit-item-id">
-    <input type="hidden" id="edit-item-table">
-    <input type="hidden" id="edit-item-reload">
-    <div class="form-group" style="margin-bottom:20px">
-      <label>Nom</label>
-      <input type="text" id="edit-item-nom" required>
+  <!-- SOCIAL -->
+  <section class="social">
+    <div class="section-label" style="margin-bottom:16px">// Suivez l'aventure</div>
+    <h2>Rejoignez la communauté</h2>
+    <p>Suivez les coulisses de la création sur Instagram<br>et retrouvez les créations disponibles sur Etsy.</p>
+    <div class="social-btns">
+      <a href="https://www.instagram.com/tadam3d/" target="_blank" rel="noopener" class="btn btn-insta btn-lg">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @tadam3d
+      </a>
+      <a href="https://www.etsy.com/fr/shop/Tadam3D" target="_blank" rel="noopener" class="btn btn-etsy btn-lg">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9.104 4.034c0-.896.16-1.04 1.6-1.28l.512-.064V2h-6.56v.69l.512.064c1.44.24 1.6.384 1.6 1.28v14.208c0 .96-.16 1.04-1.664 1.28l-.448.064V20h6.56v-.69l-.512-.064c-1.44-.24-1.6-.32-1.6-1.28V4.034zm5.504 7.52c1.44 0 2.176-.8 2.496-2.624h.72v6.08h-.72c-.32-1.888-1.056-2.688-2.496-2.688H13.2v3.776c0 1.408.48 1.76 2.496 1.76 2.912 0 4.032-1.024 4.8-3.872l.64.16-.448 4.672H8.48v-.69l.512-.064c1.44-.24 1.6-.384 1.6-1.28V4.034c0-.896-.16-1.04-1.6-1.28l-.512-.064V2h12.352l.32 4.16-.64.128C19.744 3.84 18.72 2.88 16.128 2.88c-2.016 0-2.496.352-2.496 1.76v5.504l1.976-.59z"/></svg>
+        Boutique Etsy
+      </a>
     </div>
-    <div class="form-actions">
-      <button type="button" class="btn btn-ghost" onclick="closeModal('modal-edit-item')">Annuler</button>
-      <button type="button" class="btn btn-primary" onclick="saveEditItem()">Enregistrer</button>
-    </div>
-  </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 TADAM-3D — L'Art de Créer l'Utile</p>
+    <a href="/app.html" class="app-link">accès admin</a>
+  </footer>
+
 </div>
-
-<!-- MODAL CONSOMMABLE -->
-<div class="modal-overlay" id="modal-consommable">
-  <div class="modal" style="max-width:480px">
-    <div class="modal-title" id="modal-conso-title">+ NOUVEAU CONSOMMABLE</div>
-    <form id="form-consommable" onsubmit="saveConsommable(event)">
-      <input type="hidden" id="conso-edit-id">
-      <div class="form-grid">
-        <div class="form-group full"><label>Produit *</label><input type="text" name="produit" required placeholder="ex: Alcool isopropylique"></div>
-        <div class="form-group full"><label>Fournisseur</label><input type="text" name="fournisseur" placeholder="ex: Amazon"></div>
-        <div class="form-group"><label>Date d'achat</label><input type="date" name="date_achat" id="conso-date-achat"></div>
-        <div class="form-group"><label>Quantité</label><input type="number" name="quantite" step="0.01" min="0" placeholder="1"></div>
-        <div class="form-group"><label>Prix unitaire (€)</label><input type="number" name="prix_unitaire" step="0.01" min="0" placeholder="0.00"></div>
-        <div class="form-group"><label>Coûts par produit (€)</label><input type="number" name="cout_par_produit" step="0.01" min="0" placeholder="0.00"></div>
-      </div>
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-consommable')">Annuler</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-conso">Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL OBJET À VENDRE -->
-<div class="modal-overlay" id="modal-objet">
-  <div class="modal" style="max-width:660px">
-    <div class="modal-title" id="modal-obj-title">+ NOUVEL OBJET À VENDRE</div>
-    <form id="form-objet" onsubmit="saveObjet(event)">
-      <input type="hidden" id="obj-edit-id">
-
-      <div class="form-section-title">Informations produit</div>
-      <div class="form-grid">
-        <div class="form-group full"><label>Nom du produit *</label><input type="text" name="nom" required placeholder="ex: Vase géométrique"></div>
-        <div class="form-group"><label>Catégorie</label><input type="text" name="categorie" placeholder="ex: Décoration"></div>
-        <div class="form-group" style="display:flex;flex-direction:row;align-items:center;gap:10px;padding-top:20px">
-          <input type="checkbox" name="multi_couleur" id="chk-multi-couleur" style="width:16px;height:16px;accent-color:var(--accent)">
-          <label for="chk-multi-couleur" style="text-transform:none;font-size:14px;cursor:pointer">Multi couleur</label>
-        </div>
-        <div class="form-group full"><label>Description</label><textarea name="description" rows="2" placeholder="Description de l'objet..."></textarea></div>
-        <div class="form-group"><label>Couleur principale</label><select name="couleur_principale" id="sel-obj-couleur-0"><option value="">— Choisir —</option></select></div>
-        <div class="form-group"><label>Nb de pièce / module (0–6)</label><input type="number" name="nb_pieces" id="obj-nb-pieces" min="0" max="6" value="0" oninput="updateModules()"></div>
-      </div>
-
-      <div class="form-section-title">Impression</div>
-      <div class="form-grid">
-        <div class="form-group"><label>Temps principal (HH:mm)</label><input type="text" name="temps_principal" id="obj-temps-0" placeholder="01:30" oninput="calcTempsTotal()"></div>
-        <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="qte_matiere" id="obj-qte-0" placeholder="0" step="0.01" min="0"></div>
-        <div class="form-group"><label>Temps total (calculé)</label><input type="text" id="obj-temps-total" class="calc-field" readonly placeholder="HH:mm"></div>
-        <div class="form-group"><label>Qualité d'impression (mm)</label><input type="number" name="qualite_impression" id="obj-qualite" placeholder="0.20" step="0.01" min="0"></div>
-      </div>
-
-      <hr style="border:none;border-top:2px solid var(--border);margin:16px 0 4px">
-
-      <!-- MODULE 1 -->
-      <div id="obj-module-1" style="display:none">
-        <div class="form-section-title">📦 Pièce / Module 1</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Nom</label><input type="text" name="piece_1_nom"></div>
-          <div class="form-group"><label>Couleur</label><select name="piece_1_couleur" id="sel-obj-couleur-1"><option value="">— Choisir —</option></select></div>
-          <div class="form-group full"><label>Description</label><input type="text" name="piece_1_desc"></div>
-          <div class="form-group"><label>Temps impression (HH:mm)</label><input type="text" name="piece_1_temps" id="obj-temps-1" placeholder="00:30" oninput="calcTempsTotal()"></div>
-          <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="piece_1_qte" id="obj-qte-1" placeholder="0" step="0.01" min="0"></div>
-        </div>
-      </div>
-
-      <!-- MODULE 2 -->
-      <div id="obj-module-2" style="display:none">
-        <div class="form-section-title">📦 Pièce / Module 2</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Nom</label><input type="text" name="piece_2_nom"></div>
-          <div class="form-group"><label>Couleur</label><select name="piece_2_couleur" id="sel-obj-couleur-2"><option value="">— Choisir —</option></select></div>
-          <div class="form-group full"><label>Description</label><input type="text" name="piece_2_desc"></div>
-          <div class="form-group"><label>Temps impression (HH:mm)</label><input type="text" name="piece_2_temps" id="obj-temps-2" placeholder="00:30" oninput="calcTempsTotal()"></div>
-          <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="piece_2_qte" id="obj-qte-2" placeholder="0" step="0.01" min="0"></div>
-        </div>
-      </div>
-
-      <!-- MODULE 3 -->
-      <div id="obj-module-3" style="display:none">
-        <div class="form-section-title">📦 Pièce / Module 3</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Nom</label><input type="text" name="piece_3_nom"></div>
-          <div class="form-group"><label>Couleur</label><select name="piece_3_couleur" id="sel-obj-couleur-3"><option value="">— Choisir —</option></select></div>
-          <div class="form-group full"><label>Description</label><input type="text" name="piece_3_desc"></div>
-          <div class="form-group"><label>Temps impression (HH:mm)</label><input type="text" name="piece_3_temps" id="obj-temps-3" placeholder="00:30" oninput="calcTempsTotal()"></div>
-          <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="piece_3_qte" id="obj-qte-3" placeholder="0" step="0.01" min="0"></div>
-        </div>
-      </div>
-
-      <!-- MODULE 4 -->
-      <div id="obj-module-4" style="display:none">
-        <div class="form-section-title">📦 Pièce / Module 4</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Nom</label><input type="text" name="piece_4_nom"></div>
-          <div class="form-group"><label>Couleur</label><select name="piece_4_couleur" id="sel-obj-couleur-4"><option value="">— Choisir —</option></select></div>
-          <div class="form-group full"><label>Description</label><input type="text" name="piece_4_desc"></div>
-          <div class="form-group"><label>Temps impression (HH:mm)</label><input type="text" name="piece_4_temps" id="obj-temps-4" placeholder="00:30" oninput="calcTempsTotal()"></div>
-          <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="piece_4_qte" id="obj-qte-4" placeholder="0" step="0.01" min="0"></div>
-        </div>
-      </div>
-
-      <!-- MODULE 5 -->
-      <div id="obj-module-5" style="display:none">
-        <div class="form-section-title">📦 Pièce / Module 5</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Nom</label><input type="text" name="piece_5_nom"></div>
-          <div class="form-group"><label>Couleur</label><select name="piece_5_couleur" id="sel-obj-couleur-5"><option value="">— Choisir —</option></select></div>
-          <div class="form-group full"><label>Description</label><input type="text" name="piece_5_desc"></div>
-          <div class="form-group"><label>Temps impression (HH:mm)</label><input type="text" name="piece_5_temps" id="obj-temps-5" placeholder="00:30" oninput="calcTempsTotal()"></div>
-          <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="piece_5_qte" id="obj-qte-5" placeholder="0" step="0.01" min="0"></div>
-        </div>
-      </div>
-
-      <!-- MODULE 6 -->
-      <div id="obj-module-6" style="display:none">
-        <div class="form-section-title">📦 Pièce / Module 6</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Nom</label><input type="text" name="piece_6_nom"></div>
-          <div class="form-group"><label>Couleur</label><select name="piece_6_couleur" id="sel-obj-couleur-6"><option value="">— Choisir —</option></select></div>
-          <div class="form-group full"><label>Description</label><input type="text" name="piece_6_desc"></div>
-          <div class="form-group"><label>Temps impression (HH:mm)</label><input type="text" name="piece_6_temps" id="obj-temps-6" placeholder="00:30" oninput="calcTempsTotal()"></div>
-          <div class="form-group"><label>Quantité de matière (g)</label><input type="number" name="piece_6_qte" id="obj-qte-6" placeholder="0" step="0.01" min="0"></div>
-        </div>
-      </div>
-
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-objet')">Annuler</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-obj">Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL CALCUL DU PRIX -->
-<div class="modal-overlay" id="modal-calculprix">
-  <div class="modal" style="max-width:720px">
-    <div class="modal-title" id="modal-calc-title">💰 NOUVEAU CALCUL DE PRIX</div>
-    <form id="form-calculprix" onsubmit="saveCalculPrix(event)">
-      <input type="hidden" id="calc-edit-id">
-
-      <!-- Produit -->
-      <div class="calc-section">
-        <div class="calc-section-title">🛍️ Produit à imprimer</div>
-        <div class="form-grid">
-          <div class="form-group full"><label>Produit *</label><select name="objet_id" id="sel-calc-objet" onchange="onObjetChange()" required><option value="">— Choisir un objet —</option></select></div>
-          <div class="form-group full">
-            <label>Modules à imprimer</label>
-            <div id="calc-modules-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;min-height:32px;padding:10px;background:var(--bg3);border-radius:8px;font-size:13px;color:var(--text3)">Sélectionnez d'abord un produit</div>
-          </div>
-          <div class="form-group"><label>Temps d'impression total (calculé)</label><input type="text" id="calc-temps-total" class="calc-field" readonly></div>
-          <div class="form-group"><label>Quantité matière totale (g) (calculé)</label><input type="text" id="calc-qte-total" class="calc-field" readonly></div>
-          <div class="form-group"><label>Nb de couleurs (calculé)</label><input type="text" id="calc-nb-couleurs" class="calc-field" readonly></div>
-        </div>
-      </div>
-
-      <!-- Filaments -->
-      <div class="calc-section">
-        <div class="calc-section-title">🧵 Filaments utilisés</div>
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <label style="font-size:13px;color:var(--text2);white-space:nowrap;font-weight:600">⏱ Total heure d'impression (HH:mm)</label>
-          <input type="text" name="nb_heures_impression" id="calc-nb-heures" placeholder="02:30" oninput="calcTotalElec()" style="width:110px;font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text)">
-        </div>
-        <div id="calc-filaments-container">
-          <!-- Généré dynamiquement pour 10 filaments -->
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;font-family:var(--font-mono);font-size:12px">
-          <span style="color:var(--text2)">Total matière :</span>
-          <strong id="calc-total-matiere">0 g</strong>
-          <span style="color:var(--text2);margin-left:12px">Total coût filaments :</span>
-          <strong id="calc-total-fil-cout" style="color:var(--teal)">0.00 €</strong>
-        </div>
-      </div>
-
-      <!-- Accessoires -->
-      <div class="calc-section">
-        <div class="calc-section-title">🛒 Accessoires à prendre en compte</div>
-        <div id="calc-accessoires-list" style="display:flex;flex-wrap:wrap;gap:8px;min-height:40px;padding:10px;background:var(--bg3);border-radius:8px;font-size:13px;color:var(--text3)">Chargement...</div>
-        <div style="margin-top:10px;font-family:var(--font-mono);font-size:12px">
-          <span style="color:var(--text2)">Total coût accessoires :</span>
-          <strong id="calc-total-acc-cout" style="color:var(--teal)">0.00 €</strong>
-        </div>
-      </div>
-
-      <!-- Coûts fixes -->
-      <div class="calc-section">
-        <div class="calc-section-title">📋 Coûts fixes</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Coût fiche produit (€)</label><input type="text" id="calc-cout-fiche" class="calc-field" readonly></div>
-          <div class="form-group"><label>Coût logistique (€)</label><input type="text" id="calc-cout-logistique" class="calc-field" readonly></div>
-        </div>
-      </div>
-
-      <!-- Électrique -->
-      <div class="calc-section">
-        <div class="calc-section-title">⚡ Électricité</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Total coût électrique (€)</label><input type="text" id="calc-cout-elec" class="calc-field" readonly></div>
-        </div>
-      </div>
-
-      <!-- Main d'oeuvre -->
-      <div class="calc-section">
-        <div class="calc-section-title">👷 Main d'œuvre & Imprimante</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Usure par produit (€)</label><input type="text" id="calc-cout-usure" class="calc-field" readonly></div>
-          <div class="form-group"><label>Coût maintenance (€)</label><input type="text" id="calc-cout-maintenance" class="calc-field" readonly></div>
-          <div class="form-group"><label>Nb heures main d'œuvre</label><input type="number" name="nb_heures_mo" id="calc-nb-mo" step="0.25" min="0" placeholder="0" oninput="calcTotalMO()"></div>
-          <div class="form-group"><label>Total coût main d'œuvre (€)</label><input type="text" id="calc-cout-mo" class="calc-field" readonly></div>
-        </div>
-      </div>
-
-      <!-- Taux d'échec -->
-      <div class="calc-section">
-        <div class="calc-section-title">❌ Taux d'échec</div>
-        <div class="form-grid">
-          <div class="form-group"><label>Taux d'échec (%)</label><input type="number" name="taux_echec" id="calc-taux-echec" step="0.01" min="0" max="100" placeholder="0" oninput="calcResultats()"></div>
-          <div class="form-group"><label>Frais mise en vente (€)</label><input type="text" id="calc-cout-vente" class="calc-field" readonly></div>
-        </div>
-      </div>
-
-      <!-- Résultats -->
-      <div class="calc-section" style="background:#f0f5ff;border-color:#b3caff">
-        <div class="calc-section-title" style="color:var(--accent)">📊 Résultats</div>
-
-        <!-- Bulle méthode de calcul -->
-        <details style="margin-bottom:14px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;cursor:pointer">
-          <summary style="font-family:var(--font-mono);font-weight:700;color:var(--accent);letter-spacing:0.3px;list-style:none;display:flex;align-items:center;gap:6px">
-            <span style="font-size:14px">ℹ️</span> Méthode de calcul <span style="font-size:10px;color:var(--text3);margin-left:4px">(cliquer pour développer)</span>
-          </summary>
-          <div style="margin-top:10px;display:grid;gap:6px;line-height:1.7">
-            <div style="background:var(--bg2);border-radius:6px;padding:8px 12px">
-              <span style="font-family:var(--font-mono);font-weight:700;color:var(--text)">Coût produit réel</span>
-              <span style="color:var(--text2)"> = filaments + accessoires + logistique + fiche + électricité + usure + maintenance + main d'œuvre + mise en vente</span>
-            </div>
-            <div style="background:var(--bg2);border-radius:6px;padding:8px 12px">
-              <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent)">Coût produit avec échec</span>
-              <span style="color:var(--text2)"> = Coût réel × (1 + taux d'échec %)</span>
-              <div style="font-size:11px;color:var(--text3);margin-top:2px">→ Intègre le risque d'impression ratée dans le coût unitaire</div>
-            </div>
-            <div style="background:var(--bg2);border-radius:6px;padding:8px 12px">
-              <span style="font-family:var(--font-mono);font-weight:700;color:var(--text)">Coût fabrication</span>
-              <span style="color:var(--text2)"> = Coût produit × (1 + % charge vente)</span>
-              <div style="font-size:11px;color:var(--text3);margin-top:2px">→ Deux variantes : sans échec (coût réel) et avec échec</div>
-            </div>
-            <div style="background:var(--bg2);border-radius:6px;padding:8px 12px">
-              <span style="font-family:var(--font-mono);font-weight:700;color:var(--teal)">Prix de vente</span>
-              <span style="color:var(--text2)"> = Coût fabrication × taux de marge</span>
-              <div style="font-size:11px;color:var(--text3);margin-top:2px">→ Taux de marge défini dans Paramètres de calcul (ex : 3 = ×3 = marge 200%)</div>
-            </div>
-          </div>
-        </details>
-
-        <!-- Bloc 1 : Coûts -->
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px">
-          <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)">💸 Coûts de production</div>
-          <div class="form-grid">
-            <div class="form-group"><label>Coût produit réel (€)</label><input type="text" id="calc-cout-reel" class="result-field" readonly></div>
-            <div class="form-group"><label>Coût produit avec échec (€)</label><input type="text" id="calc-cout-echec" class="result-field" readonly></div>
-            <div class="form-group"><label>% charge vente (modifiable)</label><input type="number" name="pct_charge_vente" id="calc-pct-charge" step="0.01" min="0" oninput="calcResultats()"></div>
-            <div class="form-group"><label>Coût fabrication réel (€)</label><input type="text" id="calc-fab-reel" class="result-field" readonly></div>
-            <div class="form-group"><label>Coût fabrication avec échec (€)</label><input type="text" id="calc-fab-echec" class="result-field" readonly></div>
-          </div>
-        </div>
-
-        <!-- Bloc 2 : Prix de vente (mis en avant) -->
-        <div style="background:linear-gradient(135deg,#e6f7f0 0%,#d0f0e4 100%);border:2px solid #5bc99a;border-radius:10px;padding:16px;margin-bottom:12px">
-          <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:#0a7a5a;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #a0dcc8">🏷️ Prix de vente recommandés</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-            <div>
-              <label style="font-size:11px;font-weight:600;color:#0a7a5a;display:block;margin-bottom:4px">Sans prise en compte des échecs</label>
-              <input type="text" id="calc-prix-sans" readonly style="width:100%;font-family:var(--font-mono);font-size:20px;font-weight:800;color:#0a7a5a;background:#fff;border:2px solid #5bc99a;border-radius:8px;padding:10px 14px;box-sizing:border-box">
-            </div>
-            <div>
-              <label style="font-size:11px;font-weight:600;color:#c0392b;display:block;margin-bottom:4px">Avec prise en compte des échecs</label>
-              <input type="text" id="calc-prix-avec" readonly style="width:100%;font-family:var(--font-mono);font-size:20px;font-weight:800;color:#c0392b;background:#fff8f7;border:2px solid #e8a09a;border-radius:8px;padding:10px 14px;box-sizing:border-box">
-            </div>
-          </div>
-        </div>
-
-        <!-- Bloc 3 : Prix marché -->
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px">
-          <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)">📊 Prix marché constaté</div>
-          <div class="form-grid">
-            <div class="form-group"><label>Prix moyen constaté (€)</label><input type="number" name="prix_moyen_constate" step="0.01" min="0" placeholder="0.00"></div>
-            <div class="form-group"><label>Date du prix constaté</label><input type="date" name="date_prix_moyen"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-calculprix')">Annuler</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-calc">💾 Enregistrer</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL IMPORT FILAMENTS -->
-<div class="modal-overlay" id="modal-import">
-  <div class="modal" style="max-width:680px">
-    <div class="modal-title">⬆ IMPORTER DES FILAMENTS</div>
-
-    <!-- ÉTAPE 1 : sélection fichier -->
-    <div id="import-step-1">
-      <label class="import-drop" id="import-drop" ondragover="importDragOver(event)" ondragleave="importDragLeave()" ondrop="importDrop(event)">
-        <input type="file" id="import-file" accept=".csv,.xlsx,.xls" onchange="handleImportFile(event)">
-        <div class="import-drop-icon">📂</div>
-        <div class="import-drop-label">Glissez un fichier ici ou cliquez pour choisir</div>
-        <div class="import-drop-sub">Formats acceptés : CSV, Excel (.xlsx / .xls)</div>
-      </label>
-      <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text3)">Colonnes attendues : id_bobine, marque, couleur, type_matiere, poids_g, prix_euros…</span>
-        <button class="btn btn-ghost btn-sm" onclick="downloadImportTemplate()">⬇ Modèle CSV</button>
-      </div>
-    </div>
-
-    <!-- ÉTAPE 2 : aperçu + confirmation -->
-    <div id="import-step-2" style="display:none">
-      <div class="import-info" id="import-info"></div>
-      <div class="import-preview-wrap">
-        <table>
-          <thead><tr><th>ID Bobine</th><th>Marque</th><th>Couleur</th><th>Matière</th><th>Poids (g)</th><th>Prix (€)</th><th>Qté</th></tr></thead>
-          <tbody id="import-preview-body"></tbody>
-        </table>
-      </div>
-      <div class="dup-box" id="import-dup-box" style="display:none">
-        <strong id="import-dup-count"></strong><br>
-        <span style="font-size:13px;color:var(--text2)">Que faire avec ces entrées déjà existantes ?</span>
-        <div class="dup-actions">
-          <button class="btn btn-ghost btn-sm" id="btn-dup-ignore" onclick="setDupAction('ignore')">Ignorer</button>
-          <button class="btn btn-warning btn-sm" id="btn-dup-overwrite" onclick="setDupAction('overwrite')">Écraser</button>
-        </div>
-      </div>
-      <div class="form-actions" style="margin-top:16px">
-        <button type="button" class="btn btn-ghost" onclick="resetImport()">← Retour</button>
-        <button type="button" class="btn btn-primary" id="btn-confirm-import" onclick="confirmImport()">Importer</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-var SUPABASE_URL='https://fyzgxkqplhlglnzrxqbf.supabase.co';
-var SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5emd4a3FwbGhsZ2xuenJ4cWJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyOTY0NTMsImV4cCI6MjA5NDg3MjQ1M30.f4hWv64wfXgC8yy2-zkDoEbb2CCitCe4x5e5SDPHjL0';
-var accessToken=null, currentUser=null;
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-var fournisseurs=[], marques=[], couleurs=[], matieres=[], typesAcc=[], formats=[];
-
-function authHeaders(){
-  return {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(accessToken||SUPABASE_KEY),'Content-Type':'application/json','Prefer':'return=representation'};
-}
-
-async function doLogin(e){
-  e.preventDefault();
-  var btn=document.getElementById('btn-login'), errEl=document.getElementById('login-error');
-  btn.textContent='...'; btn.disabled=true; errEl.classList.remove('show');
-  try{
-    var res=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('login-email').value,password:document.getElementById('login-password').value})});
-    var data=await res.json();
-    if(!res.ok) throw new Error(data.error_description||data.msg||'Identifiants incorrects');
-    accessToken=data.access_token; currentUser=data.user;
-    localStorage.setItem('tadam_token',accessToken);
-    showApp();
-  }catch(err){errEl.textContent=err.message;errEl.classList.add('show');}
-  btn.textContent='Connexion'; btn.disabled=false;
-}
-
-async function doLogout(){
-  try{await fetch(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+accessToken}});}catch(e){}
-  accessToken=null; currentUser=null; localStorage.removeItem('tadam_token');
-  document.getElementById('app-screen').style.display='none';
-  document.getElementById('login-screen').style.display='flex';
-}
-
-function showApp(){
-  document.getElementById('login-screen').style.display='none';
-  document.getElementById('app-screen').style.display='block';
-  document.getElementById('user-email').textContent=currentUser&&currentUser.email||'';
-  init();
-}
-
-async function checkSession(){
-  var token=localStorage.getItem('tadam_token');
-  if(!token) return;
-  try{
-    var res=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+token}});
-    if(!res.ok) throw new Error();
-    currentUser=await res.json(); accessToken=token; showApp();
-  }catch(e){localStorage.removeItem('tadam_token');}
-}
-
-async function api(method,table,body,query){
-  query=query||'';
-  var res=await fetch(SUPABASE_URL+'/rest/v1/'+table+query,{method:method,headers:authHeaders(),body:body?JSON.stringify(body):null});
-  if(!res.ok){var err=await res.json().catch(function(){return{};});throw new Error(err.message||res.statusText);}
-  return res.status===204?null:res.json();
-}
-
-async function init(){
-  try{
-    await Promise.all([loadAllRefs(),loadFilaments(),loadAccessoires()]);
-    setStatus(true);
-  }catch(e){setStatus(false);toast('Erreur de connexion','error');}
-}
-
-function setStatus(ok){
-  document.getElementById('status-dot').className='dot'+(ok?' online':'');
-  document.getElementById('status-text').textContent=ok?'Connecté':'Hors ligne';
-}
-
-async function loadAllRefs(){
-  var results=await Promise.all([
-    api('GET','ref_marques',null,'?order=nom'),
-    api('GET','ref_couleurs',null,'?order=nom'),
-    api('GET','ref_matieres',null,'?order=nom'),
-    api('GET','ref_types_accessoires',null,'?order=nom'),
-    api('GET','ref_formats_bobines',null,'?order=nom').catch(function(){return[];}),
-    api('GET','fournisseurs',null,'?order=nom')
-  ]);
-  marques=results[0]; couleurs=results[1]; matieres=results[2];
-  typesAcc=results[3]; formats=results[4]||[]; fournisseurs=results[5];
-  populateSelects();
-}
-
-function populateSelects(){
-  fillSelect('sel-marque',marques,'nom','nom',false);
-  fillSelect('sel-couleur',couleurs,'nom','nom',false);
-  fillSelect('sel-matiere',matieres,'nom','nom',false);
-  fillSelect('sel-type-acc',typesAcc,'nom','nom',false);
-  fillSelect('sel-fourn-fil',fournisseurs,'id','nom',true);
-  fillSelect('sel-fourn-acc',fournisseurs,'id','nom',true);
-  var fmtSel=document.getElementById('sel-format');
-  if(fmtSel){
-    fmtSel.innerHTML='';
-    var defaults=['Standard','Refill','Autre'];
-    var src=formats.length>0?formats.map(function(f){return{nom:f.nom};}):defaults.map(function(d){return{nom:d};});
-    src.forEach(function(f){var o=document.createElement('option');o.value=f.nom;o.textContent=f.nom;fmtSel.appendChild(o);});
-  }
-}
-
-function fillSelect(id,data,valKey,labelKey,withEmpty){
-  var sel=document.getElementById(id); if(!sel) return;
-  sel.innerHTML=withEmpty?'<option value="">— Aucun —</option>':'<option value="">Choisir...</option>';
-  data.forEach(function(d){var o=document.createElement('option');o.value=d[valKey];o.textContent=d[labelKey];sel.appendChild(o);});
-}
-
-/* ---- LISTES PARAMETRES ---- */
-function renderList(containerId, data, table, reloadFn){
-  var el=document.getElementById(containerId);
-  if(!data.length){el.innerHTML='<div style="color:var(--text3);font-size:13px;padding:8px 0">Aucun élément</div>';return;}
-  el.innerHTML=data.map(function(item){
-    return '<div class="list-item" id="item-row-'+item.id+'"><span class="list-item-name" id="item-name-'+item.id+'">'+esc(item.nom)+'</span><div class="list-item-actions"><button class="btn btn-warning btn-sm" onclick="openEditItem(\''+item.id+'\',\''+esc(item.nom)+'\',\''+table+'\',\''+reloadFn+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteItem(\''+table+'\','+item.id+',\''+reloadFn+'\')">✕</button></div></div>';
-  }).join('');
-}
-
-async function loadMarques(){
-  marques=await api('GET','ref_marques',null,'?order=nom');
-  renderList('list-marques',marques,'ref_marques','loadMarques');
-  populateSelects();
-}
-async function loadCouleurs(){
-  couleurs=await api('GET','ref_couleurs',null,'?order=nom');
-  renderList('list-couleurs',couleurs,'ref_couleurs','loadCouleurs');
-  populateSelects();
-}
-async function loadMatieres(){
-  matieres=await api('GET','ref_matieres',null,'?order=nom');
-  renderList('list-matieres',matieres,'ref_matieres','loadMatieres');
-  populateSelects();
-}
-async function loadFormats(){
-  formats=await api('GET','ref_formats_bobines',null,'?order=nom').catch(function(){return[];});
-  renderList('list-formats',formats,'ref_formats_bobines','loadFormats');
-  populateSelects();
-}
-async function loadTypesAcc(){
-  typesAcc=await api('GET','ref_types_accessoires',null,'?order=nom');
-  renderList('list-types-acc',typesAcc,'ref_types_accessoires','loadTypesAcc');
-  populateSelects();
-}
-async function loadFournisseursParams(){
-  fournisseurs=await api('GET','fournisseurs',null,'?order=nom');
-  var el=document.getElementById('list-fournisseurs-params');
-  if(!fournisseurs.length){el.innerHTML='<div style="color:var(--text3);font-size:13px;padding:8px 0">Aucun fournisseur</div>';return;}
-  el.innerHTML=fournisseurs.map(function(f){
-    return '<div class="list-item"><div><div class="list-item-name">'+esc(f.nom)+'</div>'+(f.site_web?'<div style="font-size:12px;color:var(--text3)">'+esc(f.site_web)+'</div>':'')+'</div><div class="list-item-actions"><button class="btn btn-warning btn-sm" onclick="openEditFournisseur(\''+f.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteItem(\'fournisseurs\',\''+f.id+'\',\'loadFournisseursParams\')">✕</button></div></div>';
-  }).join('');
-  populateSelects();
-}
-
-async function loadParamsPage(){
-  await Promise.all([loadMarques(),loadCouleurs(),loadMatieres(),loadFormats(),loadTypesAcc(),loadFournisseursParams()]);
-}
-
-async function addItem(table,inputId,listId,reloadFn){
-  var input=document.getElementById(inputId);
-  var val=input.value.trim();
-  if(!val){toast('Saisir un nom','error');return;}
-  try{
-    await api('POST',table,{nom:val});
-    input.value='';
-    await reloadFn();
-    toast('Ajouté ✓','success');
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-
-function openEditItem(id,nom,table,reloadFnName){
-  document.getElementById('edit-item-id').value=id;
-  document.getElementById('edit-item-table').value=table;
-  document.getElementById('edit-item-reload').value=reloadFnName;
-  document.getElementById('edit-item-nom').value=nom;
-  openModal('modal-edit-item');
-}
-
-async function saveEditItem(){
-  var id=document.getElementById('edit-item-id').value;
-  var table=document.getElementById('edit-item-table').value;
-  var reloadFnName=document.getElementById('edit-item-reload').value;
-  var nom=document.getElementById('edit-item-nom').value.trim();
-  if(!nom){toast('Saisir un nom','error');return;}
-  try{
-    await api('PATCH',table,{nom:nom},'?id=eq.'+id);
-    closeModal('modal-edit-item');
-    await window[reloadFnName]();
-    toast('Modifié ✓','success');
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-
-async function deleteItem(table,id,reloadFnName){
-  if(!confirm('Supprimer cet élément ?')) return;
-  try{
-    await api('DELETE',table,null,'?id=eq.'+id);
-    await window[reloadFnName]();
-    toast('Supprimé ✓','success');
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-
-function openEditFournisseur(id){
-  var f=fournisseurs.find(function(x){return x.id===id;});
-  if(!f) return;
-  var form=document.getElementById('form-fournisseur');
-  document.getElementById('fourn-edit-id').value=f.id;
-  document.getElementById('modal-fourn-title').textContent='✏️ MODIFIER FOURNISSEUR';
-  form.nom.value=f.nom;
-  form.site_web.value=f.site_web||'';
-  form.commentaire.value=f.commentaire||'';
-  openModal('modal-fournisseur');
-}
-
-/* ---- FILAMENTS ---- */
-async function loadFilaments(){
-  var data=await api('GET','filaments',null,'?select=*,fournisseurs(nom)&order=created_at.desc');
-  renderFilaments(data);
-}
-
-function renderFilaments(data){
-  var tbody=document.getElementById('tbody-filaments');
-  document.getElementById('count-filaments').textContent=data.length;
-  var tq=data.reduce(function(s,r){return s+(r.quantite||1);},0);
-  var tv=data.reduce(function(s,r){return s+(r.prix_euros*(r.quantite||1));},0);
-  var ms=new Set(data.map(function(r){return r.type_matiere;})).size;
-  var en=data.filter(function(r){return r.entame;}).length;
-  document.getElementById('stat-total').textContent=tq;
-  document.getElementById('stat-valeur').textContent=tv.toFixed(2)+' €';
-  document.getElementById('stat-matieres').textContent=ms;
-  document.getElementById('stat-entamees').textContent=en;
-  if(!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="11">Aucun filament — cliquez sur "+ Ajouter"</td></tr>';return;}
-  tbody.innerHTML=data.map(function(r){
-    return '<tr><td><span style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">'+esc(r.id_bobine)+'</span></td><td>'+esc(r.marque)+'</td><td><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.couleur)+'</td><td><span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span></td><td style="font-family:var(--font-mono)">'+r.poids_g+'g</td><td style="font-family:var(--font-mono)">'+parseFloat(r.prix_euros).toFixed(2)+'€</td><td style="font-family:var(--font-mono);color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</td><td style="font-family:var(--font-mono)">'+(r.quantite||1)+'</td><td><span class="badge '+(r.entame?'badge-yes':'badge-no')+'">'+(r.entame?'Oui':'Non')+'</span></td><td style="font-size:13px;color:var(--text2)">'+esc((r.fournisseurs&&r.fournisseurs.nom)||'—')+'</td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button></div></td></tr>';
-  }).join('');
-}
-
-/* ---- ACCESSOIRES ---- */
-async function loadAccessoires(){
-  var data=await api('GET','achats_accessoires',null,'?select=*,fournisseurs(nom)&order=created_at.desc');
-  renderAccessoires(data);
-}
-
-function renderAccessoires(data){
-  var tbody=document.getElementById('tbody-accessoires');
-  document.getElementById('count-accessoires').textContent=data.length;
-  var tv=data.reduce(function(s,r){return s+parseFloat(r.prix_total_euros||0);},0);
-  var inc=data.filter(function(r){return r.inclure_dans_cout;}).length;
-  document.getElementById('stat-acc-total').textContent=data.length;
-  document.getElementById('stat-acc-valeur').textContent=tv.toFixed(2)+' €';
-  document.getElementById('stat-acc-inclus').textContent=inc;
-  if(!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="10">Aucun accessoire — cliquez sur "+ Ajouter"</td></tr>';return;}
-  tbody.innerHTML=data.map(function(r){
-    return '<tr><td><strong>'+esc(r.produit)+'</strong></td><td><span class="badge badge-other">'+esc(r.type_produit)+'</span></td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">'+(r.date_achat||'—')+'</td><td style="font-family:var(--font-mono)">'+r.quantite+'</td><td style="font-family:var(--font-mono)">'+parseFloat(r.prix_total_euros).toFixed(2)+'€</td><td style="font-family:var(--font-mono);color:var(--teal)">'+parseFloat(r.prix_unitaire||0).toFixed(4)+'€</td><td style="font-family:var(--font-mono)">'+(r.prix_par_impression!=null?parseFloat(r.prix_par_impression).toFixed(4)+'€':'—')+'</td><td><span class="badge '+(r.inclure_dans_cout?'badge-yes':'badge-no')+'">'+(r.inclure_dans_cout?'Oui':'Non')+'</span></td><td style="font-size:13px;color:var(--text2)">'+esc((r.fournisseurs&&r.fournisseurs.nom)||'—')+'</td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditAccessoire(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'achats_accessoires\',\''+r.id+'\',loadAccessoires)">✕</button></div></td></tr>';
-  }).join('');
-}
-
-/* ---- SAVE ---- */
-function openAddFilament(){
-  document.getElementById('fil-edit-id').value='';
-  document.getElementById('modal-fil-title').textContent='+ NOUVEAU FILAMENT';
-  document.getElementById('btn-save-fil').textContent='Enregistrer';
-  document.getElementById('form-filament').reset();
-  openModal('modal-filament');
-}
-async function openEditFilament(id){
-  try{
-    var data=await api('GET','filaments',null,'?id=eq.'+id+'&select=*');
-    if(!data||!data.length){toast('Filament introuvable','error');return;}
-    var r=data[0];
-    document.getElementById('fil-edit-id').value=r.id;
-    document.getElementById('modal-fil-title').textContent='✏️ MODIFIER FILAMENT';
-    document.getElementById('btn-save-fil').textContent='Enregistrer les modifications';
-    openModal('modal-filament');
-    var form=document.getElementById('form-filament');
-    form.id_bobine.value=r.id_bobine||'';
-    document.getElementById('sel-marque').value=r.marque||'';
-    document.getElementById('sel-couleur').value=r.couleur||'';
-    document.getElementById('sel-matiere').value=r.type_matiere||'';
-    document.getElementById('sel-format').value=r.format_bobine||'Standard';
-    document.getElementById('sel-fourn-fil').value=r.fournisseur_id||'';
-    form.poids_g.value=r.poids_g||'';
-    form.prix_euros.value=r.prix_euros||'';
-    form.quantite.value=r.quantite||1;
-    document.getElementById('date-stock').value=r.date_mise_en_stock||'';
-    document.getElementById('chk-refill').checked=r.refill||false;
-    document.getElementById('chk-entame').checked=r.entame||false;
-    calcPrixG();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-async function saveFilament(e){
-  e.preventDefault();
-  var form=e.target, btn=document.getElementById('btn-save-fil');
-  var editId=document.getElementById('fil-edit-id').value;
-  btn.textContent='...'; btn.disabled=true;
-  try{
-    var body={id_bobine:form.id_bobine.value.trim(),marque:form.marque.value,couleur:form.couleur.value,type_matiere:form.type_matiere.value,format_bobine:form.format_bobine.value,refill:form.refill.checked,entame:form.entame.checked,poids_g:parseFloat(form.poids_g.value),prix_euros:parseFloat(form.prix_euros.value),quantite:parseInt(form.quantite.value)||1,date_mise_en_stock:form.date_mise_en_stock.value||null,fournisseur_id:form.fournisseur_id.value||null};
-    if(editId){await api('PATCH','filaments',body,'?id=eq.'+editId);toast('Filament modifié ✓','success');}
-    else{await api('POST','filaments',body);toast('Filament ajouté ✓','success');}
-    closeModal('modal-filament'); form.reset();
-    await loadFilaments();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-  btn.textContent='Enregistrer'; btn.disabled=false;
-}
-
-function openAddAccessoire(){
-  document.getElementById('acc-edit-id').value='';
-  document.getElementById('modal-acc-title').textContent='+ NOUVEL ACCESSOIRE';
-  document.getElementById('btn-save-acc').textContent='Enregistrer';
-  document.getElementById('form-accessoire').reset();
-  openModal('modal-accessoire');
-}
-async function openEditAccessoire(id){
-  try{
-    var data=await api('GET','achats_accessoires',null,'?id=eq.'+id+'&select=*');
-    if(!data||!data.length){toast('Accessoire introuvable','error');return;}
-    var r=data[0];
-    document.getElementById('acc-edit-id').value=r.id;
-    document.getElementById('modal-acc-title').textContent='✏️ MODIFIER ACCESSOIRE';
-    document.getElementById('btn-save-acc').textContent='Enregistrer les modifications';
-    openModal('modal-accessoire');
-    var form=document.getElementById('form-accessoire');
-    form.produit.value=r.produit||'';
-    document.getElementById('sel-type-acc').value=r.type_produit||'';
-    document.getElementById('sel-fourn-acc').value=r.fournisseur_id||'';
-    document.getElementById('date-achat').value=r.date_achat||'';
-    form.quantite.value=r.quantite||'';
-    form.prix_total_euros.value=r.prix_total_euros||'';
-    form.prix_par_impression.value=r.prix_par_impression||'';
-    form.stock_restant.value=r.stock_restant||'';
-    document.getElementById('chk-inclure').checked=r.inclure_dans_cout||false;
-    document.getElementById('acc-duree-vie').value=r.duree_vie||'';
-    calcPrixUnit();
-    calcCoutHeure();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-async function saveAccessoire(e){
-  e.preventDefault();
-  var form=e.target, btn=document.getElementById('btn-save-acc');
-  var editId=document.getElementById('acc-edit-id').value;
-  btn.textContent='...'; btn.disabled=true;
-  try{
-    var qte=parseFloat(form.quantite.value);
-    var coutHStr=document.getElementById('acc-cout-heure').value;
-    var coutHVal=coutHStr?parseFloat(coutHStr):null;
-    var body={produit:form.produit.value.trim(),type_produit:form.type_produit.value,date_achat:form.date_achat.value||null,quantite:qte,prix_total_euros:parseFloat(form.prix_total_euros.value),inclure_dans_cout:form.inclure_dans_cout.checked,prix_par_impression:form.prix_par_impression.value?parseFloat(form.prix_par_impression.value):null,stock_restant:form.stock_restant.value?parseFloat(form.stock_restant.value):qte,fournisseur_id:form.fournisseur_id.value||null,duree_vie:form.duree_vie.value||null,cout_heure:isNaN(coutHVal)?null:coutHVal};
-    if(editId){await api('PATCH','achats_accessoires',body,'?id=eq.'+editId);toast('Accessoire modifié ✓','success');}
-    else{await api('POST','achats_accessoires',body);toast('Accessoire ajouté ✓','success');}
-    closeModal('modal-accessoire'); form.reset();
-    await loadAccessoires();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-  btn.textContent='Enregistrer'; btn.disabled=false;
-}
-
-async function saveFournisseur(e){
-  e.preventDefault();
-  var form=e.target;
-  var editId=document.getElementById('fourn-edit-id').value;
-  var body={nom:form.nom.value.trim(),site_web:form.site_web.value||null,commentaire:form.commentaire.value||null};
-  try{
-    if(editId){await api('PATCH','fournisseurs',body,'?id=eq.'+editId);}
-    else{await api('POST','fournisseurs',body);}
-    closeModal('modal-fournisseur'); form.reset();
-    document.getElementById('fourn-edit-id').value='';
-    document.getElementById('modal-fourn-title').textContent='+ NOUVEAU FOURNISSEUR';
-    await loadFournisseursParams();
-    toast((editId?'Fournisseur modifié':'Fournisseur ajouté')+' ✓','success');
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-
-async function deleteRow(table,id,reload){
-  if(!confirm('Supprimer cet élément ?')) return;
-  try{await api('DELETE',table,null,'?id=eq.'+id);await reload();toast('Supprimé ✓','success');}
-  catch(err){toast('Erreur : '+err.message,'error');}
-}
-
-/* ---- UI ---- */
-function showPage(name,e){
-  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
-  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
-  document.getElementById('page-'+name).classList.add('active');
-  if(e&&e.target) e.target.classList.add('active');
-  if(name==='parametres') loadParamsPage();
-  if(name==='objets') loadObjets();
-}
-
-function openModal(id){
-  document.getElementById(id).classList.add('open');
-  var today=new Date().toISOString().split('T')[0];
-  var ds=document.getElementById('date-stock'), da=document.getElementById('date-achat');
-  if(ds) ds.value=today;
-  if(da) da.value=today;
-}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-document.querySelectorAll('.modal-overlay').forEach(function(m){
-  m.addEventListener('click',function(e){if(e.target===m) m.classList.remove('open');});
-});
-
-function calcPrixG(){
-  var p=parseFloat(document.querySelector('[name=poids_g]').value)||0;
-  var pr=parseFloat(document.querySelector('[name=prix_euros]').value)||0;
-  var el=document.getElementById('preview-prix-g');
-  if(el) el.value=p>0?(pr/p).toFixed(4)+' €/g':'';
-}
-function calcPrixUnit(){
-  var q=parseFloat(document.querySelector('[name=quantite]').value)||0;
-  var pr=parseFloat(document.querySelector('[name=prix_total_euros]').value)||0;
-  var el=document.getElementById('preview-prix-unit');
-  if(el) el.value=q>0?(pr/q).toFixed(4)+' €/unité':'';
-}
-function badgeMatiere(m){var map={'PLA':'badge-pla','PLA+':'badge-pla','PETG':'badge-petg','ABS':'badge-abs','TPU':'badge-tpu'};return map[m]||'badge-other';}
-function colorHex(n){var m={'Blanc':'#e0e0e0','Noir':'#1a1a1a','Gris':'#888','Rouge':'#e74c3c','Bleu':'#3498db','Vert':'#2ecc71','Jaune':'#f1c40f','Orange':'#e67e22','Rose':'#ff69b4','Violet':'#9b59b6','Marron':'#8B4513','Transparent':'rgba(0,0,0,0.1)','Or':'#FFD700','Argent':'#C0C0C0'};return m[n]||'#aaa';}
-
-var toastTimer;
-function toast(msg,type){
-  type=type||'success';
-  var el=document.getElementById('toast');
-  el.textContent=msg; el.className='toast '+type+' show';
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){el.classList.remove('show');},3000);
-}
-
-/* ======= SOUS-ONGLETS ======= */
-function showSubPage(pageId, subName, e) {
-  var page = document.getElementById('page-'+pageId);
-  page.querySelectorAll('.subpage').forEach(function(p){p.classList.remove('active');});
-  page.querySelectorAll('.subnav-btn').forEach(function(b){b.classList.remove('active');});
-  document.getElementById('subpage-'+subName).classList.add('active');
-  if(e&&e.target) e.target.classList.add('active');
-  if(subName==='consommables') loadConsommables();
-  if(subName==='paramcalcul') loadParamCalcul();
-  if(subName==='calculprix') loadCalculsPrix();
-}
-
-/* ======= ACCESSOIRES : DURÉE DE VIE ======= */
-function calcCoutHeure() {
-  var duree = document.getElementById('acc-duree-vie').value;
-  var pu = parseFloat(document.querySelector('#form-accessoire [name=prix_total_euros]')&&document.querySelector('#form-accessoire [name=prix_total_euros]').value)||0;
-  var qte = parseFloat(document.querySelector('#form-accessoire [name=quantite]')&&document.querySelector('#form-accessoire [name=quantite]').value)||1;
-  var prixUnit = qte>0 ? pu/qte : 0;
-  var heures = parseHHmm(duree)/60;
-  var cout = document.getElementById('acc-cout-heure');
-  if(cout) cout.value = heures>0 ? (prixUnit/heures).toFixed(4)+' €/h' : '';
-}
-
-/* ======= CONSOMMABLES ======= */
-var consommables=[];
-async function loadConsommables(){
-  try{
-    var data=await api('GET','consommables',null,'?order=created_at.desc');
-    consommables=data||[];
-    renderConsommables(consommables);
-    populateConsoSelects();
-  }catch(err){document.getElementById('tbody-consommables').innerHTML='<tr class="empty-row"><td colspan="7">Erreur de chargement</td></tr>';}
-}
-function renderConsommables(data){
-  document.getElementById('count-consommables').textContent=data.length;
-  var tbody=document.getElementById('tbody-consommables');
-  if(!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="7">Aucun consommable — cliquez sur "+ Ajouter"</td></tr>';return;}
-  tbody.innerHTML=data.map(function(r){
-    return '<tr><td><strong>'+esc(r.produit||'—')+'</strong></td><td>'+esc(r.fournisseur||'—')+'</td><td style="font-family:var(--font-mono);font-size:12px">'+(r.date_achat||'—')+'</td><td style="font-family:var(--font-mono)">'+(r.quantite||'—')+'</td><td style="font-family:var(--font-mono)">'+(r.prix_unitaire!=null?parseFloat(r.prix_unitaire).toFixed(2)+' €':'—')+'</td><td style="font-family:var(--font-mono)">'+(r.cout_par_produit!=null?parseFloat(r.cout_par_produit).toFixed(2)+' €':'—')+'</td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditConsommable(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'consommables\',\''+r.id+'\',loadConsommables)">✕</button></div></td></tr>';
-  }).join('');
-}
-function openAddConsommable(){
-  document.getElementById('conso-edit-id').value='';
-  document.getElementById('modal-conso-title').textContent='+ NOUVEAU CONSOMMABLE';
-  document.getElementById('btn-save-conso').textContent='Enregistrer';
-  document.getElementById('form-consommable').reset();
-  var d=new Date().toISOString().split('T')[0];
-  document.getElementById('conso-date-achat').value=d;
-  openModal('modal-consommable');
-}
-async function openEditConsommable(id){
-  try{
-    var data=await api('GET','consommables',null,'?id=eq.'+id+'&select=*');
-    if(!data||!data.length){toast('Introuvable','error');return;}
-    var r=data[0];
-    document.getElementById('conso-edit-id').value=r.id;
-    document.getElementById('modal-conso-title').textContent='✏️ MODIFIER CONSOMMABLE';
-    document.getElementById('btn-save-conso').textContent='Enregistrer les modifications';
-    openModal('modal-consommable');
-    var form=document.getElementById('form-consommable');
-    form.produit.value=r.produit||''; form.fournisseur.value=r.fournisseur||'';
-    document.getElementById('conso-date-achat').value=r.date_achat||'';
-    form.quantite.value=r.quantite||''; form.prix_unitaire.value=r.prix_unitaire||'';
-    form.cout_par_produit.value=r.cout_par_produit||'';
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-async function saveConsommable(e){
-  e.preventDefault();
-  var form=e.target, btn=document.getElementById('btn-save-conso');
-  var editId=document.getElementById('conso-edit-id').value;
-  btn.textContent='...'; btn.disabled=true;
-  try{
-    var body={produit:form.produit.value.trim(),fournisseur:form.fournisseur.value||null,date_achat:form.date_achat.value||null,quantite:parseFloat(form.quantite.value)||null,prix_unitaire:parseFloat(form.prix_unitaire.value)||null,cout_par_produit:parseFloat(form.cout_par_produit.value)||null};
-    if(editId){await api('PATCH','consommables',body,'?id=eq.'+editId);toast('Modifié ✓','success');}
-    else{await api('POST','consommables',body);toast('Ajouté ✓','success');}
-    closeModal('modal-consommable'); form.reset();
-    await loadConsommables();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-  btn.textContent='Enregistrer'; btn.disabled=false;
-}
-function populateConsoSelects(){
-  [1,2,3].forEach(function(i){
-    var sel=document.getElementById('param-conso-'+i);
-    if(!sel) return;
-    var cur=sel.value;
-    sel.innerHTML='<option value="">— Choisir —</option>';
-    consommables.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.produit;o.dataset.prix=c.prix_unitaire||0;sel.appendChild(o);});
-    sel.value=cur;
-  });
-}
-function updateParamConsoPrice(i){
-  var sel=document.getElementById('param-conso-'+i);
-  var opt=sel.options[sel.selectedIndex];
-  var prix=parseFloat(opt&&opt.dataset.prix)||0;
-  var qte=parseFloat(document.getElementById('param-conso-'+i+'-qte').value)||0;
-  var el=document.getElementById('param-conso-'+i+'-prix');
-  if(el) el.value=(prix*qte).toFixed(2)+' €';
-}
-
-/* ======= PARAMÈTRES DE CALCUL ======= */
-var paramCalcul=null;
-var filaments=[];
-async function loadParamCalcul(){
-  try{
-    var data=await api('GET','param_calcul_prix',null,'?limit=1');
-    if(data&&data.length){
-      paramCalcul=data[0];
-      fillParamForm(paramCalcul);
-    }
-    if(consommables.length===0) await loadConsommables();
-    else populateConsoSelects();
-  }catch(err){toast('Erreur chargement paramètres','error');}
-}
-function fillParamForm(r){
-  var form=document.getElementById('form-paramcalcul');
-  if(!form) return;
-  document.getElementById('param-edit-id').value=r.id||'';
-  ['prix_kwh','conso_imprimante','usure_par_produit','cout_maintenance','taux_horaire_mo','cout_fiche_produit','nb_produit_rentabilite','cout_logistique_unitaire','site_vente','cout_mise_en_vente','pct_charge_vente','taux_marge_vente','taux_ursaff','taux_impot'].forEach(function(f){
-    if(form[f]) form[f].value=r[f]!=null?r[f]:'';
-  });
-  updateCoutFichePreview();
-  updateTotalCoutHeure();
-  [1,2,3].forEach(function(i){
-    var sel=document.getElementById('param-conso-'+i);
-    if(sel&&r['conso_'+i+'_id']) sel.value=r['conso_'+i+'_id'];
-    var qte=document.getElementById('param-conso-'+i+'-qte');
-    if(qte) qte.value=r['conso_'+i+'_qte']||'';
-    updateParamConsoPrice(i);
-  });
-}
-function updateTotalCoutHeure(){
-  var prixEl=document.querySelector('#form-paramcalcul [name="prix_kwh"]');
-  var consoEl=document.querySelector('#form-paramcalcul [name="conso_imprimante"]');
-  var el=document.getElementById('preview-cout-heure-elec');
-  if(!el) return;
-  var prix=parseFloat(prixEl&&prixEl.value)||0;
-  var conso=parseFloat(consoEl&&consoEl.value)||0;
-  el.value=(prix>0&&conso>0)?(prix*conso).toFixed(4)+' €/h':'';
-}
-function updateCoutFichePreview(){
-  var form=document.getElementById('form-paramcalcul');
-  if(!form) return;
-  var cout=parseFloat(form.cout_fiche_produit&&form.cout_fiche_produit.value)||0;
-  var nb=parseInt(form.nb_produit_rentabilite&&form.nb_produit_rentabilite.value)||1;
-  var el=document.getElementById('preview-cout-fiche');
-  if(el) el.value=nb>0?(cout/nb).toFixed(4)+' €':'';
-}
-async function saveParamCalcul(e){
-  e.preventDefault();
-  var form=e.target;
-  var editId=document.getElementById('param-edit-id').value;
-  var body={
-    prix_kwh:parseFloat(form.prix_kwh.value)||null,
-    conso_imprimante:parseFloat(form.conso_imprimante.value)||null,
-    usure_par_produit:parseFloat(form.usure_par_produit.value)||null,
-    cout_maintenance:parseFloat(form.cout_maintenance.value)||null,
-    taux_horaire_mo:parseFloat(form.taux_horaire_mo.value)||null,
-    cout_fiche_produit:parseFloat(form.cout_fiche_produit.value)||null,
-    nb_produit_rentabilite:parseInt(form.nb_produit_rentabilite.value)||null,
-    cout_logistique_unitaire:parseFloat(form.cout_logistique_unitaire.value)||null,
-    site_vente:form.site_vente.value||null,
-    cout_mise_en_vente:parseFloat(form.cout_mise_en_vente.value)||null,
-    pct_charge_vente:parseFloat(form.pct_charge_vente.value)||null,
-    taux_marge_vente:parseFloat(form.taux_marge_vente.value)||null,
-    taux_ursaff:parseFloat(form.taux_ursaff.value)||null,
-    taux_impot:parseFloat(form.taux_impot.value)||null
-  };
-  try{
-    if(editId){await api('PATCH','param_calcul_prix',body,'?id=eq.'+editId);paramCalcul={id:editId,...body};}
-    else{var res=await api('POST','param_calcul_prix',body);paramCalcul=Array.isArray(res)?res[0]:res;document.getElementById('param-edit-id').value=paramCalcul.id;}
-    toast('Paramètres enregistrés ✓','success');
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-/* ======= FIN PARAMÈTRES ======= */
-
-/* ======= MODULE OBJETS À VENDRE ======= */
-var objets=[];
-
-async function loadObjets(){
-  try{
-    var data=await api('GET','objets_vente',null,'?order=created_at.desc');
-    objets=data||[];
-    renderObjets(objets);
-  }catch(err){
-    document.getElementById('tbody-objets').innerHTML='<tr class="empty-row"><td colspan="7">Table introuvable — créez-la dans Supabase</td></tr>';
-  }
-}
-
-function renderObjets(data){
-  var tbody=document.getElementById('tbody-objets');
-  document.getElementById('count-objets').textContent=data.length;
-  document.getElementById('stat-obj-total').textContent=data.length;
-  document.getElementById('stat-obj-multi').textContent=data.filter(function(r){return r.multi_couleur;}).length;
-  var cats=new Set(data.map(function(r){return r.categorie;}).filter(Boolean)).size;
-  document.getElementById('stat-obj-cats').textContent=cats;
-  if(!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="7">Aucun objet — cliquez sur "+ Ajouter"</td></tr>';return;}
-  tbody.innerHTML=data.map(function(r){
-    return '<tr><td><strong>'+esc(r.nom||'—')+'</strong></td><td>'+esc(r.categorie||'—')+'</td><td><span class="color-dot" style="background:'+colorHex(r.couleur_principale)+'"></span>'+esc(r.couleur_principale||'—')+'</td><td style="font-family:var(--font-mono)">'+(r.nb_pieces||0)+'</td><td><span class="badge '+(r.multi_couleur?'badge-yes':'badge-no')+'">'+(r.multi_couleur?'Oui':'Non')+'</span></td><td style="font-family:var(--font-mono)">'+esc(r.temps_total||'—')+'</td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditObjet(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'objets_vente\',\''+r.id+'\',loadObjets)">✕</button></div></td></tr>';
-  }).join('');
-}
-
-function populateObjCouleurs(){
-  for(var i=0;i<=6;i++){
-    var sel=document.getElementById('sel-obj-couleur-'+i);
-    if(!sel) continue;
-    sel.innerHTML='<option value="">— Choisir —</option>';
-    couleurs.forEach(function(c){var o=document.createElement('option');o.value=c.nom;o.textContent=c.nom;sel.appendChild(o);});
-  }
-}
-
-function openAddObjet(){
-  document.getElementById('obj-edit-id').value='';
-  document.getElementById('modal-obj-title').textContent='+ NOUVEL OBJET À VENDRE';
-  document.getElementById('btn-save-obj').textContent='Enregistrer';
-  document.getElementById('form-objet').reset();
-  document.getElementById('obj-nb-pieces').value='0';
-  updateModules();
-  populateObjCouleurs();
-  openModal('modal-objet');
-}
-
-async function openEditObjet(id){
-  try{
-    var data=await api('GET','objets_vente',null,'?id=eq.'+id+'&select=*');
-    if(!data||!data.length){toast('Objet introuvable','error');return;}
-    var r=data[0];
-    document.getElementById('obj-edit-id').value=r.id;
-    document.getElementById('modal-obj-title').textContent='✏️ MODIFIER OBJET';
-    document.getElementById('btn-save-obj').textContent='Enregistrer les modifications';
-    populateObjCouleurs();
-    openModal('modal-objet');
-    var form=document.getElementById('form-objet');
-    form.nom.value=r.nom||'';
-    form.categorie.value=r.categorie||'';
-    form.description.value=r.description||'';
-    document.getElementById('chk-multi-couleur').checked=r.multi_couleur||false;
-    document.getElementById('sel-obj-couleur-0').value=r.couleur_principale||'';
-    document.getElementById('obj-nb-pieces').value=r.nb_pieces||0;
-    document.getElementById('obj-temps-0').value=r.temps_principal||'';
-    document.getElementById('obj-qte-0').value=r.qte_matiere||'';
-    document.getElementById('obj-qualite').value=r.qualite_impression||'';
-    for(var i=1;i<=6;i++){
-      if(form['piece_'+i+'_nom']) form['piece_'+i+'_nom'].value=r['piece_'+i+'_nom']||'';
-      if(form['piece_'+i+'_desc']) form['piece_'+i+'_desc'].value=r['piece_'+i+'_desc']||'';
-      var tel=document.getElementById('obj-temps-'+i); if(tel) tel.value=r['piece_'+i+'_temps']||'';
-      var cel=document.getElementById('sel-obj-couleur-'+i); if(cel) cel.value=r['piece_'+i+'_couleur']||'';
-      var qel=document.getElementById('obj-qte-'+i); if(qel) qel.value=r['piece_'+i+'_qte']||'';
-    }
-    updateModules();
-    calcTempsTotal();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-
-async function saveObjet(e){
-  e.preventDefault();
-  var form=e.target, btn=document.getElementById('btn-save-obj');
-  var editId=document.getElementById('obj-edit-id').value;
-  btn.textContent='...'; btn.disabled=true;
-  try{
-    var body={
-      nom:form.nom.value.trim(), categorie:form.categorie.value||null,
-      description:form.description.value||null, multi_couleur:form.multi_couleur.checked,
-      couleur_principale:form.couleur_principale.value||null,
-      nb_pieces:parseInt(form.nb_pieces.value)||0,
-      temps_principal:form.temps_principal.value||null,
-      qte_matiere:parseFloat(form.qte_matiere.value)||null,
-      temps_total:document.getElementById('obj-temps-total').value||null,
-      qualite_impression:parseFloat(form.qualite_impression.value)||null
-    };
-    for(var i=1;i<=6;i++){
-      body['piece_'+i+'_nom']=form['piece_'+i+'_nom'].value||null;
-      body['piece_'+i+'_desc']=form['piece_'+i+'_desc'].value||null;
-      body['piece_'+i+'_temps']=document.getElementById('obj-temps-'+i).value||null;
-      body['piece_'+i+'_couleur']=form['piece_'+i+'_couleur'].value||null;
-      body['piece_'+i+'_qte']=parseFloat(document.getElementById('obj-qte-'+i).value)||null;
-    }
-    if(editId){await api('PATCH','objets_vente',body,'?id=eq.'+editId);toast('Objet modifié ✓','success');}
-    else{await api('POST','objets_vente',body);toast('Objet ajouté ✓','success');}
-    closeModal('modal-objet'); form.reset();
-    await loadObjets();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-  btn.textContent='Enregistrer'; btn.disabled=false;
-}
-
-function updateModules(){
-  var nb=parseInt(document.getElementById('obj-nb-pieces').value)||0;
-  for(var i=1;i<=6;i++){
-    var s=document.getElementById('obj-module-'+i);
-    if(s) s.style.display=i<=nb?'block':'none';
-  }
-  calcTempsTotal();
-}
-
-function parseHHmm(str){
-  if(!str) return 0;
-  var p=str.split(':');
-  return (parseInt(p[0])||0)*60+(parseInt(p[1])||0);
-}
-function formatHHmm(mins){
-  if(!mins) return '';
-  return Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0');
-}
-function calcTempsTotal(){
-  var nb=parseInt(document.getElementById('obj-nb-pieces').value)||0;
-  var total=parseHHmm(document.getElementById('obj-temps-0').value);
-  for(var i=1;i<=nb;i++){var el=document.getElementById('obj-temps-'+i);if(el) total+=parseHHmm(el.value);}
-  document.getElementById('obj-temps-total').value=total>0?formatHHmm(total):'';
-}
-/* ======= FIN MODULE OBJETS ======= */
-
-/* ======= CALCUL DU PRIX ======= */
-var calculsData=[];
-async function loadCalculsPrix(){
-  try{
-    // Charger objets si besoin (pour lookup nom côté client, pas de FK join)
-    if(!objets||!objets.length){var od=await api('GET','objets_vente',null,'?select=id,nom&order=nom');objets=od||[];}
-    var data=await api('GET','calculs_prix',null,'?select=*&order=created_at.desc');
-    calculsData=data||[];
-    renderCalculsPrix(calculsData);
-  }catch(err){
-    var tb=document.getElementById('tbody-calculprix');
-    if(tb) tb.innerHTML='<tr class="empty-row"><td colspan="8">Erreur : '+esc(err.message)+'</td></tr>';
-  }
-}
-function renderCalculsPrix(data){
-  var tbody=document.getElementById('tbody-calculprix');
-  if(!data||!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="8">Cliquez sur "+ Nouveau calcul"</td></tr>';return;}
-  tbody.innerHTML=data.map(function(r){
-    var objNom=r.objet_id?(objets.find(function(o){return o.id===r.objet_id;})||{}).nom||'—':'—';
-    return '<tr><td><strong>'+esc(objNom)+'</strong></td><td style="font-family:var(--font-mono)">'+(r.cout_produit_reel!=null?parseFloat(r.cout_produit_reel).toFixed(2)+' €':'—')+'</td><td style="font-family:var(--font-mono)">'+(r.cout_produit_echec!=null?parseFloat(r.cout_produit_echec).toFixed(2)+' €':'—')+'</td><td style="font-family:var(--font-mono);color:var(--teal)">'+(r.prix_vente_sans_echec!=null?parseFloat(r.prix_vente_sans_echec).toFixed(2)+' €':'—')+'</td><td style="font-family:var(--font-mono);color:var(--teal)">'+(r.prix_vente_avec_echec!=null?parseFloat(r.prix_vente_avec_echec).toFixed(2)+' €':'—')+'</td><td style="font-family:var(--font-mono)">'+(r.prix_moyen_constate!=null?parseFloat(r.prix_moyen_constate).toFixed(2)+' €':'—')+'</td><td style="font-size:12px;color:var(--text2)">'+(r.date_prix_moyen||'—')+'</td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditCalculPrix(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'calculs_prix\',\''+r.id+'\',loadCalculsPrix)">✕</button></div></td></tr>';
-  }).join('');
-}
-
-function buildFilamentsUI(){
-  var html='<div style="display:grid;grid-template-columns:3fr 1fr 1fr;gap:8px;margin-bottom:4px;font-family:var(--font-mono);font-size:10px;color:var(--text3);text-transform:uppercase">';
-  html+='<span>Filament</span><span>Qté (g)</span><span>Coût (€)</span></div>';
-  for(var i=1;i<=10;i++){
-    html+='<div style="display:grid;grid-template-columns:3fr 1fr 1fr;gap:8px;margin-bottom:6px;align-items:center">';
-    html+='<select id="calc-fil-'+i+'" onchange="onFilamentChange('+i+')" style="font-size:13px"><option value="">— Filament '+i+' —</option></select>';
-    html+='<input type="number" id="calc-fil-'+i+'-qte" placeholder="g" step="0.01" min="0" oninput="calcTotalFilaments()" style="font-size:13px">';
-    html+='<input type="text" id="calc-fil-'+i+'-prix" class="calc-field" readonly placeholder="0.00 €" style="font-size:12px">';
-    html+='</div>';
-  }
-  var container=document.getElementById('calc-filaments-container');
-  if(container) container.innerHTML=html;
-}
-
-function populateCalcFilaments(){
-  for(var i=1;i<=10;i++){
-    var sel=document.getElementById('calc-fil-'+i);
-    if(!sel) continue;
-    var cur=sel.value;
-    sel.innerHTML='<option value="">— Filament '+i+' —</option>';
-    filaments.forEach(function(f){
-      var o=document.createElement('option');
-      o.value=f.id; o.textContent=f.id_bobine+' – '+f.marque+' '+f.couleur+' ('+f.type_matiere+')';
-      o.dataset.prixg=f.prix_par_gramme||0;
-      sel.appendChild(o);
-    });
-    sel.value=cur;
-  }
-}
-
-function onFilamentChange(i){
-  var sel=document.getElementById('calc-fil-'+i);
-  var opt=sel.options[sel.selectedIndex];
-  var prixG=parseFloat(opt&&opt.dataset.prixg)||0;
-  document.getElementById('calc-fil-'+i+'-prixg')||(function(){})(); // skip if not present
-  calcTotalFilaments();
-}
-
-function calcTotalFilaments(){
-  var totalQte=0, totalCout=0;
-  for(var i=1;i<=10;i++){
-    var sel=document.getElementById('calc-fil-'+i); if(!sel) continue;
-    var opt=sel.options[sel.selectedIndex];
-    var prixG=parseFloat(opt&&opt.dataset.prixg)||0;
-    var qte=parseFloat(document.getElementById('calc-fil-'+i+'-qte').value)||0;
-    var cout=prixG*qte;
-    var prixEl=document.getElementById('calc-fil-'+i+'-prix');
-    if(prixEl) prixEl.value=cout>0?cout.toFixed(4)+' €':'';
-    totalQte+=qte; totalCout+=cout;
-  }
-  var tm=document.getElementById('calc-total-matiere'); if(tm) tm.textContent=totalQte.toFixed(1)+' g';
-  var tc=document.getElementById('calc-total-fil-cout'); if(tc) tc.textContent=totalCout.toFixed(4)+' €';
-  calcResultats();
-}
-
-function buildAccessoiresCheckboxes(){
-  var el=document.getElementById('calc-accessoires-list');
-  if(!el) return;
-  if(!achatsAccessoires||!achatsAccessoires.length){el.innerHTML='<span style="color:var(--text3)">Aucun accessoire en base</span>';return;}
-  el.innerHTML=achatsAccessoires.map(function(a){
-    return '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 8px;background:var(--bg2);border-radius:6px;font-size:13px"><input type="checkbox" value="'+a.id+'" data-cout="'+(a.prix_par_impression||0)+'" onchange="calcTotalAccessoires()" style="accent-color:var(--accent)">'+a.produit+'<span style="font-family:var(--font-mono);font-size:11px;color:var(--text3)"> ('+parseFloat(a.prix_par_impression||0).toFixed(4)+'€/imp)</span></label>';
-  }).join('');
-}
-
-function calcTotalAccessoires(){
-  var total=0;
-  document.querySelectorAll('#calc-accessoires-list input[type=checkbox]:checked').forEach(function(cb){
-    total+=parseFloat(cb.dataset.cout)||0;
-  });
-  var el=document.getElementById('calc-total-acc-cout'); if(el) el.textContent=total.toFixed(4)+' €';
-  calcResultats();
-}
-
-var achatsAccessoires=[];
-async function openAddCalculPrix(){
-  try{
-  document.getElementById('calc-edit-id').value='';
-  document.getElementById('modal-calc-title').textContent='💰 NOUVEAU CALCUL DE PRIX';
-  document.getElementById('btn-save-calc').textContent='💾 Enregistrer';
-  document.getElementById('form-calculprix').reset();
-  buildFilamentsUI();
-  // Charger paramètres
-  if(!paramCalcul) await loadParamCalcul();
-  // Charger filaments
-  if(!filaments.length){var fd=await api('GET','filaments',null,'?order=marque');filaments=fd||[];}
-  populateCalcFilaments();
-  // Charger accessoires
-  var ad=await api('GET','achats_accessoires',null,'?order=produit');
-  achatsAccessoires=ad||[];
-  buildAccessoiresCheckboxes();
-  // Pré-remplir depuis params
-  if(paramCalcul){
-    var pct=document.getElementById('calc-pct-charge');
-    if(pct) pct.value=paramCalcul.pct_charge_vente||0.2;
-    var cfiche=document.getElementById('calc-cout-fiche');
-    if(cfiche&&paramCalcul.cout_fiche_produit&&paramCalcul.nb_produit_rentabilite)
-      cfiche.value=(paramCalcul.cout_fiche_produit/paramCalcul.nb_produit_rentabilite).toFixed(4)+' €';
-    var clog=document.getElementById('calc-cout-logistique');
-    if(clog) clog.value=paramCalcul.cout_logistique_unitaire?paramCalcul.cout_logistique_unitaire.toFixed(2)+' €':'';
-    var cusure=document.getElementById('calc-cout-usure');
-    if(cusure) cusure.value=paramCalcul.usure_par_produit?paramCalcul.usure_par_produit.toFixed(2)+' €':'';
-    var cmaint=document.getElementById('calc-cout-maintenance');
-    if(cmaint) cmaint.value=paramCalcul.cout_maintenance?paramCalcul.cout_maintenance.toFixed(2)+' €':'';
-    var cvente=document.getElementById('calc-cout-vente');
-    if(cvente) cvente.value=paramCalcul.cout_mise_en_vente?paramCalcul.cout_mise_en_vente.toFixed(2)+' €':'';
-  }
-  // Peupler select objet
-  var sel=document.getElementById('sel-calc-objet');
-  sel.innerHTML='<option value="">— Choisir un objet —</option>';
-  if(!objets.length){var od=await api('GET','objets_vente',null,'?order=nom');objets=od||[];}
-  objets.forEach(function(o){var opt=document.createElement('option');opt.value=o.id;opt.textContent=o.nom;sel.appendChild(opt);});
-  openModal('modal-calculprix');
-  }catch(err){toast('Erreur ouverture formulaire : '+err.message,'error');}
-}
-
-function onObjetChange(){
-  var sel=document.getElementById('sel-calc-objet');
-  var objet=objets.find(function(o){return o.id===sel.value;});
-  var container=document.getElementById('calc-modules-list');
-  if(!objet){container.innerHTML='<span style="color:var(--text3)">Sélectionnez d\'abord un produit</span>';return;}
-  var items=[{label:'Produit principal',temps:objet.temps_principal,qte:objet.qte_matiere,couleur:objet.couleur_principale,idx:'0'}];
-  for(var i=1;i<=objet.nb_pieces;i++){
-    if(objet['piece_'+i+'_nom']) items.push({label:objet['piece_'+i+'_nom'],temps:objet['piece_'+i+'_temps'],qte:objet['piece_'+i+'_qte'],couleur:objet['piece_'+i+'_couleur'],idx:String(i)});
-  }
-  container.innerHTML=items.map(function(it){
-    return '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 10px;background:var(--bg2);border-radius:6px;font-size:13px"><input type="checkbox" value="'+it.idx+'" data-temps="'+esc(it.temps||'')+'" data-qte="'+(it.qte||0)+'" data-couleur="'+esc(it.couleur||'')+'" onchange="calcModulesTotal()" style="accent-color:var(--accent)" checked>'+esc(it.label)+(it.temps?' <span style="font-family:var(--font-mono);font-size:11px;color:var(--text3)">('+esc(it.temps)+')</span>':'')+'</label>';
-  }).join('');
-  calcModulesTotal();
-}
-
-function calcModulesTotal(){
-  var totalMins=0, totalQte=0;
-  var couleurs=new Set();
-  document.querySelectorAll('#calc-modules-list input[type=checkbox]:checked').forEach(function(cb){
-    totalMins+=parseHHmm(cb.dataset.temps);
-    totalQte+=parseFloat(cb.dataset.qte)||0;
-    if(cb.dataset.couleur) couleurs.add(cb.dataset.couleur);
-  });
-  var tt=document.getElementById('calc-temps-total'); if(tt) tt.value=totalMins>0?formatHHmm(totalMins):'';
-  var qt=document.getElementById('calc-qte-total'); if(qt) qt.value=totalQte.toFixed(1)+' g';
-  var nc=document.getElementById('calc-nb-couleurs'); if(nc) nc.value=couleurs.size||'';
-  // Pré-remplir le champ "Total heure d'impression" avec le total des modules
-  var nh=document.getElementById('calc-nb-heures'); if(nh) nh.value=totalMins>0?formatHHmm(totalMins):'';
-  calcTotalElec();
-  prefillFilamentsFromModules();
-  calcResultats();
-}
-
-function prefillFilamentsFromModules(){
-  // Collecter les modules cochés dans l'ordre
-  var modules=[];
-  document.querySelectorAll('#calc-modules-list input[type=checkbox]:checked').forEach(function(cb){
-    modules.push({
-      couleur:(cb.dataset.couleur||'').trim().toLowerCase(),
-      qte:cb.dataset.qte||''
-    });
-  });
-
-  for(var i=1;i<=10;i++){
-    var sel=document.getElementById('calc-fil-'+i);
-    var qteEl=document.getElementById('calc-fil-'+i+'-qte');
-    var prixEl=document.getElementById('calc-fil-'+i+'-prix');
-    if(!sel) continue;
-
-    var mod=modules[i-1];
-    if(mod){
-      // Chercher le filament correspondant par couleur (boucle explicite)
-      var filamentTrouve=null;
-      var coul=mod.couleur;
-      if(coul){
-        for(var fi=0;fi<filaments.length;fi++){
-          if(filaments[fi].couleur&&filaments[fi].couleur.trim().toLowerCase()===coul){
-            filamentTrouve=filaments[fi];
-            break;
-          }
-        }
-      }
-
-      // Sélectionner l'option via selectedIndex (plus fiable que sel.value=id)
-      sel.selectedIndex=0;
-      if(filamentTrouve){
-        for(var oi=0;oi<sel.options.length;oi++){
-          if(sel.options[oi].value===String(filamentTrouve.id)){
-            sel.selectedIndex=oi;
-            break;
-          }
-        }
-      }
-
-      if(qteEl) qteEl.value=mod.qte||'';
-
-      var prixG=filamentTrouve?(parseFloat(filamentTrouve.prix_par_gramme)||0):0;
-      var qte=parseFloat(mod.qte)||0;
-      if(prixEl) prixEl.value=(prixG>0&&qte>0)?(prixG*qte).toFixed(4)+' €':'';
-    } else {
-      sel.selectedIndex=0;
-      if(qteEl) qteEl.value='';
-      if(prixEl) prixEl.value='';
-    }
-  }
-  calcTotalFilaments();
-}
-
-function calcTotalElec(){
-  var heures=parseHHmm((document.getElementById('calc-nb-heures')||{}).value||'')/60;
-  var prix=(paramCalcul&&paramCalcul.prix_kwh)||0;
-  var conso=(paramCalcul&&paramCalcul.conso_imprimante)||1;
-  var el=document.getElementById('calc-cout-elec');
-  if(el) el.value=heures>0?(heures*prix*conso).toFixed(4)+' €':'';
-  calcResultats();
-}
-
-function calcTotalMO(){
-  var nb=parseFloat((document.getElementById('calc-nb-mo')||{}).value)||0;
-  var taux=(paramCalcul&&paramCalcul.taux_horaire_mo)||0;
-  var el=document.getElementById('calc-cout-mo');
-  if(el) el.value=nb>0?(nb*taux).toFixed(2)+' €':'';
-  calcResultats();
-}
-
-function getFieldVal(id){return parseFloat((document.getElementById(id)||{}).value)||0;}
-
-function calcResultats(){
-  // Collecter tous les coûts
-  var filCout=parseFloat((document.getElementById('calc-total-fil-cout')||{}).textContent)||0;
-  var accCout=parseFloat((document.getElementById('calc-total-acc-cout')||{}).textContent)||0;
-  var ficheCout=getFieldVal('calc-cout-fiche')||0; // remove € unit
-  var ficheTxt=((document.getElementById('calc-cout-fiche')||{}).value||'').replace(' €','');
-  ficheCout=parseFloat(ficheTxt)||0;
-  var logTxt=((document.getElementById('calc-cout-logistique')||{}).value||'').replace(' €','');
-  var logCout=parseFloat(logTxt)||0;
-  var elecTxt=((document.getElementById('calc-cout-elec')||{}).value||'').replace(' €','');
-  var elecCout=parseFloat(elecTxt)||0;
-  var usureTxt=((document.getElementById('calc-cout-usure')||{}).value||'').replace(' €','');
-  var usureCout=parseFloat(usureTxt)||0;
-  var maintTxt=((document.getElementById('calc-cout-maintenance')||{}).value||'').replace(' €','');
-  var maintCout=parseFloat(maintTxt)||0;
-  var moTxt=((document.getElementById('calc-cout-mo')||{}).value||'').replace(' €','');
-  var moCout=parseFloat(moTxt)||0;
-  var venteTxt=((document.getElementById('calc-cout-vente')||{}).value||'').replace(' €','');
-  var venteCout=parseFloat(venteTxt)||0;
-
-  var coutReel=filCout+accCout+ficheCout+logCout+elecCout+usureCout+maintCout+moCout+venteCout;
-  var taux=(parseFloat(document.getElementById('calc-taux-echec')&&document.getElementById('calc-taux-echec').value)||0)/100;
-  var coutEchec=coutReel*(1+taux);
-  var pct=parseFloat(document.getElementById('calc-pct-charge')&&document.getElementById('calc-pct-charge').value)||0;
-  var fabReel=coutReel*(1+pct);
-  var fabEchec=coutEchec*(1+pct);
-  var marge=(paramCalcul&&paramCalcul.taux_marge_vente)||3;
-  var prixSans=fabReel*marge;
-  var prixAvec=fabEchec*marge;
-
-  function setR(id,val){var el=document.getElementById(id);if(el) el.value=val.toFixed(2)+' €';}
-  setR('calc-cout-reel',coutReel);
-  setR('calc-cout-echec',coutEchec);
-  setR('calc-fab-reel',fabReel);
-  setR('calc-fab-echec',fabEchec);
-  setR('calc-prix-sans',prixSans);
-  setR('calc-prix-avec',prixAvec);
-}
-
-async function saveCalculPrix(e){
-  e.preventDefault();
-  var form=e.target, btn=document.getElementById('btn-save-calc');
-  var editId=document.getElementById('calc-edit-id').value;
-  btn.textContent='...'; btn.disabled=true;
-  try{
-    var modulesChecked=[];
-    document.querySelectorAll('#calc-modules-list input[type=checkbox]:checked').forEach(function(cb){modulesChecked.push(cb.value);});
-    var accIds=[];
-    document.querySelectorAll('#calc-accessoires-list input[type=checkbox]:checked').forEach(function(cb){accIds.push(cb.value);});
-    var body={
-      objet_id:form.objet_id.value||null,
-      modules_selectionnes:modulesChecked.join(','),
-      accessoires_ids:accIds.join(','),
-      nb_heures_impression:form.nb_heures_impression.value||null,
-      nb_heures_mo:parseFloat(form.nb_heures_mo.value)||null,
-      taux_echec:parseFloat(form.taux_echec.value)||null,
-      pct_charge_vente:parseFloat(form.pct_charge_vente.value)||null,
-      prix_moyen_constate:parseFloat(form.prix_moyen_constate.value)||null,
-      date_prix_moyen:form.date_prix_moyen.value||null,
-      cout_produit_reel:parseFloat(((document.getElementById('calc-cout-reel')||{}).value||'').replace(' €',''))||null,
-      cout_produit_echec:parseFloat(((document.getElementById('calc-cout-echec')||{}).value||'').replace(' €',''))||null,
-      cout_fabrication_reel:parseFloat(((document.getElementById('calc-fab-reel')||{}).value||'').replace(' €',''))||null,
-      cout_fabrication_echec:parseFloat(((document.getElementById('calc-fab-echec')||{}).value||'').replace(' €',''))||null,
-      prix_vente_sans_echec:parseFloat(((document.getElementById('calc-prix-sans')||{}).value||'').replace(' €',''))||null,
-      prix_vente_avec_echec:parseFloat(((document.getElementById('calc-prix-avec')||{}).value||'').replace(' €',''))||null
-    };
-    for(var i=1;i<=10;i++){
-      var sel=document.getElementById('calc-fil-'+i);
-      body['fil_'+i+'_id']=(sel&&sel.value)||null;
-      body['fil_'+i+'_qte']=parseFloat((document.getElementById('calc-fil-'+i+'-qte')||{}).value)||null;
-      var opt=sel&&sel.options[sel.selectedIndex];
-      body['fil_'+i+'_prix_g']=parseFloat(opt&&opt.dataset.prixg)||null;
-    }
-    body.total_cout_filaments=parseFloat(((document.getElementById('calc-total-fil-cout')||{}).textContent||'').replace(' €',''))||null;
-    body.total_cout_accessoires=parseFloat(((document.getElementById('calc-total-acc-cout')||{}).textContent||'').replace(' €',''))||null;
-
-    if(editId){await api('PATCH','calculs_prix',body,'?id=eq.'+editId);toast('Calcul modifié ✓','success');}
-    else{await api('POST','calculs_prix',body);toast('Calcul enregistré ✓','success');}
-    closeModal('modal-calculprix'); form.reset();
-    await loadCalculsPrix();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-  btn.textContent='💾 Enregistrer'; btn.disabled=false;
-}
-
-async function openEditCalculPrix(id){
-  await openAddCalculPrix();
-  try{
-    var data=await api('GET','calculs_prix',null,'?id=eq.'+id+'&select=*');
-    if(!data||!data.length) return;
-    var r=data[0];
-    document.getElementById('calc-edit-id').value=r.id;
-    document.getElementById('modal-calc-title').textContent='✏️ MODIFIER CALCUL';
-    var form=document.getElementById('form-calculprix');
-    form.objet_id.value=r.objet_id||'';
-    onObjetChange(); // crée les cases cochées par défaut
-
-    // Restaurer les modules sélectionnés (décocher ceux non sauvegardés)
-    if(r.modules_selectionnes!=null&&r.modules_selectionnes!==''){
-      var saved=r.modules_selectionnes.split(',').map(function(v){return v.trim();});
-      document.querySelectorAll('#calc-modules-list input[type=checkbox]').forEach(function(cb){
-        cb.checked=saved.indexOf(cb.value)!==-1;
-      });
-      calcModulesTotal(); // recalcule avec la sélection restaurée
-    }
-
-    form.nb_heures_impression.value=r.nb_heures_impression||'';
-    calcTotalElec();
-    form.nb_heures_mo.value=r.nb_heures_mo||'';
-    calcTotalMO();
-    form.taux_echec.value=r.taux_echec||'';
-    form.pct_charge_vente.value=r.pct_charge_vente||'';
-    form.prix_moyen_constate.value=r.prix_moyen_constate||'';
-    form.date_prix_moyen.value=r.date_prix_moyen||'';
-
-    // Restaurer les filaments via selectedIndex (plus fiable que sel.value=)
-    for(var i=1;i<=10;i++){
-      var sel=document.getElementById('calc-fil-'+i);
-      var qte=document.getElementById('calc-fil-'+i+'-qte');
-      if(qte) qte.value=r['fil_'+i+'_qte']||'';
-      if(sel&&r['fil_'+i+'_id']){
-        for(var oi=0;oi<sel.options.length;oi++){
-          if(sel.options[oi].value===String(r['fil_'+i+'_id'])){sel.selectedIndex=oi;break;}
-        }
-      }
-    }
-    calcTotalFilaments(); calcResultats();
-  }catch(err){toast('Erreur : '+err.message,'error');}
-}
-/* ======= FIN CALCUL DU PRIX ======= */
-
-/* ======= MODULE EXPORT ======= */
-function cleanFilament(r) {
-  return {
-    id_bobine: r.id_bobine||'', marque: r.marque||'', couleur: r.couleur||'',
-    type_matiere: r.type_matiere||'', format_bobine: r.format_bobine||'',
-    refill: r.refill?'oui':'non', entame: r.entame?'oui':'non',
-    poids_g: r.poids_g||0, prix_euros: r.prix_euros||0,
-    prix_par_gramme: r.prix_par_gramme||0, quantite: r.quantite||1,
-    date_mise_en_stock: r.date_mise_en_stock||'',
-    fournisseur: (r.fournisseurs&&r.fournisseurs.nom)||''
-  };
-}
-function cleanAccessoire(r) {
-  return {
-    produit: r.produit||'', type_produit: r.type_produit||'',
-    date_achat: r.date_achat||'', quantite: r.quantite||0,
-    prix_total_euros: r.prix_total_euros||0, prix_unitaire: r.prix_unitaire||0,
-    prix_par_impression: r.prix_par_impression||'',
-    inclure_dans_cout: r.inclure_dans_cout?'oui':'non',
-    stock_restant: r.stock_restant||'',
-    fournisseur: (r.fournisseurs&&r.fournisseurs.nom)||''
-  };
-}
-
-function toCSVString(data) {
-  if (!data.length) return '';
-  var headers = Object.keys(data[0]);
-  var rows = data.map(function(r) {
-    return headers.map(function(h) {
-      var v = r[h] === null || r[h] === undefined ? '' : r[h];
-      return '"' + String(v).replace(/"/g,'""') + '"';
-    }).join(',');
-  });
-  return [headers.join(',')].concat(rows).join('\n');
-}
-
-function downloadBlob(content, filename, mime) {
-  var blob = new Blob([content], {type: mime});
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-}
-
-function exportXlsx(rows, filename) {
-  var wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{}]), filename.replace('.xlsx',''));
-  XLSX.writeFile(wb, filename);
-}
-
-async function exportSelected(format) {
-  var doFil = document.getElementById('exp-filaments').checked;
-  var doAcc = document.getElementById('exp-accessoires').checked;
-  if (!doFil && !doAcc) { toast('Sélectionnez au moins un type de données', 'error'); return; }
-  toast('Préparation de l\'export...', 'success');
-  try {
-    var date = new Date().toISOString().slice(0,10);
-    var delay = 0;
-    if (doFil) {
-      var filData = await api('GET','filaments',null,'?select=*,fournisseurs(nom)&order=created_at.desc');
-      var filRows = (filData||[]).map(cleanFilament);
-      if (format === 'csv') downloadBlob('﻿'+toCSVString(filRows), 'tadam3d_filaments_'+date+'.csv', 'text/csv;charset=utf-8');
-      else exportXlsx(filRows, 'tadam3d_filaments_'+date+'.xlsx');
-      delay = 400;
-    }
-    if (doAcc) {
-      var accData = await api('GET','achats_accessoires',null,'?select=*,fournisseurs(nom)&order=created_at.desc');
-      var accRows = (accData||[]).map(cleanAccessoire);
-      setTimeout(function(){
-        if (format === 'csv') downloadBlob('﻿'+toCSVString(accRows), 'tadam3d_accessoires_'+date+'.csv', 'text/csv;charset=utf-8');
-        else exportXlsx(accRows, 'tadam3d_accessoires_'+date+'.xlsx');
-      }, delay);
-    }
-    var nb = (doFil?1:0)+(doAcc?1:0);
-    toast('Export '+format.toUpperCase()+' : '+nb+' fichier(s) téléchargé(s) ✓', 'success');
-  } catch(err) { toast('Erreur export : '+err.message, 'error'); }
-}
-/* ======= FIN MODULE EXPORT ======= */
-
-/* ======= MODULE IMPORT FILAMENTS ======= */
-var importRows = [];
-var importDuplicateAction = null;
-
-function openImportModal() { resetImport(); openModal('modal-import'); }
-
-function importDragOver(e) { e.preventDefault(); document.getElementById('import-drop').classList.add('dragover'); }
-function importDragLeave() { document.getElementById('import-drop').classList.remove('dragover'); }
-function importDrop(e) {
-  e.preventDefault();
-  importDragLeave();
-  var file = e.dataTransfer.files[0];
-  if (file) processImportFile(file);
-}
-function handleImportFile(e) { var file = e.target.files[0]; if (file) processImportFile(file); }
-
-async function processImportFile(file) {
-  var ext = file.name.split('.').pop().toLowerCase();
-  var rows = [];
-  try {
-    if (ext === 'csv') {
-      var text = await file.text();
-      rows = parseCSVToObjects(text);
-    } else if (ext === 'xlsx' || ext === 'xls') {
-      var buf = await file.arrayBuffer();
-      var wb = XLSX.read(buf);
-      var ws = wb.Sheets[wb.SheetNames[0]];
-      rows = XLSX.utils.sheet_to_json(ws, {defval:''});
-    } else {
-      toast('Format non supporté (.csv, .xlsx, .xls)', 'error'); return;
-    }
-  } catch(err) { toast('Erreur lecture fichier', 'error'); return; }
-
-  importRows = rows.map(normalizeImportRow).filter(function(r){ return r.id_bobine; });
-  if (!importRows.length) { toast('Aucune ligne valide — vérifiez la colonne id_bobine', 'error'); return; }
-  showImportPreview();
-}
-
-function parseCSVToObjects(text) {
-  var lines = text.trim().split(/\r?\n/);
-  if (lines.length < 2) return [];
-  var sep = lines[0].indexOf(';') > -1 ? ';' : ',';
-  var headers = lines[0].split(sep).map(function(h){ return h.trim().replace(/^"|"$/g,''); });
-  return lines.slice(1).filter(function(l){ return l.trim(); }).map(function(line){
-    var vals = line.split(sep);
-    var obj = {};
-    headers.forEach(function(h,i){ obj[h] = (vals[i]||'').trim().replace(/^"|"$/g,''); });
-    return obj;
-  });
-}
-
-function normalizeImportRow(row) {
-  var map = {
-    id_bobine:['id_bobine','id bobine','idbobine','id'],
-    marque:['marque','brand'],
-    couleur:['couleur','color','colour'],
-    type_matiere:['type_matiere','matiere','material','type matiere'],
-    format_bobine:['format_bobine','format'],
-    refill:['refill','recharge'],
-    entame:['entame','entamé','opened'],
-    poids_g:['poids_g','poids','weight'],
-    prix_euros:['prix_euros','prix','price'],
-    quantite:['quantite','quantité','qty','quantity'],
-    date_mise_en_stock:['date_mise_en_stock','date','date stock']
-  };
-  var norm = {};
-  Object.keys(row).forEach(function(k){
-    var kl = k.toLowerCase().trim();
-    Object.keys(map).forEach(function(target){
-      if (!norm[target] && map[target].indexOf(kl) > -1) norm[target] = row[k];
-    });
-  });
-  ['refill','entame'].forEach(function(f){
-    norm[f] = ['oui','true','1','yes'].indexOf(String(norm[f]||'').toLowerCase().trim()) > -1;
-  });
-  ['poids_g','prix_euros'].forEach(function(f){
-    norm[f] = parseFloat(String(norm[f]||'').replace(',','.')) || 0;
-  });
-  norm.quantite = parseInt(norm.quantite) || 1;
-  return norm;
-}
-
-async function showImportPreview() {
-  var existing = await api('GET','filaments',null,'?select=id_bobine').catch(function(){ return []; });
-  var existingSet = new Set((existing||[]).map(function(r){ return r.id_bobine; }));
-  var dups = importRows.filter(function(r){ return existingSet.has(r.id_bobine); });
-
-  document.getElementById('import-step-1').style.display = 'none';
-  document.getElementById('import-step-2').style.display = 'block';
-  document.getElementById('import-info').textContent = importRows.length + ' ligne(s) détectée(s)' + (importRows.length > 10 ? ' — aperçu des 10 premières' : '');
-
-  var tbody = document.getElementById('import-preview-body');
-  tbody.innerHTML = importRows.slice(0,10).map(function(r){
-    var dup = existingSet.has(r.id_bobine);
-    return '<tr class="'+(dup?'import-dup-row':'')+'"><td style="font-family:var(--font-mono)">'+esc(r.id_bobine||'—')+(dup?' ⚠️':'')+'</td><td>'+esc(r.marque||'—')+'</td><td>'+esc(r.couleur||'—')+'</td><td>'+esc(r.type_matiere||'—')+'</td><td>'+r.poids_g+'g</td><td>'+r.prix_euros.toFixed(2)+'€</td><td>'+r.quantite+'</td></tr>';
-  }).join('');
-
-  var dupBox = document.getElementById('import-dup-box');
-  if (dups.length > 0) {
-    importDuplicateAction = null;
-    document.getElementById('import-dup-count').textContent = dups.length + ' doublon(s) détecté(s)';
-    dupBox.style.display = 'block';
-  } else {
-    importDuplicateAction = 'ignore';
-    dupBox.style.display = 'none';
-  }
-}
-
-function setDupAction(action) {
-  importDuplicateAction = action;
-  document.getElementById('btn-dup-ignore').className = 'btn btn-ghost btn-sm' + (action==='ignore'?' btn-dup-active-ignore':'');
-  document.getElementById('btn-dup-overwrite').className = 'btn btn-warning btn-sm' + (action==='overwrite'?' btn-dup-active-overwrite':'');
-}
-
-async function confirmImport() {
-  if (document.getElementById('import-dup-box').style.display !== 'none' && !importDuplicateAction) {
-    toast('Choisissez comment gérer les doublons', 'error'); return;
-  }
-  var btn = document.getElementById('btn-confirm-import');
-  btn.textContent = '...'; btn.disabled = true;
-  try {
-    var existing = await api('GET','filaments',null,'?select=id,id_bobine');
-    var existingMap = {};
-    (existing||[]).forEach(function(r){ existingMap[r.id_bobine] = r.id; });
-
-    var toInsert = [], toUpdate = [];
-    importRows.forEach(function(r){
-      var body = {
-        id_bobine: r.id_bobine, marque: r.marque||null, couleur: r.couleur||null,
-        type_matiere: r.type_matiere||null, format_bobine: r.format_bobine||'Standard',
-        refill: r.refill, entame: r.entame, poids_g: r.poids_g,
-        prix_euros: r.prix_euros, quantite: r.quantite,
-        date_mise_en_stock: r.date_mise_en_stock||null
-      };
-      if (existingMap[r.id_bobine]) {
-        if (importDuplicateAction === 'overwrite') toUpdate.push({id: existingMap[r.id_bobine], body: body});
-      } else {
-        toInsert.push(body);
-      }
-    });
-
-    var ops = [];
-    if (toInsert.length) ops.push(api('POST','filaments',toInsert));
-    toUpdate.forEach(function(u){ ops.push(api('PATCH','filaments',u.body,'?id=eq.'+u.id)); });
-    await Promise.all(ops);
-
-    closeModal('modal-import');
-    resetImport();
-    await loadFilaments();
-    toast('Import réussi : '+toInsert.length+' ajouté(s)'+(toUpdate.length?', '+toUpdate.length+' mis à jour':''), 'success');
-  } catch(err) { toast('Erreur import : '+err.message, 'error'); }
-  btn.textContent = 'Importer'; btn.disabled = false;
-}
-
-function resetImport() {
-  importRows = []; importDuplicateAction = null;
-  var fi = document.getElementById('import-file'); if (fi) fi.value = '';
-  document.getElementById('import-step-1').style.display = 'block';
-  document.getElementById('import-step-2').style.display = 'none';
-  document.getElementById('import-preview-body').innerHTML = '';
-  document.getElementById('import-dup-box').style.display = 'none';
-}
-
-function downloadImportTemplate() {
-  var csv = 'id_bobine,marque,couleur,type_matiere,format_bobine,refill,entame,poids_g,prix_euros,quantite,date_mise_en_stock\nPLA-BLK-001,Bambu Lab,Noir,PLA,Standard,non,non,1000,24.90,1,2025-01-15\nPETG-BLU-002,Sunlu,Bleu,PETG,Standard,non,oui,1000,19.99,2,2025-02-01\n';
-  var blob = new Blob([csv], {type:'text/csv'});
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'modele_import_filaments.csv'; a.click();
-}
-/* ======= FIN MODULE IMPORT ======= */
-
-checkSession();
-</script>
 </body>
 </html>
