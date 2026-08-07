@@ -36,7 +36,7 @@
 
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
-    body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;min-height:100vh;zoom:1.5;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;min-height:100vh;}
 
     /* LOGIN */
     #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);}
@@ -1591,9 +1591,10 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='1.9.3';
-var APP_DATE='2026-06-11';
+var APP_VERSION='2.0.0';
+var APP_DATE='2026-08-07';
 var APP_CHANGELOG=[
+  {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
   {v:'1.9.3', d:'2026-06-11', notes:['Typographie : tailles de polices augmentées sur tous les titres, menus de navigation, en-têtes de tableau et labels (+2px)']},
   {v:'1.9.2', d:'2026-06-11', notes:['Formulaire objet : suppression des champs "Stock produit fini" et "Stock de ce module" — le stock est géré uniquement via Stock par couleur']},
   {v:'1.9.1', d:'2026-06-09', notes:['Catalogue objets : miniatures des photos affichées dans la colonne Couleur (desktop) et dans les cartes (mobile)','Tap sur miniature pour aperçu plein écran']},
