@@ -1,5 +1,5 @@
 // Service Worker Tadam-3D
-const CACHE = 'tadam3d-v2.0.0';
+const CACHE = 'tadam3d-v2.0.2';
 
 // On met en cache l'app shell au premier chargement
 self.addEventListener('install', e => {
