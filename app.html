@@ -348,6 +348,20 @@
     .pag-info{font-size:12px;color:var(--text3);font-family:var(--font-sans);padding:0 4px;}
     .pag-select{font-size:12px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg3);color:var(--text2);cursor:pointer;margin-left:6px;}
 
+    /* FILAMENTS ÉPUISÉS */
+    .row-epuise{background:#d4d8d4;}
+    .row-epuise td{text-decoration:line-through;color:#888 !important;}
+    .row-epuise td:last-child{text-decoration:none;}
+    .row-epuise .badge{text-decoration:none;opacity:.65;}
+    .row-epuise .btn{text-decoration:none;opacity:.75;}
+    [data-theme="dark"] .row-epuise{background:#181c23;}
+    [data-theme="dark"] .row-epuise td{color:#45506a !important;}
+    .m-card.card-epuise{background:#d4d8d4;border-color:#bcc0bc;}
+    .m-card.card-epuise .m-card-name,.m-card.card-epuise .m-card-sub{text-decoration:line-through;color:#888;}
+    .m-card.card-epuise .m-card-meta{opacity:.6;}
+    [data-theme="dark"] .m-card.card-epuise{background:#181c23;border-color:#22273a;}
+    [data-theme="dark"] .m-card.card-epuise .m-card-name,[data-theme="dark"] .m-card.card-epuise .m-card-sub{color:#45506a;}
+
     /* IMPORT */
     .import-drop{background:var(--bg3);border:2px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;cursor:pointer;transition:all .15s;}
     .import-drop:hover,.import-drop.dragover{border-color:var(--accent);background:rgba(var(--accent-rgb),0.04);}
@@ -1100,7 +1114,11 @@
           <label>Quantité restante (g)</label>
           <input type="number" name="quantite_restante_g" id="qte-restante-g" step="0.1" min="0" placeholder="ex : 650">
         </div>
-        <div class="form-group"><label>État</label><select name="etat" id="sel-etat-fil"><option value="disponible">✅ Disponible</option><option value="epuise">🔴 Épuisé</option><option value="sorti">⬜ Sorti du stock</option></select></div>
+        <div class="form-group"><label>État</label><select name="etat" id="sel-etat-fil" onchange="onEtatFilChange()"><option value="disponible">✅ Disponible</option><option value="epuise">🔴 Épuisé</option><option value="sorti">⬜ Sorti du stock</option></select></div>
+        <div class="form-group" id="epuise-date-group" style="display:none">
+          <label>Date d'épuisement</label>
+          <input type="date" name="date_epuise" id="date-epuise">
+        </div>
       </div>
       <div class="form-actions">
         <button type="button" class="btn btn-ghost" onclick="closeModal('modal-filament')">Annuler</button>
@@ -1974,7 +1992,20 @@ function renderFilamentsPage(filtered){
           +(r.date_premiere_utilisation?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">📅 '+esc(r.date_premiere_utilisation)+'</span>':'')
           +(r.quantite_restante_g!=null?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--amber)">⚖️ '+parseFloat(r.quantite_restante_g).toFixed(0)+' g restants</span>':'')
         :'<span class="badge badge-no">Non</span>';
-      return '<tr><td><span style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">'+esc(r.id_bobine)+'</span></td><td>'+esc(r.marque)+'</td><td><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.couleur)+'</td><td><span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span></td><td style="font-family:var(--font-mono)">'+r.poids_g+'g</td><td style="font-family:var(--font-mono)">'+parseFloat(r.prix_euros).toFixed(2)+'€</td><td style="font-family:var(--font-mono);color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</td><td style="font-family:var(--font-mono)">'+(r.quantite||1)+'</td><td>'+engageCell+'</td><td style="font-size:13px;color:var(--text2)">'+esc((r.fournisseurs&&r.fournisseurs.nom)||'—')+'</td><td><span class="badge '+(r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes')+'">'+(r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible')+'</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button></div></td></tr>';
+      return '<tr'+(r.etat==='epuise'?' class="row-epuise"':'')+'>'+
+        '<td><span style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">'+esc(r.id_bobine)+'</span></td>'+
+        '<td>'+esc(r.marque)+'</td>'+
+        '<td><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.couleur)+'</td>'+
+        '<td><span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span></td>'+
+        '<td style="font-family:var(--font-mono)">'+r.poids_g+'g</td>'+
+        '<td style="font-family:var(--font-mono)">'+parseFloat(r.prix_euros).toFixed(2)+'€</td>'+
+        '<td style="font-family:var(--font-mono);color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</td>'+
+        '<td style="font-family:var(--font-mono)">'+(r.quantite||1)+'</td>'+
+        '<td>'+engageCell+'</td>'+
+        '<td style="font-size:13px;color:var(--text2)">'+esc((r.fournisseurs&&r.fournisseurs.nom)||'—')+'</td>'+
+        '<td><span class="badge '+(r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes')+'">'+(r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible')+'</span>'+(r.etat==='epuise'&&r.date_epuise?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--text3);text-decoration:none">📅 '+esc(r.date_epuise)+'</span>':'')+'</td>'+
+        '<td style="text-decoration:none"><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button></div></td>'+
+        '</tr>';
     }).join('');
   }
   // Cartes mobiles (page courante)
@@ -1986,7 +2017,7 @@ function renderFilamentsPage(filtered){
       cardsEl.innerHTML=pageData.map(function(r){
         var etatBadge=r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes';
         var etatLabel=r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible';
-        return '<div class="m-card">'
+        return '<div class="m-card'+(r.etat==='epuise'?' card-epuise':'')+'">'
           +'<div class="m-card-top">'
             +'<div style="min-width:0">'
               +'<div class="m-card-name"><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.marque)+' — '+esc(r.couleur)+'</div>'
@@ -2009,6 +2040,7 @@ function renderFilamentsPage(filtered){
             +'<div class="m-card-meta-item"><span class="m-card-meta-label">Quantité</span><span class="m-card-meta-val">'+(r.quantite||1)+'</span></div>'
             +(r.entame&&r.quantite_restante_g!=null?'<div class="m-card-meta-item"><span class="m-card-meta-label">Restant</span><span class="m-card-meta-val" style="color:var(--amber)">'+parseFloat(r.quantite_restante_g).toFixed(0)+'g</span></div>':'')
             +(r.entame&&r.date_premiere_utilisation?'<div class="m-card-meta-item"><span class="m-card-meta-label">Engagé le</span><span class="m-card-meta-val">'+esc(r.date_premiere_utilisation)+'</span></div>':'')
+            +(r.etat==='epuise'&&r.date_epuise?'<div class="m-card-meta-item"><span class="m-card-meta-label">Épuisé le</span><span class="m-card-meta-val">'+esc(r.date_epuise)+'</span></div>':'')
           +'</div>'
           +'</div>';
       }).join('');
@@ -2119,6 +2151,15 @@ function renderAccessoires(data){
 }
 
 /* ---- SAVE ---- */
+function onEtatFilChange(){
+  var etat=document.getElementById('sel-etat-fil').value;
+  var grp=document.getElementById('epuise-date-group');
+  if(grp) grp.style.display=etat==='epuise'?'flex':'none';
+  if(etat==='epuise'){
+    var dateEl=document.getElementById('date-epuise');
+    if(dateEl&&!dateEl.value) dateEl.value=new Date().toISOString().slice(0,10);
+  }
+}
 function openAddFilament(){
   document.getElementById('fil-edit-id').value='';
   document.getElementById('modal-fil-title').textContent='+ NOUVEAU FILAMENT';
@@ -2126,8 +2167,10 @@ function openAddFilament(){
   document.getElementById('form-filament').reset();
   var grpD=document.getElementById('entame-date-group');
   var grpQ=document.getElementById('entame-qte-group');
+  var grpE=document.getElementById('epuise-date-group');
   if(grpD) grpD.style.display='none';
   if(grpQ) grpQ.style.display='none';
+  if(grpE) grpE.style.display='none';
   openModal('modal-filament');
 }
 async function openEditFilament(id){
@@ -2161,6 +2204,10 @@ async function openEditFilament(id){
     if(dateGrp) dateGrp.style.display=r.entame?'flex':'none';
     if(qteGrp)  qteGrp.style.display=r.entame?'flex':'none';
     document.getElementById('sel-etat-fil').value=r.etat||'disponible';
+    var dateEpuise=document.getElementById('date-epuise');
+    var epuiseGrp=document.getElementById('epuise-date-group');
+    if(dateEpuise) dateEpuise.value=r.date_epuise||'';
+    if(epuiseGrp)  epuiseGrp.style.display=r.etat==='epuise'?'flex':'none';
     calcPrixG();
   }catch(err){toast('Erreur : '+err.message,'error');}
 }
@@ -2172,7 +2219,12 @@ async function saveFilament(e){
   try{
     var dateUtil=document.getElementById('date-premiere-util');
     var qteRestEl=document.getElementById('qte-restante-g');
-    var body={id_bobine:form.id_bobine.value.trim(),marque:form.marque.value,couleur:form.couleur.value,type_matiere:form.type_matiere.value,format_bobine:form.format_bobine.value,refill:form.refill.checked,entame:form.entame.checked,etat:form.etat.value||'disponible',poids_g:parseFloat(form.poids_g.value),prix_euros:parseFloat(form.prix_euros.value),quantite:parseInt(form.quantite.value)||1,date_mise_en_stock:form.date_mise_en_stock.value||null,fournisseur_id:form.fournisseur_id.value||null,date_premiere_utilisation:(dateUtil&&dateUtil.value)||null,quantite_restante_g:(qteRestEl&&qteRestEl.value!=='')?parseFloat(qteRestEl.value):null};
+    var dateEpuiseEl=document.getElementById('date-epuise');
+    var etatVal=form.etat.value||'disponible';
+    // Auto-remplir la date d'épuisement si non saisie
+    var dateEpuiseVal=(dateEpuiseEl&&dateEpuiseEl.value)||null;
+    if(etatVal==='epuise'&&!dateEpuiseVal) dateEpuiseVal=new Date().toISOString().slice(0,10);
+    var body={id_bobine:form.id_bobine.value.trim(),marque:form.marque.value,couleur:form.couleur.value,type_matiere:form.type_matiere.value,format_bobine:form.format_bobine.value,refill:form.refill.checked,entame:form.entame.checked,etat:etatVal,poids_g:parseFloat(form.poids_g.value),prix_euros:parseFloat(form.prix_euros.value),quantite:parseInt(form.quantite.value)||1,date_mise_en_stock:form.date_mise_en_stock.value||null,fournisseur_id:form.fournisseur_id.value||null,date_premiere_utilisation:(dateUtil&&dateUtil.value)||null,quantite_restante_g:(qteRestEl&&qteRestEl.value!=='')?parseFloat(qteRestEl.value):null,date_epuise:dateEpuiseVal};
     if(editId){await api('PATCH','filaments',body,'?id=eq.'+editId);toast('Filament modifié ✓','success');
       logAction('modification','filament',editId,body.marque+' '+body.couleur+' '+body.type_matiere+' ('+body.id_bobine+')');}
     else{var nf=await api('POST','filaments',body);toast('Filament ajouté ✓','success');
