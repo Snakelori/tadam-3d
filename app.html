@@ -333,6 +333,21 @@
     /* FORM SECTION TITLE */
     .form-section-title{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
 
+    /* FILTRES COLONNE + PAGINATION FILAMENTS */
+    .filter-row th{padding:5px 6px;background:var(--bg3);border-bottom:2px solid var(--border);}
+    .col-filter{width:100%;font-size:12px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-family:var(--font-sans);min-width:0;box-sizing:border-box;}
+    .col-filter:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px rgba(var(--accent-rgb),.15);}
+    .col-filter option{background:var(--bg2);color:var(--text);}
+    .fil-clear-btn{font-size:12px;padding:5px 9px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg3);color:var(--text3);cursor:pointer;white-space:nowrap;transition:all .15s;}
+    .fil-clear-btn:hover{border-color:var(--red);color:var(--red);}
+    .pagination-bar{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 14px;background:var(--bg2);border-top:1px solid var(--border);border-radius:0 0 var(--radius-lg) var(--radius-lg);flex-wrap:wrap;}
+    .pag-btn{font-family:var(--font-sans);font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;transition:all .15s;line-height:1;}
+    .pag-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);}
+    .pag-btn:disabled{opacity:.4;cursor:default;}
+    .pag-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    .pag-info{font-size:12px;color:var(--text3);font-family:var(--font-sans);padding:0 4px;}
+    .pag-select{font-size:12px;padding:5px 8px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg3);color:var(--text2);cursor:pointer;margin-left:6px;}
+
     /* IMPORT */
     .import-drop{background:var(--bg3);border:2px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;cursor:pointer;transition:all .15s;}
     .import-drop:hover,.import-drop.dragover{border-color:var(--accent);background:rgba(var(--accent-rgb),0.04);}
@@ -624,10 +639,24 @@
       </div>
       <div class="table-wrap table-cards">
         <table>
-          <thead><tr><th>ID Bobine</th><th>Marque</th><th>Couleur</th><th>Matière</th><th>Poids (g)</th><th>Prix (€)</th><th>€/g</th><th>Qté</th><th>Engagé</th><th>Fournisseur</th><th>État</th><th></th></tr></thead>
-          <tbody id="tbody-filaments"><tr class="empty-row"><td colspan="11"><span class="spinner"></span>Chargement...</td></tr></tbody>
+          <thead>
+            <tr><th>ID Bobine</th><th>Marque</th><th>Couleur</th><th>Matière</th><th>Poids (g)</th><th>Prix (€)</th><th>€/g</th><th>Qté</th><th>Engagé</th><th>Fournisseur</th><th>État</th><th></th></tr>
+            <tr class="filter-row">
+              <th><input type="text" class="col-filter" id="ff-id" placeholder="🔍 ID" oninput="setFilFilter('id',this.value)"></th>
+              <th><input type="text" class="col-filter" id="ff-marque" placeholder="🔍 Marque" oninput="setFilFilter('marque',this.value)"></th>
+              <th><input type="text" class="col-filter" id="ff-couleur" placeholder="🔍 Couleur" oninput="setFilFilter('couleur',this.value)"></th>
+              <th><select class="col-filter" id="ff-matiere" onchange="setFilFilter('matiere',this.value)"><option value="">Toutes</option></select></th>
+              <th></th><th></th><th></th><th></th>
+              <th><select class="col-filter" id="ff-engage" onchange="setFilFilter('engage',this.value)"><option value="">Tous</option><option value="oui">Engagé</option><option value="non">Non</option></select></th>
+              <th><input type="text" class="col-filter" id="ff-fourn" placeholder="🔍" oninput="setFilFilter('fournisseur',this.value)"></th>
+              <th><select class="col-filter" id="ff-etat" onchange="setFilFilter('etat',this.value)"><option value="">Tous</option><option value="disponible">Disponible</option><option value="epuise">Épuisé</option><option value="sorti">Sorti</option></select></th>
+              <th><button class="fil-clear-btn" onclick="clearFilFilters()" title="Effacer les filtres">✕ Reset</button></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-filaments"><tr class="empty-row"><td colspan="12"><span class="spinner"></span>Chargement...</td></tr></tbody>
         </table>
       </div>
+      <div id="fil-pagination" class="pagination-bar" style="display:none"></div>
       <div class="mobile-cards-wrap" id="cards-filaments"></div>
     </div>
 
@@ -1622,8 +1651,8 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='2.0.0';
-var APP_DATE='2026-08-07';
+var APP_VERSION='2.1.0';
+var APP_DATE='2026-08-10';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
   {v:'1.9.3', d:'2026-06-11', notes:['Typographie : tailles de polices augmentées sur tous les titres, menus de navigation, en-têtes de tableau et labels (+2px)']},
@@ -1895,14 +1924,136 @@ function openEditFournisseur(id){
   openModal('modal-fournisseur');
 }
 
+/* ---- FILAMENTS — état filtres & pagination ---- */
+var _filAll=[], _filPage=1, _filPerPage=10;
+var _filFilters={id:'',marque:'',couleur:'',matiere:'',engage:'',fournisseur:'',etat:''};
+
+function setFilFilter(col,val){ _filFilters[col]=val; _filPage=1; applyFilFilter(); }
+
+function clearFilFilters(){
+  _filFilters={id:'',marque:'',couleur:'',matiere:'',engage:'',fournisseur:'',etat:''};
+  ['ff-id','ff-marque','ff-couleur','ff-fourn'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  ['ff-matiere','ff-engage','ff-etat'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  _filPage=1; applyFilFilter();
+}
+
+function applyFilFilter(){
+  var f=_filFilters;
+  var d=_filAll.filter(function(r){
+    if(f.id && !(r.id_bobine||'').toLowerCase().includes(f.id.toLowerCase())) return false;
+    if(f.marque && !(r.marque||'').toLowerCase().includes(f.marque.toLowerCase())) return false;
+    if(f.couleur && !(r.couleur||'').toLowerCase().includes(f.couleur.toLowerCase())) return false;
+    if(f.matiere && r.type_matiere!==f.matiere) return false;
+    if(f.engage==='oui' && !r.entame) return false;
+    if(f.engage==='non' && r.entame) return false;
+    if(f.fournisseur && !((r.fournisseurs&&r.fournisseurs.nom)||'').toLowerCase().includes(f.fournisseur.toLowerCase())) return false;
+    if(f.etat && r.etat!==f.etat) return false;
+    return true;
+  });
+  var tp=Math.max(1,Math.ceil(d.length/_filPerPage));
+  if(_filPage>tp) _filPage=tp;
+  renderFilamentsPage(d);
+}
+
+function renderFilamentsPage(filtered){
+  var total=filtered.length;
+  var totalPages=Math.max(1,Math.ceil(total/_filPerPage));
+  var start=(_filPage-1)*_filPerPage;
+  var pageData=filtered.slice(start,start+_filPerPage);
+  var hasFilters=Object.values(_filFilters).some(Boolean);
+  var emptyMsg=hasFilters?'Aucun filament ne correspond aux filtres':'Aucun filament — cliquez sur "+ Ajouter"';
+  var emptyMsgMob=hasFilters?'Aucun résultat pour ces filtres':'Aucun filament — appuyez sur + pour en ajouter';
+  // Tableau desktop
+  var tbody=document.getElementById('tbody-filaments');
+  if(!total){
+    tbody.innerHTML='<tr class="empty-row"><td colspan="12">'+emptyMsg+'</td></tr>';
+  } else {
+    tbody.innerHTML=pageData.map(function(r){
+      var engageCell=r.entame
+        ?'<span class="badge badge-yes">Engagé</span>'
+          +(r.date_premiere_utilisation?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">📅 '+esc(r.date_premiere_utilisation)+'</span>':'')
+          +(r.quantite_restante_g!=null?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--amber)">⚖️ '+parseFloat(r.quantite_restante_g).toFixed(0)+' g restants</span>':'')
+        :'<span class="badge badge-no">Non</span>';
+      return '<tr><td><span style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">'+esc(r.id_bobine)+'</span></td><td>'+esc(r.marque)+'</td><td><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.couleur)+'</td><td><span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span></td><td style="font-family:var(--font-mono)">'+r.poids_g+'g</td><td style="font-family:var(--font-mono)">'+parseFloat(r.prix_euros).toFixed(2)+'€</td><td style="font-family:var(--font-mono);color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</td><td style="font-family:var(--font-mono)">'+(r.quantite||1)+'</td><td>'+engageCell+'</td><td style="font-size:13px;color:var(--text2)">'+esc((r.fournisseurs&&r.fournisseurs.nom)||'—')+'</td><td><span class="badge '+(r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes')+'">'+(r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible')+'</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button></div></td></tr>';
+    }).join('');
+  }
+  // Cartes mobiles (page courante)
+  var cardsEl=document.getElementById('cards-filaments');
+  if(cardsEl){
+    if(!total){
+      cardsEl.innerHTML='<div style="text-align:center;padding:36px;color:var(--text3);font-family:var(--font-mono);font-size:12px">'+emptyMsgMob+'</div>';
+    } else {
+      cardsEl.innerHTML=pageData.map(function(r){
+        var etatBadge=r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes';
+        var etatLabel=r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible';
+        return '<div class="m-card">'
+          +'<div class="m-card-top">'
+            +'<div style="min-width:0">'
+              +'<div class="m-card-name"><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.marque)+' — '+esc(r.couleur)+'</div>'
+              +'<div class="m-card-sub">'+esc(r.id_bobine)+(r.fournisseurs&&r.fournisseurs.nom?' · '+esc(r.fournisseurs.nom):'')+'</div>'
+            +'</div>'
+            +'<div style="display:flex;gap:6px;flex-shrink:0">'
+              +'<button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button>'
+              +'<button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button>'
+            +'</div>'
+          +'</div>'
+          +'<div class="m-card-badges">'
+            +'<span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span>'
+            +'<span class="badge '+(r.entame?'badge-yes':'badge-no')+'">'+(r.entame?'Engagé':'Non engagé')+'</span>'
+            +'<span class="badge '+etatBadge+'">'+etatLabel+'</span>'
+          +'</div>'
+          +'<div class="m-card-meta">'
+            +'<div class="m-card-meta-item"><span class="m-card-meta-label">Poids</span><span class="m-card-meta-val">'+r.poids_g+'g</span></div>'
+            +'<div class="m-card-meta-item"><span class="m-card-meta-label">Prix</span><span class="m-card-meta-val">'+parseFloat(r.prix_euros).toFixed(2)+'€</span></div>'
+            +'<div class="m-card-meta-item"><span class="m-card-meta-label">€/g</span><span class="m-card-meta-val" style="color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</span></div>'
+            +'<div class="m-card-meta-item"><span class="m-card-meta-label">Quantité</span><span class="m-card-meta-val">'+(r.quantite||1)+'</span></div>'
+            +(r.entame&&r.quantite_restante_g!=null?'<div class="m-card-meta-item"><span class="m-card-meta-label">Restant</span><span class="m-card-meta-val" style="color:var(--amber)">'+parseFloat(r.quantite_restante_g).toFixed(0)+'g</span></div>':'')
+            +(r.entame&&r.date_premiere_utilisation?'<div class="m-card-meta-item"><span class="m-card-meta-label">Engagé le</span><span class="m-card-meta-val">'+esc(r.date_premiere_utilisation)+'</span></div>':'')
+          +'</div>'
+          +'</div>';
+      }).join('');
+    }
+  }
+  // Barre de pagination
+  var el=document.getElementById('fil-pagination');
+  if(!el) return;
+  if(totalPages<=1){ el.style.display='none'; return; }
+  el.style.display='flex';
+  var info1=start+1, info2=Math.min(_filPage*_filPerPage,total);
+  // Pages à afficher : 1, totalPages, _filPage ±1
+  var showSet=new Set([1,totalPages,_filPage,_filPage-1,_filPage+1].filter(function(p){return p>=1&&p<=totalPages;}));
+  var pages=Array.from(showSet).sort(function(a,b){return a-b;});
+  var pgs='';
+  var prev=-1;
+  pages.forEach(function(p){
+    if(prev!==-1 && p>prev+1) pgs+='<span class="pag-info">…</span>';
+    pgs+='<button class="pag-btn'+(p===_filPage?' active':'')+'" onclick="goFilPage('+p+')"'+(p===_filPage?' disabled':'')+'>'+p+'</button>';
+    prev=p;
+  });
+  el.innerHTML=
+    '<button class="pag-btn" onclick="goFilPage('+(_filPage-1)+')"'+(_filPage===1?' disabled':'')+'>‹ Préc.</button>'
+    +pgs
+    +'<button class="pag-btn" onclick="goFilPage('+(_filPage+1)+')"'+(_filPage===totalPages?' disabled':'')+'>Suiv. ›</button>'
+    +'<span class="pag-info">'+info1+'–'+info2+' sur '+total+'</span>'
+    +'<select class="pag-select" onchange="setFilPerPage(+this.value)" title="Lignes par page"><option value="10"'+(_filPerPage===10?' selected':'')+'>10/page</option><option value="25"'+(_filPerPage===25?' selected':'')+'>25/page</option><option value="50"'+(_filPerPage===50?' selected':'')+'>50/page</option></select>';
+}
+
+function goFilPage(p){ _filPage=p; applyFilFilter(); }
+function setFilPerPage(n){ _filPerPage=n; _filPage=1; applyFilFilter(); }
+
 /* ---- FILAMENTS ---- */
 async function loadFilaments(){
-  var data=await api('GET','filaments',null,'?select=*,fournisseurs(nom)&order=created_at.desc');
+  var data=await api('GET','filaments',null,'?select=*,fournisseurs(nom)&order=marque.asc,couleur.asc');
+  _filAll=data;
   renderFilaments(data);
+  // Remplir le select matière depuis les données réelles
+  var matieres=[...new Set(data.map(function(r){return r.type_matiere;}).filter(Boolean))].sort();
+  var ffMat=document.getElementById('ff-matiere');
+  if(ffMat) ffMat.innerHTML='<option value="">Toutes</option>'+matieres.map(function(m){return '<option value="'+esc(m)+'">'+esc(m)+'</option>';}).join('');
+  _filPage=1; applyFilFilter();
 }
 
 function renderFilaments(data){
-  var tbody=document.getElementById('tbody-filaments');
   document.getElementById('count-filaments').textContent=data.length;
   var tq=data.reduce(function(s,r){return s+(r.quantite||1);},0);
   var tv=data.reduce(function(s,r){return s+(r.prix_euros*(r.quantite||1));},0);
@@ -1912,53 +2063,6 @@ function renderFilaments(data){
   document.getElementById('stat-valeur').textContent=tv.toFixed(2)+' €';
   animateCounter(document.getElementById('stat-matieres'),ms);
   animateCounter(document.getElementById('stat-entamees'),en);
-  if(!data.length){
-    tbody.innerHTML='<tr class="empty-row"><td colspan="12">Aucun filament — cliquez sur "+ Ajouter"</td></tr>';
-    var cardsEl=document.getElementById('cards-filaments');
-    if(cardsEl) cardsEl.innerHTML='<div style="text-align:center;padding:36px;color:var(--text3);font-family:var(--font-mono);font-size:12px">Aucun filament — appuyez sur + pour en ajouter</div>';
-    return;
-  }
-  tbody.innerHTML=data.map(function(r){
-    var engageCell=r.entame
-      ?'<span class="badge badge-yes">Engagé</span>'
-        +(r.date_premiere_utilisation?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--text3)">📅 '+esc(r.date_premiere_utilisation)+'</span>':'')
-        +(r.quantite_restante_g!=null?'<br><span style="font-family:var(--font-mono);font-size:10px;color:var(--amber)">⚖️ '+parseFloat(r.quantite_restante_g).toFixed(0)+' g restants</span>':'')
-      :'<span class="badge badge-no">Non</span>';
-    return '<tr><td><span style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">'+esc(r.id_bobine)+'</span></td><td>'+esc(r.marque)+'</td><td><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.couleur)+'</td><td><span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span></td><td style="font-family:var(--font-mono)">'+r.poids_g+'g</td><td style="font-family:var(--font-mono)">'+parseFloat(r.prix_euros).toFixed(2)+'€</td><td style="font-family:var(--font-mono);color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</td><td style="font-family:var(--font-mono)">'+(r.quantite||1)+'</td><td>'+engageCell+'</td><td style="font-size:13px;color:var(--text2)">'+esc((r.fournisseurs&&r.fournisseurs.nom)||'—')+'</td><td><span class="badge '+(r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes')+'">'+(r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible')+'</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button></div></td></tr>';
-  }).join('');
-  // Cartes mobiles
-  var cardsEl=document.getElementById('cards-filaments');
-  if(cardsEl){
-    cardsEl.innerHTML=data.map(function(r){
-      var etatBadge=r.etat==='epuise'?'badge-no':r.etat==='sorti'?'badge-other':'badge-yes';
-      var etatLabel=r.etat==='epuise'?'Épuisé':r.etat==='sorti'?'Sorti':'Disponible';
-      return '<div class="m-card">'
-        +'<div class="m-card-top">'
-          +'<div style="min-width:0">'
-            +'<div class="m-card-name"><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.marque)+' — '+esc(r.couleur)+'</div>'
-            +'<div class="m-card-sub">'+esc(r.id_bobine)+(r.fournisseurs&&r.fournisseurs.nom?' · '+esc(r.fournisseurs.nom):'')+'</div>'
-          +'</div>'
-          +'<div style="display:flex;gap:6px;flex-shrink:0">'
-            +'<button class="btn btn-warning btn-sm" onclick="openEditFilament(\''+r.id+'\')">✏️</button>'
-            +'<button class="btn btn-danger btn-sm" onclick="deleteRow(\'filaments\',\''+r.id+'\',loadFilaments)">✕</button>'
-          +'</div>'
-        +'</div>'
-        +'<div class="m-card-badges">'
-          +'<span class="badge '+badgeMatiere(r.type_matiere)+'">'+esc(r.type_matiere)+'</span>'
-          +'<span class="badge '+(r.entame?'badge-yes':'badge-no')+'">'+(r.entame?'Engagé':'Non engagé')+'</span>'
-          +'<span class="badge '+etatBadge+'">'+etatLabel+'</span>'
-        +'</div>'
-        +'<div class="m-card-meta">'
-          +'<div class="m-card-meta-item"><span class="m-card-meta-label">Poids</span><span class="m-card-meta-val">'+r.poids_g+'g</span></div>'
-          +'<div class="m-card-meta-item"><span class="m-card-meta-label">Prix</span><span class="m-card-meta-val">'+parseFloat(r.prix_euros).toFixed(2)+'€</span></div>'
-          +'<div class="m-card-meta-item"><span class="m-card-meta-label">€/g</span><span class="m-card-meta-val" style="color:var(--teal)">'+parseFloat(r.prix_par_gramme||0).toFixed(4)+'</span></div>'
-          +'<div class="m-card-meta-item"><span class="m-card-meta-label">Quantité</span><span class="m-card-meta-val">'+(r.quantite||1)+'</span></div>'
-          +(r.entame&&r.quantite_restante_g!=null?'<div class="m-card-meta-item"><span class="m-card-meta-label">Restant</span><span class="m-card-meta-val" style="color:var(--amber)">'+parseFloat(r.quantite_restante_g).toFixed(0)+'g</span></div>':'')
-          +(r.entame&&r.date_premiere_utilisation?'<div class="m-card-meta-item"><span class="m-card-meta-label">Engagé le</span><span class="m-card-meta-val">'+esc(r.date_premiere_utilisation)+'</span></div>':'')
-        +'</div>'
-        +'</div>';
-    }).join('');
-  }
 }
 
 /* ---- ACCESSOIRES ---- */
