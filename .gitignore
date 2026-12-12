@@ -4,3 +4,6 @@
 node_modules
 .env
 .env.*
+
+# Export des règles d'accès Supabase (dépôt public : ne pas publier)
+Supabase Snippet*.csv
