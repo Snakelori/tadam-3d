@@ -362,6 +362,13 @@
     [data-theme="dark"] .m-card.card-epuise{background:#181c23;border-color:#22273a;}
     [data-theme="dark"] .m-card.card-epuise .m-card-name,[data-theme="dark"] .m-card.card-epuise .m-card-sub{color:#45506a;}
 
+    /* AJOUT RAPIDE DANS LES LISTES */
+    .sel-add,.quick-add{display:flex;gap:6px;align-items:stretch;}
+    .sel-add select,.quick-add input{flex:1;min-width:0;}
+    .quick-add{margin-top:6px;}
+    .btn-add-opt{flex-shrink:0;min-width:36px;padding:0 10px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--bg3);color:var(--accent);font-size:16px;font-weight:700;cursor:pointer;transition:all .15s;}
+    .btn-add-opt:hover{border-color:var(--accent);}
+
     /* IMPORT */
     .import-drop{background:var(--bg3);border:2px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;cursor:pointer;transition:all .15s;}
     .import-drop:hover,.import-drop.dragover{border-color:var(--accent);background:rgba(var(--accent-rgb),0.04);}
@@ -1090,11 +1097,11 @@
       <input type="hidden" id="fil-edit-id">
       <div class="form-grid">
         <div class="form-group"><label>ID Bobine *</label><input type="text" name="id_bobine" placeholder="ex: PLA-BLK-001" required></div>
-        <div class="form-group"><label>Marque *</label><select name="marque" required id="sel-marque"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Couleur *</label><select name="couleur" required id="sel-couleur"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Matière *</label><select name="type_matiere" required id="sel-matiere"><option value="">Choisir...</option></select></div>
-        <div class="form-group"><label>Format bobine</label><select name="format_bobine" id="sel-format"><option value="Standard">Standard</option></select></div>
-        <div class="form-group"><label>Fournisseur</label><select name="fournisseur_id" id="sel-fourn-fil"><option value="">— Aucun —</option></select></div>
+        <div class="form-group"><label>Marque *</label><div class="sel-add"><select name="marque" required id="sel-marque"><option value="">Choisir...</option></select><button type="button" class="btn-add-opt" title="Ajouter une marque" aria-label="Ajouter une marque" onclick="openQuickAdd('marque')">+</button></div></div>
+        <div class="form-group"><label>Couleur *</label><div class="sel-add"><select name="couleur" required id="sel-couleur"><option value="">Choisir...</option></select><button type="button" class="btn-add-opt" title="Ajouter une couleur" aria-label="Ajouter une couleur" onclick="openQuickAdd('couleur')">+</button></div></div>
+        <div class="form-group"><label>Matière *</label><div class="sel-add"><select name="type_matiere" required id="sel-matiere"><option value="">Choisir...</option></select><button type="button" class="btn-add-opt" title="Ajouter une matière" aria-label="Ajouter une matière" onclick="openQuickAdd('matiere')">+</button></div></div>
+        <div class="form-group"><label>Format bobine</label><div class="sel-add"><select name="format_bobine" id="sel-format"><option value="Standard">Standard</option></select><button type="button" class="btn-add-opt" title="Ajouter un format de bobine" aria-label="Ajouter un format de bobine" onclick="openQuickAdd('format')">+</button></div></div>
+        <div class="form-group"><label>Fournisseur</label><div class="sel-add"><select name="fournisseur_id" id="sel-fourn-fil"><option value="">— Aucun —</option></select><button type="button" class="btn-add-opt" title="Ajouter un fournisseur" aria-label="Ajouter un fournisseur" onclick="openQuickAdd('fournisseur')">+</button></div></div>
         <div class="form-group"><label>Poids total (g) *</label><input type="number" name="poids_g" placeholder="1000" min="1" required oninput="calcPrixG()"></div>
         <div class="form-group"><label>Prix d'achat (€) *</label><input type="number" name="prix_euros" placeholder="24.90" step="0.01" min="0" required oninput="calcPrixG()"></div>
         <div class="form-group"><label>Prix / gramme (calculé)</label><input type="text" class="calc-field" id="preview-prix-g" readonly placeholder="0.0000 €/g"></div>
@@ -1669,8 +1676,8 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='2.1.0';
-var APP_DATE='2026-08-10';
+var APP_VERSION='2.2.0';
+var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
   {v:'1.9.3', d:'2026-06-11', notes:['Typographie : tailles de polices augmentées sur tous les titres, menus de navigation, en-têtes de tableau et labels (+2px)']},
@@ -1826,17 +1833,84 @@ function populateSelects(){
   fillSelect('sel-fourn-acc',fournisseurs,'id','nom',true);
   var fmtSel=document.getElementById('sel-format');
   if(fmtSel){
+    var fmtPrev=fmtSel.value;
     fmtSel.innerHTML='';
     var defaults=['Standard','Refill','Autre'];
     var src=formats.length>0?formats.map(function(f){return{nom:f.nom};}):defaults.map(function(d){return{nom:d};});
     src.forEach(function(f){var o=document.createElement('option');o.value=f.nom;o.textContent=f.nom;fmtSel.appendChild(o);});
+    restoreSelect(fmtSel,fmtPrev);
   }
 }
 
 function fillSelect(id,data,valKey,labelKey,withEmpty){
   var sel=document.getElementById(id); if(!sel) return;
+  var prev=sel.value;
   sel.innerHTML=withEmpty?'<option value="">— Aucun —</option>':'<option value="">Choisir...</option>';
   data.forEach(function(d){var o=document.createElement('option');o.value=d[valKey];o.textContent=d[labelKey];sel.appendChild(o);});
+  restoreSelect(sel,prev);
+}
+
+function restoreSelect(sel,value){
+  if(value && Array.prototype.some.call(sel.options,function(o){return o.value===value;})) sel.value=value;
+}
+
+/* ---- AJOUT RAPIDE depuis le formulaire filament ---- */
+var QUICK_ADD={
+  marque:{table:'ref_marques',sel:'sel-marque',placeholder:'Nouvelle marque',list:function(){return marques;},reload:function(){return loadMarques();}},
+  couleur:{table:'ref_couleurs',sel:'sel-couleur',placeholder:'Nouvelle couleur',list:function(){return couleurs;},reload:function(){return loadCouleurs();}},
+  matiere:{table:'ref_matieres',sel:'sel-matiere',placeholder:'Nouvelle matière',list:function(){return matieres;},reload:function(){return loadMatieres();}},
+  format:{table:'ref_formats_bobines',sel:'sel-format',placeholder:'Nouveau format',list:function(){return formats;},reload:function(){return loadFormats();}},
+  fournisseur:{table:'fournisseurs',sel:'sel-fourn-fil',placeholder:'Nouveau fournisseur',valKey:'id',list:function(){return fournisseurs;},reload:function(){return loadFournisseursParams();}}
+};
+
+function closeQuickAdds(){
+  document.querySelectorAll('.quick-add').forEach(function(b){b.remove();});
+}
+
+function openQuickAdd(key){
+  var cfg=QUICK_ADD[key];
+  var group=document.getElementById(cfg.sel).closest('.form-group');
+  var box=group.querySelector('.quick-add');
+  if(box){box.querySelector('input').focus();return;}
+  box=document.createElement('div');
+  box.className='quick-add';
+  box.dataset.key=key;
+  box.innerHTML='<input type="text" id="quick-add-'+key+'" placeholder="'+cfg.placeholder+'" maxlength="80" autocomplete="off">'
+    +'<button type="button" class="btn-add-opt" title="Valider">✓</button>'
+    +'<button type="button" class="btn-add-opt" title="Annuler">✕</button>';
+  var input=box.querySelector('input'), btns=box.querySelectorAll('button');
+  btns[0].onclick=function(){confirmQuickAdd(key);};
+  btns[1].onclick=function(){box.remove();};
+  input.onkeydown=function(e){
+    // Entrée valide l'ajout sans enregistrer le filament
+    if(e.key==='Enter'){e.preventDefault();confirmQuickAdd(key);}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();box.remove();}
+  };
+  group.appendChild(box);
+  input.focus();
+}
+
+async function confirmQuickAdd(key){
+  var cfg=QUICK_ADD[key];
+  var box=document.querySelector('.quick-add[data-key="'+key+'"]');
+  if(!box||box.dataset.busy) return;
+  var val=box.querySelector('input').value.trim();
+  if(!val){toast('Saisir un nom','error');return;}
+  var same=function(x){return (x.nom||'').trim().toLowerCase()===val.toLowerCase();};
+  box.dataset.busy='1';
+  try{
+    var item=cfg.list().find(same);
+    if(item){toast('Déjà dans la liste — sélectionné','success');}
+    else{
+      var created=await api('POST',cfg.table,{nom:val});
+      if(key==='fournisseur') logAction('ajout','fournisseur',created&&created[0]&&created[0].id,val);
+      await cfg.reload();
+      item=cfg.list().find(same);
+      toast('Ajouté ✓','success');
+    }
+    if(item) document.getElementById(cfg.sel).value=item[cfg.valKey||'nom'];
+    box.remove();
+  }catch(err){delete box.dataset.busy;toast('Erreur : '+err.message,'error');}
 }
 
 /* ---- LISTES PARAMETRES ---- */
@@ -2215,6 +2289,8 @@ async function saveFilament(e){
   e.preventDefault();
   var form=e.target, btn=document.getElementById('btn-save-fil');
   var editId=document.getElementById('fil-edit-id').value;
+  var pending=Array.prototype.find.call(document.querySelectorAll('.quick-add input'),function(i){return i.value.trim();});
+  if(pending){toast('Validez (✓) ou annulez (✕) l\'ajout en cours','error');pending.focus();return;}
   btn.textContent='...'; btn.disabled=true;
   try{
     var dateUtil=document.getElementById('date-premiere-util');
@@ -2560,6 +2636,7 @@ function openModal(id){
   }
 }
 function closeModal(id){
+  if(id==='modal-filament') closeQuickAdds();
   document.getElementById(id).classList.remove('open');
   delete _modalSnapshots[id];
 }
