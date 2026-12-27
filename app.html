@@ -539,6 +539,167 @@
     html.is-electron .page-fab-managed .section-header .btn-primary{display:inline-flex !important;}
     html.is-electron .form-grid{grid-template-columns:1fr 1fr !important;}
     html.is-electron .settings-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) !important;}
+
+    /* ═══ REFONTE ═══ */
+    :root{--bg:#f6f7f6;--bg2:#ffffff;--bg3:#eef1ef;--border:#e2e7e4;--border2:#ebeeec;--accent:#1d8a66;--accent2:#1d8a66;--accent-rgb:29,138,102;
+      --text:#17201c;--text2:#55635d;--text3:#8a968f;--radius:10px;--radius-lg:14px;--shadow-sm:none;--shadow-md:0 8px 24px rgba(0,0,0,0.08);}
+    [data-theme="dark"]{--bg:#101312;--bg2:#181c1b;--bg3:#212725;--border:#2b3230;--border2:#252b29;--accent:#2fa87f;--accent2:#2fa87f;--accent-rgb:47,168,127;
+      --text:#eef3f1;--text2:#a3b0ab;--text3:#6c7873;--shadow-sm:none;--shadow-md:0 8px 24px rgba(0,0,0,0.4);}
+    body,[data-theme="dark"] body{background:var(--bg);}
+    header{background:var(--bg2);box-shadow:none;}
+    [data-theme="dark"] header{background:var(--bg2);}
+    .header-left{display:flex;align-items:center;gap:10px;}
+    .trial-chip{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(245,158,11,0.16);color:var(--text);white-space:nowrap;}
+    .btn-primary,.btn-primary:hover{background:var(--accent);box-shadow:none;}
+
+    nav,[data-theme="dark"] nav{position:fixed;top:56px;left:0;bottom:0;width:200px;flex-direction:column;align-items:stretch;gap:2px;padding:16px 10px;background:var(--bg2);border:0;border-right:1px solid var(--border);box-shadow:none;z-index:50;}
+    .side-btn{display:flex;align-items:center;gap:11px;padding:10px 12px;border:0;border-radius:var(--radius);background:none;color:var(--text2);font:600 14px var(--font-sans);cursor:pointer;text-align:left;}
+    .side-btn:last-child{margin-top:auto;}
+    .side-btn:hover{background:var(--bg3);color:var(--text);}
+    .side-btn.active{background:var(--accent);color:#fff;}
+    nav svg,.mobile-bottom-nav svg,.mobile-drawer-item svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+    main{margin:0 0 0 200px;max-width:1240px;padding:26px 30px;}
+
+    .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+    .page-title{font-size:24px;font-weight:700;letter-spacing:-0.4px;}
+    .head-actions,.fiche-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .section-tabs{display:flex;gap:20px;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto;}
+    .section-tabs:empty{display:none;}
+    .section-tabs button{border:0;background:none;padding:8px 0 10px;border-bottom:2px solid transparent;color:var(--text2);font:600 14px var(--font-sans);cursor:pointer;white-space:nowrap;}
+    .section-tabs button.active{color:var(--text);border-bottom-color:var(--accent);}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px;}
+    #cat-search{flex:1;min-width:200px;max-width:320px;padding:9px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font:14px var(--font-sans);}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;}
+    .chip{padding:6px 13px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font:600 13px var(--font-sans);cursor:pointer;}
+    .chip.active{background:var(--text);border-color:var(--text);color:var(--bg2);}
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
+    .prod-grid>.loading,.empty-state{grid-column:1/-1;}
+    .empty-state{text-align:center;padding:60px 20px;color:var(--text3);}
+    .prod-tile{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;font-family:var(--font-sans);color:var(--text);transition:box-shadow .15s,transform .15s;}
+    .prod-tile:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+    .prod-photo,.fiche-photo{display:flex;align-items:center;justify-content:center;background:var(--bg3);overflow:hidden;}
+    .prod-photo{aspect-ratio:4/3;width:100%;}
+    .prod-photo img,.fiche-photo img{width:100%;height:100%;object-fit:cover;}
+    .prod-photo em,.fiche-photo em{font-style:normal;font-size:44px;font-weight:700;color:var(--text3);}
+    .prod-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;}
+    .prod-name{font-size:15px;font-weight:700;}
+    .prod-cat,.muted{font-size:13px;color:var(--text2);}
+    .prod-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;}
+    .prod-price{font-size:17px;font-weight:700;}
+    .prod-price.none{font-size:12px;font-weight:600;color:var(--text3);}
+    .prod-dots{min-height:12px;}
+    .stock-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+    .stock-pill.ok{background:rgba(34,197,94,0.15);color:var(--accent);}
+    .stock-pill.low{background:rgba(245,158,11,0.18);color:var(--text);}
+    .stock-pill.out{background:rgba(239,68,68,0.13);color:var(--red);}
+    .back-link{border:0;background:none;color:var(--text2);font:600 13px var(--font-sans);cursor:pointer;padding:0;margin-bottom:14px;}
+    .fiche-head{display:flex;gap:24px;margin-bottom:24px;}
+    .fiche-photo{width:260px;height:260px;flex-shrink:0;border-radius:var(--radius-lg);cursor:pointer;}
+    .fiche-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+    .fiche-desc{font-size:14px;color:var(--text2);}
+    .fiche-price{font-size:28px;font-weight:700;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+    .fiche-price small{font-size:12px;font-weight:600;color:var(--text3);}
+    .fiche-actions{margin-top:6px;}
+    .panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:14px;}
+    .panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;margin-bottom:12px;}
+    .panel-title span{font-size:13px;font-weight:600;color:var(--text2);}
+    .color-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+    .color-tile{background:var(--bg3);border-radius:var(--radius);padding:10px 12px;font-size:13px;}
+    .color-tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:8px;cursor:pointer;}
+    .color-tile strong{display:block;font-size:24px;}
+    .warn-note{margin-top:10px;font-size:13px;padding:8px 12px;border-radius:var(--radius);background:rgba(245,158,11,0.14);}
+    .tab-btn,.tab-sell{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--text3);font:600 11px var(--font-sans);cursor:pointer;flex:1;}
+    .tab-btn.active{color:var(--accent);}
+    .tab-sell b{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin-top:-22px;border-radius:50%;background:var(--accent);color:#fff;font-size:24px;border:4px solid var(--bg2);box-sizing:content-box;}
+    .mobile-drawer-item{display:flex;align-items:center;gap:12px;}
+
+    @media(max-width:768px){
+      nav,[data-theme="dark"] nav{display:none;}
+      main{margin:0;padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px));}
+      .mobile-bottom-nav{display:flex !important;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--bg2);border-top:1px solid var(--border);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));align-items:flex-end;}
+      .mobile-menu-btn{display:none;}
+      .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+      .prod-line{flex-direction:column;align-items:flex-start;gap:4px;}
+      .fiche-head{flex-direction:column;gap:14px;}
+      .fiche-photo{width:100%;height:220px;}
+      .page-fab-managed .section-header .btn-primary{display:inline-flex;}
+    }
+
+    /* Bulles */
+    .bulle-synthese{position:relative;display:flex;align-items:flex-start;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:13px 16px;margin-bottom:20px;font-size:14px;color:var(--text2);}
+    .bulle-synthese p{flex:1;line-height:1.55;}
+    .bulle-synthese b{color:var(--text);}
+    .bulle-icone{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(var(--accent-rgb),0.14);flex-shrink:0;margin-top:-3px;}
+    .bulle-synthese button{border:0;background:none;color:var(--text3);cursor:pointer;font-size:13px;padding:2px;}
+    .help{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;border-radius:50%;background:var(--bg3);color:var(--text2);font-size:11px;font-weight:700;cursor:help;vertical-align:middle;text-transform:none;}
+    .help:hover,.help:focus-visible{background:var(--accent);color:#fff;}
+    #bulle-aide{position:fixed;z-index:500;max-width:250px;padding:9px 13px;border-radius:12px;background:var(--text);color:var(--bg2);font:500 12.5px/1.45 var(--font-sans);pointer-events:none;opacity:0;transform:translateY(4px) scale(0.96);transition:opacity .15s,transform .15s;}
+    #bulle-aide.visible{opacity:1;transform:none;}
+
+    /* Animations */
+    @keyframes monter{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+    @keyframes apparaitre{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:none;}}
+    @keyframes souligner{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+    @keyframes rebond{0%{transform:scale(1);}45%{transform:scale(1.28);}100%{transform:scale(1);}}
+    @keyframes pulser{0%,100%{opacity:1;}50%{opacity:.25;}}
+    .page.active{animation:monter .3s cubic-bezier(.2,.8,.2,1);}
+    #synthese.anim .bulle-synthese{animation:apparaitre .4s cubic-bezier(.2,1.4,.4,1) both;transform-origin:left center;}
+    .prod-grid.anim .prod-tile{animation:monter .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms);}
+    .prod-photo img,.prod-photo em{transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+    .prod-tile:hover{transform:translateY(-5px);}
+    .prod-tile:hover .prod-photo img{transform:scale(1.07);}
+    .prod-tile:hover .prod-photo em{transform:scale(1.2) rotate(-6deg);}
+    .prod-tile:active{transform:scale(0.98);}
+    .prod-dots .color-dot{transition:transform .2s;}
+    .prod-tile:hover .color-dot{transform:scale(1.3);}
+    #fiche.anim .fiche-photo{animation:apparaitre .4s cubic-bezier(.2,.8,.2,1) both;}
+    #fiche.anim .fiche-info>*{animation:monter .4s cubic-bezier(.2,.8,.2,1) both;}
+    #fiche.anim .fiche-info>*:nth-child(2){animation-delay:60ms;}
+    #fiche.anim .fiche-info>*:nth-child(3){animation-delay:110ms;}
+    #fiche.anim .fiche-info>*:nth-child(4){animation-delay:160ms;}
+    #fiche.anim .fiche-info>*:nth-child(5){animation-delay:210ms;}
+    #fiche.anim .panel,#fiche-contenu.anim .panel{animation:monter .4s ease both;}
+    #fiche.anim .color-tile,#fiche-contenu.anim .color-tile{animation:apparaitre .35s cubic-bezier(.2,1.4,.4,1) .15s both;}
+    .section-tabs button.active{position:relative;border-bottom-color:transparent;}
+    .section-tabs button.active::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);animation:souligner .25s ease;}
+    .chip,.side-btn{transition:background .18s,color .18s,transform .18s;}
+    .chip:hover{transform:translateY(-2px);}
+    .side-btn:hover{transform:translateX(3px);}
+    .side-btn.active svg,.tab-btn.active svg{animation:rebond .35s ease;}
+    .tab-sell b{transition:transform .2s cubic-bezier(.2,1.6,.4,1);}
+    .tab-sell:active b{transform:scale(0.88) rotate(90deg);}
+    .stock-pill.out::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;animation:pulser 1.6s ease-in-out infinite;}
+    .modal{transition:transform .28s cubic-bezier(.2,1.25,.4,1);}
+    .stat-card{transition:transform .2s;}
+    .stat-card:hover{transform:translateY(-3px);}
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none !important;transition:none !important;}
+    }
+
+    /* Vente et photo */
+    .fiche-visuel{width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;}
+    .fiche-visuel .fiche-photo{width:100%;}
+    .photo-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+    .vente-recherche{width:100%;margin-bottom:12px;}
+    .vente-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;max-height:52vh;overflow-y:auto;padding:2px;}
+    .vente-produit{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg2);color:var(--text);font:600 13px var(--font-sans);cursor:pointer;transition:transform .15s,border-color .15s;}
+    .vente-produit:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .vente-produit small{font-weight:500;color:var(--text3);}
+    .vente-vignette{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;border-radius:var(--radius);background:var(--bg3);overflow:hidden;font-size:30px;font-weight:700;color:var(--text3);}
+    .vente-vignette img{width:100%;height:100%;object-fit:cover;}
+    .vente-vignette.petite{width:48px;font-size:18px;flex-shrink:0;}
+    .vente-entete{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+    .vente-entete .back-link{margin:0 0 0 auto;}
+    .vente-bloc{margin-bottom:14px;}
+    .vente-bloc>label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;}
+    .vente-duo{display:flex;gap:16px;flex-wrap:wrap;}
+    #vente-prix{width:130px;font-size:18px;font-weight:700;}
+    .stepper{display:flex;align-items:center;gap:6px;}
+    .stepper button{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:22px;cursor:pointer;}
+    .stepper button:disabled{opacity:.35;cursor:default;}
+    .stepper output{min-width:40px;text-align:center;font-size:22px;font-weight:700;}
+    #btn-valider-vente{flex:1;justify-content:center;padding:13px;font-size:15px;}
+    @media(max-width:768px){.fiche-visuel{width:100%;}}
   </style>
 </head>
 <body>
@@ -569,45 +730,33 @@
 <!-- APP -->
 <div id="app-screen">
   <header>
-    <img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo">
+    <div class="header-left"><img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo"><span class="trial-chip" title="Cette version utilise les mêmes données que l'application en ligne">Essai · données réelles</span></div>
     <div class="header-right">
       <div class="header-status"><div class="dot" id="status-dot"></div><span id="status-text">Connecté</span></div>
       <span class="user-info" id="user-email"></span>
       <button class="mobile-menu-btn" id="btn-mobile-menu" onclick="toggleDrawer()" title="Menu">☰</button>
       <button class="about-btn" onclick="openModal('modal-about')" title="À propos de TADAM-3D">ℹ️</button>
+      <button class="theme-toggle-btn" id="btn-bulles" onclick="basculerBulles()" data-tip="Afficher ou masquer les bulles de synthèse" aria-label="Afficher ou masquer les bulles de synthèse">💡</button>
       <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" title="Mode sombre / clair">🌙</button>
       <button class="btn btn-logout" onclick="doLogout()">Déconnexion</button>
     </div>
   </header>
   <nav>
-    <button class="nav-btn" onclick="showPage('parametres',event)">⚙️ Paramètres</button>
-    <button class="nav-btn active" onclick="showPage('filaments',event)">🧵 Filaments</button>
-    <button class="nav-btn" onclick="showPage('accessoires',event)">🛒 Accessoires</button>
-    <button class="nav-btn" onclick="showPage('objets',event)">🛍️ Objets</button>
-    <button class="nav-btn" onclick="showPage('rapport',event)">📊 Rapport</button>
+    <button class="side-btn" data-nav="catalogue" data-tip="Vos produits, leur stock et leur prix" onclick="go('catalogue')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catalogue</span></button>
+    <button class="side-btn" data-nav="ventes" data-tip="Enregistrer une vente et voir l'historique" onclick="go('ventes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventes</span></button>
+    <button class="side-btn" data-nav="atelier" data-tip="Filaments, accessoires et consommables" onclick="go('filaments')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
+    <button class="side-btn" data-nav="rapport" data-tip="État des stocks en un coup d'œil" onclick="go('rapport')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg><span>Rapport</span></button>
+    <button class="side-btn" data-nav="reglages" data-tip="Listes, calcul du prix, import, préférences" onclick="go('listes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Réglages</span></button>
   </nav>
 
   <!-- NAVIGATION BAS MOBILE -->
   <div class="mobile-bottom-nav" id="mobile-bottom-nav">
-    <button class="mobile-nav-btn active" id="mnav-filaments" onclick="showPage('filaments',event)">
-      <span class="mnav-icon">🧵</span>Filaments
-    </button>
-    <button class="mobile-nav-btn" id="mnav-accessoires" onclick="showPage('accessoires',event)">
-      <span class="mnav-icon">🛒</span>Accessoires
-    </button>
-    <button class="mobile-nav-btn" id="mnav-objets" onclick="showPage('objets',event)">
-      <span class="mnav-icon">🛍️</span>Objets
-    </button>
-    <button class="mobile-nav-btn" id="mnav-rapport" onclick="showPage('rapport',event)">
-      <span class="mnav-icon">📊</span>Rapport
-    </button>
-    <button class="mobile-nav-btn" id="mnav-parametres" onclick="showPage('parametres',event)">
-      <span class="mnav-icon">⚙️</span>Paramètres
-    </button>
+    <button class="tab-btn" data-nav="catalogue" onclick="go('catalogue')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catalogue</span></button>
+    <button class="tab-btn" data-nav="ventes" onclick="go('ventes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventes</span></button>
+    <button class="tab-sell" onclick="openVente()"><b>+</b><span>Vendre</span></button>
+    <button class="tab-btn" data-nav="atelier" onclick="go('filaments')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
+    <button class="tab-btn" onclick="toggleDrawer()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Plus</span></button>
   </div>
-
-  <!-- FAB — bouton flottant ajouter -->
-  <button class="btn-fab" id="btn-fab" onclick="fabAction()" title="Ajouter" style="display:none">+</button>
 
   <!-- DRAWER OVERLAY -->
   <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" onclick="closeDrawer()"></div>
@@ -619,21 +768,11 @@
       <button class="mobile-drawer-close" onclick="closeDrawer()" title="Fermer">✕</button>
     </div>
     <div class="mobile-drawer-nav">
-      <button class="mobile-drawer-item active" id="ditem-filaments" onclick="showPage('filaments',event)">
-        <span class="d-icon">🧵</span>Filaments
-      </button>
-      <button class="mobile-drawer-item" id="ditem-accessoires" onclick="showPage('accessoires',event)">
-        <span class="d-icon">🛒</span>Accessoires
-      </button>
-      <button class="mobile-drawer-item" id="ditem-objets" onclick="showPage('objets',event)">
-        <span class="d-icon">🛍️</span>Objets
-      </button>
-      <button class="mobile-drawer-item" id="ditem-rapport" onclick="showPage('rapport',event)">
-        <span class="d-icon">📊</span>Rapport
-      </button>
-      <button class="mobile-drawer-item" id="ditem-parametres" onclick="showPage('parametres',event)">
-        <span class="d-icon">⚙️</span>Paramètres
-      </button>
+      <button class="mobile-drawer-item" data-nav="catalogue" onclick="go('catalogue')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catalogue</span></button>
+      <button class="mobile-drawer-item" data-nav="ventes" onclick="go('ventes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventes</span></button>
+      <button class="mobile-drawer-item" data-nav="atelier" onclick="go('filaments')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
+      <button class="mobile-drawer-item" data-nav="rapport" onclick="go('rapport')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg><span>Rapport</span></button>
+      <button class="mobile-drawer-item" data-nav="reglages" onclick="go('listes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Réglages</span></button>
     </div>
     <div class="mobile-drawer-foot">
       <div class="mobile-drawer-user" id="drawer-user-email"></div>
@@ -642,9 +781,11 @@
   </div>
 
   <main>
+    <div id="synthese" aria-live="polite"></div>
+    <div class="section-tabs" id="section-tabs"></div>
 
     <!-- FILAMENTS -->
-    <div class="page active page-fab-managed" id="page-filaments">
+    <div class="page active" id="page-filaments">
       <div class="stats-row">
         <div class="stat-card"><div class="stat-label">Bobines en stock</div><div class="stat-value accent" id="stat-total">—</div></div>
         <div class="stat-card"><div class="stat-label">Valeur totale</div><div class="stat-value teal" id="stat-valeur">—</div></div>
@@ -682,7 +823,7 @@
     </div>
 
     <!-- ACCESSOIRES -->
-    <div class="page page-fab-managed" id="page-accessoires">
+    <div class="page" id="page-accessoires">
       <div class="stats-row">
         <div class="stat-card"><div class="stat-label">Produits référencés</div><div class="stat-value accent" id="stat-acc-total">—</div></div>
         <div class="stat-card"><div class="stat-label">Total investi</div><div class="stat-value teal" id="stat-acc-valeur">—</div></div>
@@ -706,12 +847,6 @@
 
     <!-- PARAMETRES - -->
     <div class="page" id="page-parametres">
-      <div class="subnav">
-        <button class="subnav-btn active" onclick="showSubPage('parametres','listes',event)">⚙️ Listes de référence</button>
-        <button class="subnav-btn" onclick="showSubPage('parametres','importexport',event)">📤 Import / Export</button>
-        <button class="subnav-btn" onclick="showSubPage('parametres','preferences',event)">🎨 Préférences</button>
-        <button class="subnav-btn" onclick="showSubPage('parametres','historique',event)">📋 Historique</button>
-      </div>
 
       <div class="subpage active" id="subpage-listes">
         <div class="section-header"><span class="section-title">Paramètres — Listes de référence</span></div>
@@ -884,71 +1019,8 @@
         </div>
       </div>
 
-    </div>
-
-    <!-- OBJETS -->
-    <div class="page page-fab-managed" id="page-objets">
-      <!-- Niveau 1 : Objets à vendre / Objets vendus -->
-      <div class="subnav">
-        <button class="subnav-btn active" onclick="showSubPage('objets','objetsvendre',event)">🛍️ Objets à vendre</button>
-        <button class="subnav-btn" onclick="showSubPage('objets','objetsvendus',event)">💸 Objets vendus</button>
-      </div>
-
-      <!-- SOUS-PAGE NIVEAU 1 : OBJETS À VENDRE -->
-      <div class="subpage active" id="subpage-objetsvendre">
-        <!-- Niveau 2 : sous-navigation interne -->
-        <div class="subnav2">
-          <button class="subnav2-btn active" onclick="showSubPage2('catalogue',event)">📦 Catalogue</button>
-          <button class="subnav2-btn" onclick="showSubPage2('consommables',event)">🧴 Consommables</button>
-          <button class="subnav2-btn" onclick="showSubPage2('paramcalcul',event)">⚙️ Paramètres de calcul</button>
-          <button class="subnav2-btn" onclick="showSubPage2('calculprix',event)">💰 Calcul du prix</button>
-        </div>
-
-      <!-- SOUS-SOUS-PAGE : CATALOGUE -->
-      <div class="subsubpage active" id="subpage-catalogue">
-        <div class="stats-row">
-          <div class="stat-card"><div class="stat-label">Objets référencés</div><div class="stat-value accent" id="stat-obj-total">—</div></div>
-          <div class="stat-card"><div class="stat-label">Multicouleur</div><div class="stat-value teal" id="stat-obj-multi">—</div></div>
-          <div class="stat-card"><div class="stat-label">Catégories</div><div class="stat-value amber" id="stat-obj-cats">—</div></div>
-        </div>
-        <div class="section-header">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="section-title" id="title-objets">Objets à vendre</span>
-            <span class="count-badge" id="count-objets">0</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-            <button class="btn btn-ghost" id="btn-obj-archives" onclick="toggleArchivesObjets()" style="display:none"></button>
-            <button class="btn btn-primary" id="btn-add-objet" onclick="openAddObjet()">+ Ajouter</button>
-          </div>
-        </div>
-        <div class="table-wrap table-cards">
-          <table>
-            <thead><tr><th>Nom</th><th>Catégorie</th><th>Module / Pièce</th><th>Couleur</th><th>Qté en stock</th><th>Temps total</th><th></th></tr></thead>
-            <tbody id="tbody-objets"><tr class="empty-row"><td colspan="7">Cliquez sur "+ Ajouter" pour créer un objet</td></tr></tbody>
-          </table>
-        </div>
-        <div class="mobile-cards-wrap" id="cards-objets"></div>
-      </div>
-
-      <!-- SOUS-SOUS-PAGE : CONSOMMABLES -->
-      <div class="subsubpage" id="subpage-consommables">
-        <div class="section-header">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="section-title">Consommables</span>
-            <span class="count-badge" id="count-consommables">0</span>
-          </div>
-          <button class="btn btn-primary" onclick="openAddConsommable()">+ Ajouter</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Produit</th><th>Fournisseur</th><th>Date d'achat</th><th>Qté</th><th>Prix unitaire (€)</th><th>Coût/produit (€)</th><th></th></tr></thead>
-            <tbody id="tbody-consommables"><tr class="empty-row"><td colspan="7">Cliquez sur "+ Ajouter"</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- SOUS-SOUS-PAGE : PARAMÈTRES DE CALCUL -->
-      <div class="subsubpage" id="subpage-paramcalcul">
+      <div class="subpage" id="subpage-paramcalcul">
         <div class="section-header"><span class="section-title">Paramètres de calcul du prix</span></div>
         <form id="form-paramcalcul" onsubmit="saveParamCalcul(event)">
           <input type="hidden" id="param-edit-id">
@@ -1026,9 +1098,30 @@
           </div>
         </form>
       </div>
+    </div>
 
-      <!-- SOUS-SOUS-PAGE : CALCUL DU PRIX -->
-      <div class="subsubpage" id="subpage-calculprix">
+    <!-- CATALOGUE -->
+    <div class="page" id="page-objets">
+      <div class="page-head">
+        <h1 class="page-title">Catalogue</h1>
+        <div class="head-actions">
+          <button class="btn btn-ghost" onclick="go('calculs')">Tous les calculs de prix</button>
+          <button class="btn btn-primary" onclick="openAddObjet()">+ Produit</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="cat-search" placeholder="Rechercher un produit" oninput="rechercherCatalogue(this.value)">
+        <div class="chips" id="cat-chips"></div>
+      </div>
+      <div class="prod-grid" id="cat-grid"><div class="loading"><span class="spinner"></span></div></div>
+    </div>
+
+    <!-- FICHE PRODUIT -->
+    <div class="page" id="page-produit"><div id="fiche"></div></div>
+
+    <!-- CALCULS DE PRIX -->
+    <div class="page" id="page-calculs">
+      <button class="back-link" onclick="go('catalogue')">← Catalogue</button>
         <div class="section-header">
           <span class="section-title">Calcul du prix des produits</span>
           <button class="btn btn-primary" onclick="openAddCalculPrix()">+ Nouveau calcul</button>
@@ -1039,15 +1132,14 @@
             <tbody id="tbody-calculprix"><tr class="empty-row"><td colspan="10">Cliquez sur "+ Nouveau calcul"</td></tr></tbody>
           </table>
         </div>
-      </div>
+    </div>
 
-      </div><!-- fin subpage-objetsvendre -->
-
-      <!-- SOUS-PAGE NIVEAU 1 : OBJETS VENDUS -->
-      <div class="subpage" id="subpage-objetsvendus">
+    <!-- VENTES -->
+    <div class="page" id="page-ventes">
         <div class="stats-row">
           <div class="stat-card"><div class="stat-label">Ventes enregistrées</div><div class="stat-value accent" id="stat-ventes-total">—</div></div>
           <div class="stat-card"><div class="stat-label">Pièces vendues</div><div class="stat-value teal" id="stat-ventes-pieces">—</div></div>
+          <div class="stat-card"><div class="stat-label">Chiffre d'affaires du mois</div><div class="stat-value accent" id="stat-ventes-ca">—</div></div>
           <div class="stat-card"><div class="stat-label">Dernière vente</div><div class="stat-value amber" id="stat-ventes-last" style="font-size:14px">—</div></div>
         </div>
         <div class="section-header">
@@ -1055,16 +1147,31 @@
             <span class="section-title">Historique des ventes</span>
             <span class="count-badge" id="count-ventes">0</span>
           </div>
-          <button class="btn btn-primary" onclick="openAddVente()">+ Enregistrer une vente</button>
+          <button class="btn btn-primary" onclick="openVente()">+ Vendre</button>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Produit vendu</th><th>Qté vendue</th><th>Stock restant</th><th>Date de vente</th><th>Lieu de vente</th><th></th></tr></thead>
-            <tbody id="tbody-ventes"><tr class="empty-row"><td colspan="6">Aucune vente — cliquez sur "+ Enregistrer une vente"</td></tr></tbody>
+            <thead><tr><th>Produit vendu</th><th>Qté vendue</th><th>Montant</th><th>Stock restant</th><th>Date de vente</th><th>Lieu de vente</th><th></th></tr></thead>
+            <tbody id="tbody-ventes"><tr class="empty-row"><td colspan="7">Aucune vente — cliquez sur "+ Enregistrer une vente"</td></tr></tbody>
           </table>
         </div>
-      </div>
+    </div>
 
+    <!-- CONSOMMABLES -->
+    <div class="page" id="page-consommables">
+        <div class="section-header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="section-title">Consommables</span>
+            <span class="count-badge" id="count-consommables">0</span>
+          </div>
+          <button class="btn btn-primary" onclick="openAddConsommable()">+ Ajouter</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Produit</th><th>Fournisseur</th><th>Date d'achat</th><th>Qté</th><th>Prix unitaire (€)</th><th>Coût/produit (€)</th><th></th></tr></thead>
+            <tbody id="tbody-consommables"><tr class="empty-row"><td colspan="7">Cliquez sur "+ Ajouter"</td></tr></tbody>
+          </table>
+        </div>
     </div>
 
     <!-- IMPORT / EXPORT -->
@@ -1584,61 +1691,18 @@
 
 <!-- MODAL VENTE -->
 <div class="modal-overlay" id="modal-vente">
-  <div class="modal">
-    <div class="modal-title">💸 ENREGISTRER UNE VENTE</div>
-    <form id="form-vente" onsubmit="saveVente(event)">
-      <div class="form-grid">
-        <div class="form-group full">
-          <label>Objet vendu *</label>
-          <select id="vente-objet-id" required onchange="onVenteObjetChange()">
-            <option value="">— Choisir un objet —</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Stock actuel</label>
-          <input type="text" id="vente-stock-actuel" class="calc-field" readonly placeholder="—">
-        </div>
-        <div class="form-group">
-          <label>Nombre de pièces vendues *</label>
-          <input type="number" id="vente-nb" min="1" value="1" required oninput="onVenteNbChange()">
-        </div>
-        <div class="form-group">
-          <label>Date de vente *</label>
-          <input type="date" id="vente-date" required>
-        </div>
-        <div class="form-group">
-          <label>Lieu de vente *</label>
-          <select id="vente-lieu" required>
-            <option value="">— Choisir —</option>
-            <option value="Etsy">Etsy</option>
-            <option value="Bamboulab">Bamboulab</option>
-            <option value="Amazon">Amazon</option>
-            <option value="Direct">Vente directe</option>
-            <option value="Leboncoin">Leboncoin</option>
-            <option value="Autre">Autre</option>
-          </select>
-        </div>
-        <div class="form-group full" id="vente-stock-warning" style="display:none">
-          <div style="background:#fdecea;border:1px solid var(--red);border-radius:8px;padding:10px 14px;font-family:var(--font-mono);font-size:12px;color:var(--red)">
-            ⚠️ La quantité vendue ne peut pas dépasser le stock disponible.
-          </div>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-vente')">Annuler</button>
-        <button type="submit" class="btn btn-primary" id="btn-save-vente">Enregistrer la vente</button>
-      </div>
-    </form>
+  <div class="modal" style="max-width:520px">
+    <div class="modal-title">Vendre</div>
+    <div id="vente-corps"></div>
   </div>
 </div>
-
 <div class="modal-overlay" id="modal-stock-couleur">
   <div class="modal" style="max-width:620px">
     <div class="modal-title">🎨 STOCK PAR COULEUR — <span id="sc-objet-nom"></span></div>
     <div id="sc-content"><div class="loading"><span class="spinner"></span></div></div>
     <div class="form-actions" style="margin-top:18px">
       <button type="button" class="btn btn-danger" id="btn-vider-stock" onclick="viderStock()" style="margin-right:auto">🧹 Vider le stock</button>
-      <button type="button" class="btn btn-ghost" onclick="closeModal('modal-stock-couleur');loadObjets()">Fermer &amp; actualiser</button>
+      <button type="button" class="btn btn-ghost" onclick="closeModal('modal-stock-couleur')">Fermer &amp; actualiser</button>
     </div>
   </div>
 </div>
@@ -1680,7 +1744,7 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='2.4.0';
+var APP_VERSION='3.0.0-essai';
 var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
@@ -1779,10 +1843,8 @@ function showApp(){
   document.getElementById('user-email').textContent=email;
   var drawerEmail=document.getElementById('drawer-user-email');
   if(drawerEmail) drawerEmail.textContent=email;
-  // FAB visible dès le départ (page filaments = page par défaut)
-  var fab=document.getElementById('btn-fab');
-  if(fab) fab.style.display='flex';
   init();
+  go('catalogue');
 }
 
 async function checkSession(){
@@ -2058,7 +2120,7 @@ function renderFilamentsPage(filtered){
   var pageData=filtered.slice(start,start+_filPerPage);
   var hasFilters=Object.values(_filFilters).some(Boolean);
   var emptyMsg=hasFilters?'Aucun filament ne correspond aux filtres':'Aucun filament — cliquez sur "+ Ajouter"';
-  var emptyMsgMob=hasFilters?'Aucun résultat pour ces filtres':'Aucun filament — appuyez sur + pour en ajouter';
+  var emptyMsgMob=hasFilters?'Aucun résultat pour ces filtres':'Aucun filament — cliquez sur « + Ajouter »';
   // Tableau desktop
   var tbody=document.getElementById('tbody-filaments');
   if(!total){
@@ -2164,6 +2226,7 @@ async function loadFilaments(){
 }
 
 function renderFilaments(data){
+  _bobines=data; majSynthese();
   document.getElementById('count-filaments').textContent=data.length;
   var tq=data.reduce(function(s,r){return s+(r.quantite||1);},0);
   var tv=data.reduce(function(s,r){return s+(r.prix_euros*(r.quantite||1));},0);
@@ -2192,7 +2255,7 @@ function renderAccessoires(data){
   if(!data.length){
     tbody.innerHTML='<tr class="empty-row"><td colspan="10">Aucun accessoire — cliquez sur "+ Ajouter"</td></tr>';
     var cardsEl=document.getElementById('cards-accessoires');
-    if(cardsEl) cardsEl.innerHTML='<div style="text-align:center;padding:36px;color:var(--text3);font-family:var(--font-mono);font-size:12px">Aucun accessoire — appuyez sur + pour en ajouter</div>';
+    if(cardsEl) cardsEl.innerHTML='<div style="text-align:center;padding:36px;color:var(--text3);font-family:var(--font-mono);font-size:12px">Aucun accessoire — cliquez sur « + Ajouter »</div>';
     return;
   }
   tbody.innerHTML=data.map(function(r){
@@ -2525,35 +2588,157 @@ function animateCounter(el,target,suffix){
   requestAnimationFrame(step);
 }
 
-var _currentPage='filaments';
+/* ═══ BULLES DE SYNTHÈSE ET D'AIDE ═══ */
+var _ventes=null, _bobines=null;
 
-function showPage(name,e){
-  _currentPage=name;
-  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
-  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
-  document.querySelectorAll('.mobile-drawer-item').forEach(function(b){b.classList.remove('active');});
-  document.getElementById('page-'+name).classList.add('active');
-  if(e&&e.currentTarget&&e.currentTarget.classList.contains('nav-btn')) e.currentTarget.classList.add('active');
-  var dItem=document.getElementById('ditem-'+name);
-  if(dItem) dItem.classList.add('active');
-  if(name==='parametres') loadParamsPage();
-  if(name==='objets') loadObjets();
-  if(name==='rapport') loadRapportFilaments();
-  // FAB
-  var fab=document.getElementById('btn-fab');
-  if(fab){
-    var fabPages={filaments:true,accessoires:true,objets:true};
-    fab.style.display=fabPages[name]?'flex':'none';
+function animer(el){
+  if(!el) return;
+  el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim');
+  clearTimeout(el._anim);
+  el._anim=setTimeout(function(){el.classList.remove('anim');},1200);
+}
+function pluriel(n,mot,motPluriel){return '<b>'+n+'</b> '+(n>1?(motPluriel||mot+'s'):mot);}
+function aide(texte){return '<span class="help" tabindex="0" role="button" aria-label="'+esc(texte)+'" data-tip="'+esc(texte)+'">?</span>';}
+
+function texteSynthese(){
+  if(_view==='catalogue'){
+    if(!objets.length) return 'Ajoutez un produit avec <b>+ Produit</b>.';
+    var actifs=objets.filter(function(o){return !o.archive;});
+    var rupture=actifs.filter(function(o){return stockTotal(o)===0;}).length;
+    var sansPrix=actifs.filter(function(o){return !prixDe(o);}).length;
+    return pluriel(actifs.length,'produit')+' au catalogue'
+      +(rupture?', '+pluriel(rupture,'en rupture','en rupture'):', aucune rupture')
+      +(sansPrix?', '+pluriel(sansPrix,'sans prix','sans prix'):'')
+      +'. Touchez un produit pour voir son stock, son prix et ses ventes.';
   }
-  // Fermer le drawer après navigation
-  closeDrawer();
+  if(_view==='produit'){
+    var o=objets.find(function(x){return x.id===_ficheId;});
+    if(!o) return '';
+    if(o.archive) return 'Ce produit est archivé : il n\'est plus proposé à la vente.';
+    var total=stockTotal(o), p=prixDe(o);
+    if(!total) return 'En rupture : ajoutez des pièces avec <b>Gérer le stock</b>.';
+    return pluriel(total,'pièce')+' en stock'+(p?', soit environ <b>'+euros(stockPiece(o,0)*p.val)+'</b> de produits finis à vendre.':'. Aucun prix n\'est encore calculé.');
+  }
+  if(_view==='ventes'){
+    if(!_ventes||!_ventes.length) return 'Aucune vente pour l\'instant. Le bouton <b>Vendre</b> retire les pièces du stock.';
+    var mois=new Date().toISOString().slice(0,7);
+    var duMois=_ventes.filter(function(v){return (v.date_vente||'').slice(0,7)===mois;}).reduce(function(t,v){return t+(v.nombre_vendus||0);},0);
+    return pluriel(duMois,'pièce vendue','pièces vendues')+' ce mois-ci'+(montantDuMois(_ventes)?', pour <b>'+euros(montantDuMois(_ventes))+'</b>':'')+'. Supprimer une vente remet les pièces en stock.';
+  }
+  if(_view==='filaments'){
+    if(!_bobines) return 'Vos bobines, triées par marque.';
+    var dispo=_bobines.filter(function(b){return b.etat!=='epuise'&&b.etat!=='sorti';});
+    var entamees=dispo.filter(function(b){return b.entame;}).length;
+    return pluriel(dispo.length,'bobine disponible','bobines disponibles')+', dont '+pluriel(entamees,'entamée')+'. Filtrez chaque colonne en haut du tableau.';
+  }
+  return {
+    accessoires:'Vos achats d\'accessoires et leur coût à l\'unité, repris dans le calcul du prix.',
+    consommables:'Les consommables achetés et leur coût par produit.',
+    calculs:'Tous les calculs de prix. Chacun est aussi visible sur la fiche de son produit.',
+    rapport:'Une vue d\'ensemble des stocks de filaments et de produits.',
+    listes:'Les marques, couleurs, matières et fournisseurs proposés dans les formulaires.',
+    paramcalcul:'Électricité, main-d\'œuvre et frais : ces valeurs servent à tous les nouveaux calculs.',
+    importexport:'Sauvegardez vos données ou importez un fichier.',
+    preferences:'Le thème clair ou sombre et l\'affichage.',
+    historique:'Le journal des ajouts, modifications et suppressions.'
+  }[_view]||'';
 }
 
-function fabAction(){
-  if(_currentPage==='filaments') openAddFilament();
-  else if(_currentPage==='accessoires') openAddAccessoire();
-  else if(_currentPage==='objets') openAddObjet();
+function majSynthese(){
+  var el=document.getElementById('synthese');
+  if(!el) return;
+  var texte=localStorage.getItem('tadam_bulles')==='0'?'':texteSynthese();
+  var html=texte?'<div class="bulle-synthese"><span class="bulle-icone" aria-hidden="true">💡</span><p>'+texte+'</p><button onclick="basculerBulles()" aria-label="Masquer les bulles">✕</button></div>':'';
+  if(el._html===html) return;
+  var nouvelle=el._vue!==_view||!el._html;
+  el.innerHTML=html; el._html=html; el._vue=_view;
+  if(html&&nouvelle) animer(el);
 }
+
+function basculerBulles(){
+  var masquees=localStorage.getItem('tadam_bulles')==='0';
+  localStorage.setItem('tadam_bulles',masquees?'1':'0');
+  masquerBulle(); majSynthese();
+  if(!masquees) toast('Bulles masquées. Le bouton 💡 les réaffiche.','success');
+}
+
+function montrerBulle(cible){
+  var b=document.getElementById('bulle-aide');
+  if(!b){b=document.createElement('div');b.id='bulle-aide';b.setAttribute('role','tooltip');document.body.appendChild(b);}
+  b.textContent=cible.getAttribute('data-tip');
+  b.classList.add('visible');
+  var r=cible.getBoundingClientRect(), l=b.offsetWidth, h=b.offsetHeight;
+  var x=Math.max(8,Math.min(r.left+r.width/2-l/2,window.innerWidth-l-8));
+  var y=r.bottom+8+h>window.innerHeight?r.top-h-8:r.bottom+8;
+  b.style.left=x+'px'; b.style.top=y+'px';
+}
+function masquerBulle(){var b=document.getElementById('bulle-aide');if(b) b.classList.remove('visible');}
+
+var _survol=window.matchMedia('(hover:hover)');
+document.addEventListener('mouseover',function(e){
+  var c=e.target.closest&&e.target.closest('[data-tip]');
+  if(c&&_survol.matches) montrerBulle(c);
+});
+document.addEventListener('mouseout',function(e){
+  var c=e.target.closest&&e.target.closest('[data-tip]');
+  if(c&&!c.contains(e.relatedTarget)) masquerBulle();
+});
+document.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('help')) montrerBulle(e.target);});
+document.addEventListener('focusout',masquerBulle);
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('.help');
+  if(c) montrerBulle(c); else masquerBulle();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape') masquerBulle();});
+window.addEventListener('scroll',masquerBulle,true);
+
+var VIEWS={
+  catalogue:{page:'page-objets',nav:'catalogue',load:function(){loadObjets();}},
+  produit:{page:'page-produit',nav:'catalogue',load:function(){loadObjets();}},
+  calculs:{page:'page-calculs',nav:'catalogue',load:function(){loadCalculsPrix();}},
+  ventes:{page:'page-ventes',nav:'ventes',load:function(){loadObjetsVendus();}},
+  filaments:{page:'page-filaments',nav:'atelier',label:'Filaments'},
+  accessoires:{page:'page-accessoires',nav:'atelier',label:'Accessoires'},
+  consommables:{page:'page-consommables',nav:'atelier',label:'Consommables',load:function(){loadConsommables();}},
+  rapport:{page:'page-rapport',nav:'rapport',load:function(){
+    if(document.getElementById('subpage-rapport-produits').classList.contains('active')) loadRapportProduits(); else loadRapportFilaments();}},
+  listes:{page:'page-parametres',nav:'reglages',sub:'listes',label:'Listes',load:function(){loadParamsPage();}},
+  paramcalcul:{page:'page-parametres',nav:'reglages',sub:'paramcalcul',label:'Calcul du prix',load:function(){loadParamCalcul();}},
+  importexport:{page:'page-parametres',nav:'reglages',sub:'importexport',label:'Import / Export'},
+  preferences:{page:'page-parametres',nav:'reglages',sub:'preferences',label:'Préférences',load:function(){updatePrefThemeUI(localStorage.getItem('tadam-theme')||'light');}},
+  historique:{page:'page-parametres',nav:'reglages',sub:'historique',label:'Historique',load:function(){initRetentionUI();loadHistorique();}}
+};
+var _view='catalogue';
+
+function go(view){
+  var v=VIEWS[view]; if(!v) return;
+  _view=view;
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var page=document.getElementById(v.page);
+  page.classList.add('active');
+  if(v.sub){
+    page.querySelectorAll(':scope > .subpage').forEach(function(p){p.classList.remove('active');});
+    document.getElementById('subpage-'+v.sub).classList.add('active');
+  }
+  document.querySelectorAll('[data-nav]').forEach(function(b){b.classList.toggle('active',b.dataset.nav===v.nav);});
+  var tabs=v.label?Object.keys(VIEWS).filter(function(k){return VIEWS[k].nav===v.nav&&VIEWS[k].label;}):[];
+  document.getElementById('section-tabs').innerHTML=tabs.map(function(k){
+    return '<button class="'+(k===view?'active':'')+'" onclick="go(\''+k+'\')">'+VIEWS[k].label+'</button>';
+  }).join('');
+  if(view==='catalogue'){
+    var grille=document.getElementById('cat-grid');
+    if(objets.length&&_objStocks.length) renderCatalogue();
+    animer(grille);
+  }
+  if(view!=='produit') majSynthese();
+  if(v.load) v.load();
+  masquerBulle();
+  closeDrawer();
+  window.scrollTo(0,0);
+}
+
+/* Après une vente, rafraîchir l'écran affiché */
+function rafraichirApresVente(){ return _view==='ventes'?loadObjetsVendus():loadObjets(); }
 
 function toggleDrawer(){
   document.getElementById('mobile-drawer').classList.toggle('open');
@@ -2567,7 +2752,7 @@ function closeDrawer(){
 
 /* ═══ PROTECTION FORMULAIRES — abandon accidentel ═══ */
 var FORM_MODALS_PROTECTED=['modal-filament','modal-accessoire','modal-fournisseur','modal-edit-item',
-  'modal-consommable','modal-objet','modal-calculprix','modal-vente','modal-import'];
+  'modal-consommable','modal-objet','modal-calculprix','modal-import'];
 var _modalSnapshots={};
 var _pendingCloseId=null;
 
@@ -2641,6 +2826,7 @@ function openModal(id){
 }
 function closeModal(id){
   if(id==='modal-filament') closeQuickAdds();
+  if(id==='modal-stock-couleur') loadObjets();
   document.getElementById(id).classList.remove('open');
   delete _modalSnapshots[id];
 }
@@ -2707,16 +2893,6 @@ function showSubPage(pageId, subName, e) {
   if(subName==='preferences') updatePrefThemeUI(localStorage.getItem('tadam-theme')||'light');
   if(subName==='historique'){ initRetentionUI(); loadHistorique(); }
 }
-function showSubPage2(subName, e) {
-  document.querySelectorAll('.subnav2-btn').forEach(function(b){b.classList.remove('active');});
-  document.querySelectorAll('.subsubpage').forEach(function(p){p.classList.remove('active');});
-  document.getElementById('subpage-'+subName).classList.add('active');
-  if(e&&e.target) e.target.classList.add('active');
-  if(subName==='consommables') loadConsommables();
-  if(subName==='paramcalcul') loadParamCalcul();
-  if(subName==='calculprix'){ loadCalculsPrix(); loadObjets(); }
-}
-
 /* ======= ACCESSOIRES : DURÉE DE VIE ======= */
 function calcCoutHeure() {
   var duree = document.getElementById('acc-duree-vie').value;
@@ -2890,38 +3066,230 @@ async function saveParamCalcul(e){
 
 /* ======= MODULE OBJETS À VENDRE ======= */
 var objets=[];
-var _objStocks=[], _objVueArchives=false;
+var _objStocks=[], _calculs=[], _catFiltre='tous', _catRecherche='', _ficheId=null, _ficheOnglet='stock';
 
-function toggleArchivesObjets(){
-  _objVueArchives=!_objVueArchives;
-  renderObjets(objets,_objStocks);
+function euros(n){return parseFloat(n).toFixed(2).replace('.',',')+' €';}
+
+/* Le total enregistré sur le produit fait foi (les ventes le diminuent) */
+function stockPiece(o,i){
+  var total=i?o['piece_'+i+'_stock']:o.stock;
+  if(total!=null) return total;
+  return lignesStock(o,i).reduce(function(t,sc){return t+(sc.quantite||0);},0);
+}
+function lignesStock(o,i){return _objStocks.filter(function(sc){return sc.objet_id===o.id&&sc.piece_index===i;});}
+function piecesDe(o){var l=[0];for(var i=1;i<=6;i++){if(o['piece_'+i+'_nom']) l.push(i);}return l;}
+function stockTotal(o){return piecesDe(o).reduce(function(t,i){return t+stockPiece(o,i);},0);}
+function photoDe(o){
+  if(o.image_url) return o.image_url;
+  var l=_objStocks.filter(function(sc){return sc.objet_id===o.id&&sc.image_url;});
+  return l.length?l[0].image_url:null;
+}
+function prixDe(o){
+  for(var i=0;i<_calculs.length;i++){
+    var c=_calculs[i];
+    if(c.objet_id!==o.id) continue;
+    if(c.prix_moyen_constate!=null) return {val:c.prix_moyen_constate,label:'prix constaté'};
+    var conseil=c.prix_vente_avec_echec!=null?c.prix_vente_avec_echec:c.prix_vente_sans_echec;
+    if(conseil!=null) return {val:conseil,label:'prix conseillé'};
+  }
+  return null;
+}
+function badgeStock(o){
+  var fini=stockPiece(o,0), total=stockTotal(o);
+  if(fini>0) return '<span class="stock-pill '+(fini===1?'low':'ok')+'">'+fini+' en stock</span>';
+  if(total>0) return '<span class="stock-pill low">'+total+' en modules</span>';
+  return '<span class="stock-pill out">Rupture</span>';
+}
+function couleursDe(o){
+  var vues={};
+  _objStocks.forEach(function(sc){if(sc.objet_id===o.id&&sc.quantite>0&&sc.couleur) vues[sc.couleur]=true;});
+  return Object.keys(vues).map(function(c){return '<span class="color-dot" style="background:'+colorHex(c)+'" title="'+esc(c)+'"></span>';}).join('');
 }
 
-function objetActions(r){
-  var stockBtn='<button class="btn btn-sm" style="background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none" onclick="openStockCouleur(\''+r.id+'\')" title="Stock par couleur">🎨</button>';
-  var editBtn='<button class="btn btn-warning btn-sm" onclick="openEditObjet(\''+r.id+'\')">✏️</button>';
-  var archiveBtn=r.archive
-    ?'<button class="btn btn-ghost btn-sm" onclick="setObjetArchive(\''+r.id+'\',false)" title="Remettre au catalogue">♻️</button>'
-    :'<button class="btn btn-ghost btn-sm" onclick="setObjetArchive(\''+r.id+'\',true)" title="Archiver (sortir du catalogue)">📥</button>';
-  var delBtn='<button class="btn btn-danger btn-sm" onclick="deleteRow(\'objets_vente\',\''+r.id+'\',loadObjets)">✕</button>';
-  return stockBtn+editBtn+archiveBtn+delBtn;
+/* ═══ PHOTO PRINCIPALE ═══ */
+function reduireImage(fichier){
+  return new Promise(function(ok,ko){
+    var url=URL.createObjectURL(fichier), img=new Image();
+    img.onload=function(){
+      var k=Math.min(1,1200/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){b?ok(b):ko(new Error('Image illisible'));},'image/jpeg',0.85);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);ko(new Error('Format d\'image non pris en charge : utilisez JPEG ou PNG'));};
+    img.src=url;
+  });
+}
+function enteteStockage(type){return {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+(accessToken||SUPABASE_KEY),'Content-Type':type};}
+async function envoyerFichier(nom,blob){
+  var res=await fetch(SUPABASE_URL+'/storage/v1/object/tadam-images/'+nom,{method:'POST',headers:enteteStockage('image/jpeg'),body:blob});
+  if(!res.ok){var e=await res.json().catch(function(){return{};});throw new Error(e.message||'Erreur d\'envoi ('+res.status+')');}
+  return SUPABASE_URL+'/storage/v1/object/public/tadam-images/'+nom;
+}
+async function supprimerFichier(url){
+  if(!url) return;
+  await fetch(SUPABASE_URL+'/storage/v1/object/tadam-images',{method:'DELETE',headers:enteteStockage('application/json'),body:JSON.stringify({prefixes:[url.split('/tadam-images/').pop()]})}).catch(function(){});
+}
+async function enregistrerPhoto(id,fichier){
+  var o=objets.find(function(x){return x.id===id;}); if(!o) return;
+  var ancienne=o.image_url, nouvelle=null;
+  try{
+    toast('Envoi de la photo…');
+    nouvelle=await envoyerFichier('prod_'+id+'_'+Date.now()+'.jpg',await reduireImage(fichier));
+    await api('PATCH','objets_vente',{image_url:nouvelle},'?id=eq.'+id);
+    await supprimerFichier(ancienne);
+    logAction('modification','objet',id,'Photo du produit : '+o.nom);
+    await loadObjets();
+    toast('Photo enregistrée ✓','success');
+  }catch(err){
+    await supprimerFichier(nouvelle);
+    toast(colonneAbsente(err)?'Exécutez d\'abord le script SQL dans Supabase'
+      :/security|policy|unauthorized/i.test(err.message)?'Envoi refusé par la règle d\'accès aux photos de Supabase':'Erreur : '+err.message,'error');
+  }
+}
+function choisirPhoto(id){
+  var champ=document.createElement('input');
+  champ.type='file'; champ.accept='image/*';
+  champ.onchange=function(){if(champ.files&&champ.files[0]) enregistrerPhoto(id,champ.files[0]);};
+  champ.click();
+}
+async function retirerPhoto(id){
+  var o=objets.find(function(x){return x.id===id;});
+  if(!o||!o.image_url||!confirm('Retirer la photo principale de ce produit ?')) return;
+  try{
+    await api('PATCH','objets_vente',{image_url:null},'?id=eq.'+id);
+    await supprimerFichier(o.image_url);
+    await loadObjets();
+    toast('Photo retirée ✓','success');
+  }catch(err){toast('Erreur : '+err.message,'error');}
 }
 
-function objetArchiveNote(r){
-  if(!r.archive||!r.date_archivage) return '';
-  return '<div style="font-size:11px;color:var(--text3);font-weight:400">Archivé le '+esc(r.date_archivage)+'</div>';
+var FILTRES={
+  tous:['Tous',function(o){return !o.archive;}],
+  stock:['En stock',function(o){return !o.archive&&stockTotal(o)>0;}],
+  rupture:['Rupture',function(o){return !o.archive&&stockTotal(o)===0;}],
+  archives:['Archivés',function(o){return !!o.archive;}]
+};
+function filtrerCatalogue(f){_catFiltre=f;renderCatalogue();animer(document.getElementById('cat-grid'));}
+function rechercherCatalogue(q){_catRecherche=q.trim().toLowerCase();renderCatalogue();}
+
+function renderCatalogue(){
+  document.getElementById('cat-chips').innerHTML=Object.keys(FILTRES).map(function(k){
+    return '<button class="chip'+(k===_catFiltre?' active':'')+'" onclick="filtrerCatalogue(\''+k+'\')">'+FILTRES[k][0]+' <b>'+objets.filter(FILTRES[k][1]).length+'</b></button>';
+  }).join('');
+  var liste=objets.filter(FILTRES[_catFiltre][1]).filter(function(o){
+    return !_catRecherche||((o.nom||'')+' '+(o.categorie||'')).toLowerCase().indexOf(_catRecherche)>=0;
+  });
+  var grid=document.getElementById('cat-grid');
+  majSynthese();
+  var html=!liste.length?'<div class="empty-state">Aucun produit à afficher</div>':liste.map(function(o,i){
+    var img=photoDe(o), prix=prixDe(o);
+    return '<button class="prod-tile" style="--i:'+Math.min(i,12)+'" onclick="ouvrirFiche(\''+o.id+'\')">'
+      +'<span class="prod-photo">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'<em>'+esc((o.nom||'?').charAt(0).toUpperCase())+'</em>')+'</span>'
+      +'<span class="prod-body">'
+        +'<span class="prod-name">'+esc(o.nom||'—')+'</span>'
+        +'<span class="prod-cat">'+esc(o.categorie||'Sans catégorie')+'</span>'
+        +'<span class="prod-line"><span class="prod-price'+(prix?'':' none')+'">'+(prix?euros(prix.val):'Prix à calculer')+'</span>'+badgeStock(o)+'</span>'
+        +'<span class="prod-dots">'+couleursDe(o)+'</span>'
+      +'</span></button>';
+  }).join('');
+  if(grid._html!==html){grid.innerHTML=html;grid._html=html;}
+}
+
+function ouvrirFiche(id){_ficheId=id;_ficheOnglet='stock';go('produit');renderFiche();animer(document.getElementById('fiche'));}
+function ongletFiche(t){_ficheOnglet=t;renderFiche();animer(document.getElementById('fiche-contenu'));}
+
+function renderFiche(){
+  var el=document.getElementById('fiche');
+  var o=objets.find(function(x){return x.id===_ficheId;});
+  if(!o){el.innerHTML='<div class="loading"><span class="spinner"></span></div>';return;}
+  var img=photoDe(o), prix=prixDe(o), id="'"+o.id+"'";
+  majSynthese();
+  var actions=(o.archive
+      ?'<button class="btn btn-primary" onclick="setObjetArchive('+id+',false)">Remettre au catalogue</button>'
+      :'<button class="btn btn-primary" onclick="openVente('+id+')" data-tip="Enregistre une vente et retire les pièces du stock">Vendre</button>')
+    +'<button class="btn btn-ghost" onclick="openStockCouleur('+id+')" data-tip="Quantités par couleur, photos, et remise à zéro">Gérer le stock et les photos</button>'
+    +'<button class="btn btn-ghost" onclick="openEditObjet('+id+')">Modifier</button>'
+    +(o.archive?'':'<button class="btn btn-ghost" onclick="setObjetArchive('+id+',true)" data-tip="Sort le produit du catalogue et des ventes, sans rien supprimer">Archiver</button>')
+    +'<button class="btn btn-danger" onclick="deleteRow(\'objets_vente\','+id+',function(){go(\'catalogue\');})">Supprimer</button>';
+  var onglets=[['stock','Stock'],['prix','Prix de revient'],['ventes','Ventes']].map(function(t){
+    return '<button class="'+(t[0]===_ficheOnglet?'active':'')+'" onclick="ongletFiche(\''+t[0]+'\')">'+t[1]+'</button>';
+  }).join('');
+  el.innerHTML='<button class="back-link" onclick="go(\'catalogue\')">← Catalogue</button>'
+    +'<div class="fiche-head">'
+      +'<div class="fiche-visuel"><div class="fiche-photo"'+(img?'':' onclick="choisirPhoto('+id+')"')+'>'+(img?'<img src="'+esc(img)+'" alt="" onclick="previewImage(this.src)">':'<em>'+esc((o.nom||'?').charAt(0).toUpperCase())+'</em>')+'</div>'
+        +'<div class="photo-actions"><button class="btn btn-ghost btn-sm" onclick="choisirPhoto('+id+')">📷 '+(o.image_url?'Changer la photo':'Ajouter une photo')+'</button>'
+        +(o.image_url?'<button class="btn btn-ghost btn-sm" onclick="retirerPhoto('+id+')">Retirer</button>':'')+'</div></div>'
+      +'<div class="fiche-info">'
+        +'<h1 class="page-title">'+esc(o.nom||'—')+'</h1>'
+        +'<div class="prod-cat">'+esc(o.categorie||'Sans catégorie')+(o.temps_total?' · '+esc(o.temps_total)+' d\'impression':'')+(o.archive?' · archivé'+(o.date_archivage?' le '+esc(o.date_archivage):''):'')+'</div>'
+        +(o.description?'<p class="fiche-desc">'+esc(o.description)+'</p>':'')
+        +'<div class="fiche-price">'+(prix?euros(prix.val)+' <small>'+prix.label+'</small>'+aide(prix.label==='prix constaté'?'Prix moyen constaté, saisi dans le dernier calcul de prix':'Prix de vente proposé par le dernier calcul, échecs d\'impression compris'):'<small>Prix à calculer</small>'+aide('Créez un calcul dans « Prix de revient » pour afficher un prix'))+' '+badgeStock(o)+'</div>'
+        +'<div class="fiche-actions">'+actions+'</div>'
+      +'</div>'
+    +'</div>'
+    +'<div class="section-tabs">'+onglets+'</div>'
+    +'<div id="fiche-contenu"></div>';
+  if(_ficheOnglet==='stock') ficheStock(o);
+  else if(_ficheOnglet==='prix') fichePrix(o);
+  else ficheVentes(o);
+}
+
+function ficheStock(o){
+  document.getElementById('fiche-contenu').innerHTML=piecesDe(o).map(function(i){
+    var lignes=lignesStock(o,i), total=stockPiece(o,i);
+    var somme=lignes.reduce(function(t,sc){return t+(sc.quantite||0);},0);
+    var nom=i?o['piece_'+i+'_nom']:(o.nom_produit_principal||'Produit fini');
+    return '<div class="panel"><div class="panel-title">'+esc(nom)+'<span>'+total+' pièce(s)</span></div>'
+      +(lignes.length?'<div class="color-tiles">'+lignes.map(function(sc){
+          return '<div class="color-tile">'+(sc.image_url?'<img src="'+esc(sc.image_url)+'" alt="" onclick="previewImage(this.src)">':'')
+            +'<span><span class="color-dot" style="background:'+colorHex(sc.couleur)+'"></span>'+esc(sc.couleur||'—')+'</span><strong>'+(sc.quantite||0)+'</strong></div>';
+        }).join('')+'</div>':'<div class="muted">Pas de détail par couleur</div>')
+      +(lignes.length&&somme!==total?'<div class="warn-note">Le détail par couleur ('+somme+') ne correspond pas au total ('+total+'). Ajustez-le dans « Gérer le stock ».</div>':'')
+      +'</div>';
+  }).join('');
+}
+
+function fichePrix(o){
+  var m=function(v){return v!=null?euros(v):'—';};
+  var lignes=_calculs.filter(function(c){return c.objet_id===o.id;});
+  document.getElementById('fiche-contenu').innerHTML='<div class="panel"><div class="panel-title">Calculs de prix<button class="btn btn-primary btn-sm" onclick="nouveauCalcul(\''+o.id+'\')">+ Nouveau calcul</button></div>'
+    +(lignes.length?'<div class="table-wrap"><table><thead><tr><th>Calcul</th><th>Date</th><th>Coût avec échec'+aide('Coût de fabrication en tenant compte des impressions ratées')+'</th><th>Prix conseillé'+aide('Prix de vente proposé par le calcul')+'</th><th>Constaté'+aide('Prix moyen observé, que vous saisissez dans le calcul')+'</th><th></th></tr></thead><tbody>'
+      +lignes.map(function(c){
+        return '<tr><td>'+esc(c.nom_detail||o.nom)+'</td><td>'+esc(c.date_calcul||'—')+'</td><td>'+m(c.cout_produit_echec)+'</td><td>'+m(c.prix_vente_avec_echec)+'</td><td>'+m(c.prix_moyen_constate)+'</td>'
+          +'<td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="openEditCalculPrix(\''+c.id+'\')">Modifier</button><button class="btn btn-danger btn-sm" onclick="deleteRow(\'calculs_prix\',\''+c.id+'\',loadObjets)">✕</button></div></td></tr>';
+      }).join('')+'</tbody></table></div>':'<div class="muted">Aucun calcul pour ce produit</div>')
+    +'</div>';
+}
+
+async function ficheVentes(o){
+  var cible=document.getElementById('fiche-contenu');
+  cible.innerHTML='<div class="loading"><span class="spinner"></span></div>';
+  try{
+    var ventes=await api('GET','objets_vendus',null,'?objet_id=eq.'+o.id+'&order=date_vente.desc')||[];
+    if(_ficheId!==o.id||_ficheOnglet!=='ventes') return;
+    var total=ventes.reduce(function(t,v){return t+(v.nombre_vendus||0);},0);
+    cible.innerHTML='<div class="panel"><div class="panel-title">Ventes<span>'+total+' pièce(s) vendue(s)</span></div>'
+      +(ventes.length?'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Article</th><th>Couleur</th><th>Quantité</th><th>Montant</th><th>Lieu</th></tr></thead><tbody>'
+        +ventes.map(function(v){return '<tr><td>'+esc(v.date_vente||'—')+'</td><td>'+esc(v.module_nom||'Produit fini')+'</td><td>'+esc(v.couleur||'—')+'</td><td>'+(v.nombre_vendus||0)+'</td><td>'+(v.prix_unitaire!=null?euros(v.prix_unitaire*v.nombre_vendus):'—')+'</td><td>'+esc(v.lieu_vente||'—')+'</td></tr>';}).join('')
+        +'</tbody></table></div>':'<div class="muted">Aucune vente pour ce produit</div>')
+      +'</div>';
+  }catch(err){cible.innerHTML='<div class="muted">Erreur : '+esc(err.message)+'</div>';}
+}
+
+async function nouveauCalcul(id){
+  await openAddCalculPrix();
+  document.getElementById('sel-calc-objet').value=id;
+  onObjetChange();
 }
 
 async function setObjetArchive(id,archiver){
   var o=objets.find(function(x){return x.id===id;});
   if(!o) return;
   if(archiver){
-    var details=_objStocks.filter(function(sc){return sc.objet_id===id;});
-    var stock=details.reduce(function(t,sc){return t+(sc.quantite||0);},0);
-    if(!details.length){
-      stock=o.stock||0;
-      for(var i=1;i<=6;i++) stock+=o['piece_'+i+'_stock']||0;
-    }
+    var stock=stockTotal(o);
     if(stock>0 && !confirm('« '+o.nom+' » a encore '+stock+' pièce(s) en stock. Elles ne seront plus proposées à la vente. Archiver quand même ?')) return;
   }
   try{
@@ -2936,133 +3304,18 @@ async function setObjetArchive(id,archiver){
 
 async function loadObjets(){
   try{
-    var results=await Promise.all([
+    var r=await Promise.all([
       api('GET','objets_vente',null,'?order=created_at.desc'),
-      api('GET','objets_stock_couleur',null,'?order=objet_id,piece_index,couleur')
+      api('GET','objets_stock_couleur',null,'?order=objet_id,piece_index,couleur'),
+      api('GET','calculs_prix',null,'?order=created_at.desc').catch(function(){return[];})
     ]);
-    objets=results[0]||[];
-    var stocksCouleur=results[1]||[];
-    renderObjets(objets,stocksCouleur);
+    objets=r[0]||[]; _objStocks=r[1]||[]; _calculs=r[2]||[];
+    renderCatalogue();
+    if(_view==='produit') renderFiche();
   }catch(err){
-    document.getElementById('tbody-objets').innerHTML='<tr class="empty-row"><td colspan="7">Table introuvable — créez-la dans Supabase</td></tr>';
+    document.getElementById('cat-grid')._html=null;
+    document.getElementById('cat-grid').innerHTML='<div class="empty-state">Erreur de chargement : '+esc(err.message)+'</div>';
   }
-}
-
-function renderObjets(data,stocksCouleur){
-  var tbody=document.getElementById('tbody-objets');
-  stocksCouleur=stocksCouleur||[];
-  _objStocks=stocksCouleur;
-  var nbArchives=data.filter(function(r){return r.archive;}).length;
-  if(!nbArchives) _objVueArchives=false;
-  data=data.filter(function(r){return !!r.archive===_objVueArchives;});
-  var btnArch=document.getElementById('btn-obj-archives');
-  btnArch.style.display=nbArchives?'':'none';
-  btnArch.textContent=_objVueArchives?'← Catalogue':'📥 Archivés ('+nbArchives+')';
-  document.getElementById('btn-add-objet').style.display=_objVueArchives?'none':'';
-  document.getElementById('title-objets').textContent=_objVueArchives?'Produits archivés':'Objets à vendre';
-  document.getElementById('count-objets').textContent=data.length;
-  document.getElementById('stat-obj-total').textContent=data.length;
-  document.getElementById('stat-obj-multi').textContent=data.filter(function(r){return r.multi_couleur;}).length;
-  var cats=new Set(data.map(function(r){return r.categorie;}).filter(Boolean)).size;
-  document.getElementById('stat-obj-cats').textContent=cats;
-  if(!data.length){
-    tbody.innerHTML='<tr class="empty-row"><td colspan="7">Aucun objet — cliquez sur "+ Ajouter"</td></tr>';
-    var cardsEl=document.getElementById('cards-objets');
-    if(cardsEl) cardsEl.innerHTML='<div style="text-align:center;padding:36px;color:var(--text3);font-family:var(--font-mono);font-size:12px">Aucun objet — appuyez sur + pour en ajouter</div>';
-    return;
-  }
-  tbody.innerHTML=data.map(function(r){
-    var entries=stocksCouleur.filter(function(sc){return sc.objet_id===r.id&&(sc.quantite||0)>0;});
-    return buildObjetRows(r,entries);
-  }).join('');
-  // Cartes mobiles
-  var cardsEl=document.getElementById('cards-objets');
-  if(cardsEl){
-    cardsEl.innerHTML=data.map(function(r){
-      var entries=stocksCouleur.filter(function(sc){return sc.objet_id===r.id&&(sc.quantite||0)>0;});
-      var totalStock=entries.reduce(function(s,sc){return s+(sc.quantite||0);},0);
-      var stockLines='';
-      if(entries.length){
-        stockLines=entries.map(function(sc){
-          var module=sc.piece_nom||(sc.piece_index===0?(r.nom_produit_principal||'Produit principal'):'Module '+sc.piece_index);
-          var thumb=sc.image_url
-            ?'<img src="'+esc(sc.image_url)+'" style="width:38px;height:38px;object-fit:cover;border-radius:5px;border:1px solid var(--border);cursor:pointer;flex-shrink:0" onclick="previewImage(\''+esc(sc.image_url)+'\')" title="Voir la photo">'
-            :'';
-          return '<div class="m-card-stock-row">'
-            +thumb
-            +'<span class="color-dot" style="background:'+colorHex(sc.couleur||'—')+'"></span>'
-            +'<span style="flex:1;color:var(--text)">'+esc(sc.couleur||'—')+'</span>'
-            +'<span style="font-size:10px;color:var(--text3);font-family:var(--font-mono);margin-right:8px">'+esc(module)+'</span>'
-            +'<span class="badge '+(sc.quantite>0?'badge-yes':'badge-no')+'" style="font-family:var(--font-mono);font-size:11px">'+sc.quantite+'</span>'
-            +'</div>';
-        }).join('');
-      } else {
-        stockLines='<div style="font-size:12px;color:var(--text3);padding:4px 0">Aucun stock par couleur renseigné</div>';
-      }
-      return '<div class="m-card">'
-        +'<div class="m-card-top">'
-          +'<div style="min-width:0">'
-            +'<div class="m-card-name">'+esc(r.nom||'—')+'</div>'
-            +'<div class="m-card-sub">'+esc(r.categorie||'—')+(r.temps_total?' · ⏱️ '+esc(r.temps_total):'')+'</div>'+objetArchiveNote(r)
-          +'</div>'
-          +'<div style="display:flex;gap:5px;flex-shrink:0">'
-            +objetActions(r)
-          +'</div>'
-        +'</div>'
-        +(totalStock>0?'<div class="m-card-badges"><span class="badge badge-yes" style="font-family:var(--font-mono)">'+totalStock+' en stock</span></div>':'')
-        +'<div style="margin-bottom:4px">'+stockLines+'</div>'
-        +'</div>';
-    }).join('');
-  }
-}
-
-function buildObjetRows(r,entries){
-  var actions='<div style="display:flex;gap:6px">'+objetActions(r)+'</div>';
-  // Aucune entrée couleur → ligne de repli avec stock global
-  if(!entries||!entries.length){
-    var stock=r.stock!=null?r.stock:0;
-    var couleur=r.couleur_principale||'—';
-    return '<tr style="border-top:2px solid var(--border)">'
-      +'<td><strong>'+esc(r.nom||'—')+'</strong>'+objetArchiveNote(r)+'</td>'
-      +'<td>'+esc(r.categorie||'—')+'</td>'
-      +'<td style="font-size:12px;color:var(--text3)">'+esc(r.nom_produit_principal||'Produit principal')+'</td>'
-      +'<td><span class="color-dot" style="background:'+colorHex(couleur)+'"></span>'+esc(couleur)+'</td>'
-      +'<td><span class="badge '+(stock>0?'badge-yes':'badge-no')+'" style="font-family:var(--font-mono);font-size:12px">'+stock+'</span></td>'
-      +'<td style="font-family:var(--font-mono)">'+esc(r.temps_total||'—')+'</td>'
-      +'<td>'+actions+'</td>'
-      +'</tr>';
-  }
-  var n=entries.length;
-  return entries.map(function(sc,idx){
-    var stock=sc.quantite||0;
-    var couleur=sc.couleur||'—';
-    var module=sc.piece_nom||(sc.piece_index===0?(r.nom_produit_principal||'Produit principal'):'Module '+sc.piece_index);
-    var imgThumb=sc.image_url
-      ?'<img src="'+esc(sc.image_url)+'" style="width:34px;height:34px;object-fit:cover;border-radius:5px;border:1px solid var(--border);cursor:pointer;flex-shrink:0;vertical-align:middle;margin-left:6px" onclick="previewImage(\''+esc(sc.image_url)+'\')" title="Voir la photo">'
-      :'';
-    var couleurCell='<div style="display:flex;align-items:center">'
-      +'<span class="color-dot" style="background:'+colorHex(couleur)+'"></span>'+esc(couleur)+imgThumb
-      +'</div>';
-    if(idx===0){
-      // Première ligne du groupe — rowspan sur Nom, Catégorie, Temps, Actions
-      return '<tr style="border-top:2px solid var(--border)">'
-        +'<td rowspan="'+n+'"><strong>'+esc(r.nom||'—')+'</strong>'+objetArchiveNote(r)+'</td>'
-        +'<td rowspan="'+n+'">'+esc(r.categorie||'—')+'</td>'
-        +'<td style="font-size:12px;color:var(--text3)">'+esc(module)+'</td>'
-        +'<td>'+couleurCell+'</td>'
-        +'<td><span class="badge '+(stock>0?'badge-yes':'badge-no')+'" style="font-family:var(--font-mono);font-size:12px">'+stock+'</span></td>'
-        +'<td rowspan="'+n+'" style="font-family:var(--font-mono)">'+esc(r.temps_total||'—')+'</td>'
-        +'<td rowspan="'+n+'">'+actions+'</td>'
-        +'</tr>';
-    } else {
-      // Lignes suivantes du même objet
-      return '<tr>'
-        +'<td style="font-size:12px;color:var(--text3)">'+esc(module)+'</td>'
-        +'<td>'+couleurCell+'</td>'
-        +'<td><span class="badge '+(stock>0?'badge-yes':'badge-no')+'" style="font-family:var(--font-mono);font-size:12px">'+stock+'</span></td>'
-        +'</tr>';
-    }
-  }).join('');
 }
 
 function populateObjCouleurs(){
@@ -3144,10 +3397,11 @@ async function saveObjet(e){
     }
     if(editId){await api('PATCH','objets_vente',body,'?id=eq.'+editId);toast('Objet modifié ✓','success');
       logAction('modification','objet',editId,body.nom+(body.categorie?' ('+body.categorie+')':''));}
-    else{var no=await api('POST','objets_vente',body);_objVueArchives=false;toast('Objet ajouté ✓','success');
+    else{var no=await api('POST','objets_vente',body);_catFiltre='tous';toast('Objet ajouté ✓','success');
       logAction('ajout','objet',no&&no[0]&&no[0].id,body.nom+(body.categorie?' ('+body.categorie+')':''));}
     closeModal('modal-objet'); form.reset();
     await loadObjets();
+    if(!editId&&no&&no[0]) ouvrirFiche(no[0].id);
   }catch(err){toast('Erreur : '+err.message,'error');}
   btn.textContent='Enregistrer'; btn.disabled=false;
 }
@@ -3476,12 +3730,14 @@ async function loadObjetsVendus(){
 function renderObjetsVendus(data){
   var tbody=document.getElementById('tbody-ventes');
   document.getElementById('count-ventes').textContent=data.length;
+  _ventes=data; majSynthese();
   var totalPieces=data.reduce(function(s,r){return s+(r.nombre_vendus||0);},0);
   animateCounter(document.getElementById('stat-ventes-total'),data.length);
   animateCounter(document.getElementById('stat-ventes-pieces'),totalPieces);
   var lastDate=data.length?data[0].date_vente||'—':'—';
   document.getElementById('stat-ventes-last').textContent=lastDate;
-  if(!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="6">Aucune vente — cliquez sur "+ Enregistrer une vente"</td></tr>';return;}
+  document.getElementById('stat-ventes-ca').textContent=euros(montantDuMois(data));
+  if(!data.length){tbody.innerHTML='<tr class="empty-row"><td colspan="7">Aucune vente — cliquez sur "+ Enregistrer une vente"</td></tr>';return;}
   var lieuMap={'Etsy':'🏪 Etsy','Bamboulab':'🐼 Bamboulab','Amazon':'📦 Amazon','Direct':'🤝 Direct','Leboncoin':'🟠 Leboncoin','Autre':'📌 Autre'};
   tbody.innerHTML=data.map(function(r){
     var ov=r.objets_vente;
@@ -3495,131 +3751,184 @@ function renderObjetsVendus(data){
     }else{
       nomVendu='<strong>'+esc(ov.nom||'—')+'</strong>';
     }
+    if(ov&&r.couleur) nomVendu+='<br><span style="font-size:12px;color:var(--text2)"><span class="color-dot" style="background:'+colorHex(r.couleur)+'"></span>'+esc(r.couleur)+'</span>';
     // Stock actuel (du bon champ)
     var stockRestant;
     if(!ov){ stockRestant='—'; }
     else if(modIdx>0){ stockRestant=ov['piece_'+modIdx+'_stock']!=null?ov['piece_'+modIdx+'_stock']:'—'; }
     else{ stockRestant=ov.stock!=null?ov.stock:'—'; }
     var stockBadge=stockRestant!=='—'?'<span class="badge '+(stockRestant>0?'badge-yes':'badge-no')+'">'+stockRestant+'</span>':'—';
-    return '<tr><td>'+nomVendu+'</td><td style="font-family:var(--font-mono)">'+(r.nombre_vendus||0)+'</td><td>'+stockBadge+'</td><td style="font-family:var(--font-mono);font-size:13px;color:var(--text2)">'+(r.date_vente||'—')+'</td><td>'+(lieuMap[r.lieu_vente]||esc(r.lieu_vente||'—'))+'</td><td><button class="btn btn-danger btn-sm" onclick="deleteVente(\''+r.id+'\',\''+r.objet_id+'\','+r.nombre_vendus+','+modIdx+')">✕</button></td></tr>';
+    return '<tr><td>'+nomVendu+'</td><td style="font-family:var(--font-mono)">'+(r.nombre_vendus||0)+'</td><td>'+(r.prix_unitaire!=null?euros(r.prix_unitaire*r.nombre_vendus):'—')+'</td><td>'+stockBadge+'</td><td style="font-family:var(--font-mono);font-size:13px;color:var(--text2)">'+(r.date_vente||'—')+'</td><td>'+(lieuMap[r.lieu_vente]||esc(r.lieu_vente||'—'))+'</td><td><button class="btn btn-danger btn-sm" onclick="deleteVente(\''+r.id+'\',\''+r.objet_id+'\','+r.nombre_vendus+','+modIdx+')">✕</button></td></tr>';
   }).join('');
 }
-async function openAddVente(){
-  var sel=document.getElementById('vente-objet-id');
-  sel.innerHTML='<option value="">— Choisir un objet ou un module —</option>';
-  // Toujours recharger avec toutes les données de pièces
-  var od=await api('GET','objets_vente',null,'?order=nom');
-  objets=od||[];
-  // --- Groupe : Objets complets ---
-  var grpObj=document.createElement('optgroup');
-  grpObj.label='📦 Objets complets';
-  objets.forEach(function(o){
-    if(o.archive) return;
-    var opt=document.createElement('option');
-    opt.value=o.id+'|0';
-    opt.textContent=o.nom+(o.stock!=null?' (stock: '+o.stock+')':'');
-    opt.dataset.stock=o.stock!=null?o.stock:0;
-    opt.dataset.moduleIdx=0;
-    opt.dataset.moduleNom='';
-    grpObj.appendChild(opt);
+/* ═══ VENTE EN 3 TOUCHES ═══ */
+var LIEUX=[['Direct','Vente directe'],['Leboncoin','Leboncoin'],['Etsy','Etsy'],['Amazon','Amazon'],['Bamboulab','Bamboulab'],['Autre','Autre']];
+var _v=null, _dernieresVentes=[];
+
+function montantDuMois(ventes){
+  var mois=new Date().toISOString().slice(0,7);
+  return ventes.filter(function(x){return (x.date_vente||'').slice(0,7)===mois&&x.prix_unitaire!=null;})
+    .reduce(function(t,x){return t+x.prix_unitaire*x.nombre_vendus;},0);
+}
+function produitVente(){return objets.find(function(o){return o.id===_v.id;});}
+function piecesVendables(o){return piecesDe(o).filter(function(i){return stockPiece(o,i)>0;});}
+
+/* Couleurs disponibles d'une pièce ; le total enregistré reste la limite */
+function variantes(o,piece){
+  var total=stockPiece(o,piece), somme=0, parCouleur={};
+  if(total<=0) return [];
+  lignesStock(o,piece).forEach(function(sc){
+    var q=sc.quantite||0; somme+=q;
+    if(q>0) parCouleur[sc.couleur]=(parCouleur[sc.couleur]||0)+q;
   });
-  sel.appendChild(grpObj);
-  // --- Groupe : Modules individuels ---
-  var grpMod=document.createElement('optgroup');
-  grpMod.label='🧩 Modules individuels';
-  var hasModules=false;
-  objets.forEach(function(o){
-    if(o.archive) return;
-    for(var i=1;i<=6;i++){
-      var nomPiece=o['piece_'+i+'_nom'];
-      var stockPiece=o['piece_'+i+'_stock'];
-      if(nomPiece){
-        hasModules=true;
-        var opt=document.createElement('option');
-        opt.value=o.id+'|'+i;
-        opt.textContent=o.nom+' → '+nomPiece+(stockPiece!=null?' (stock: '+stockPiece+')':'');
-        opt.dataset.stock=stockPiece!=null?stockPiece:0;
-        opt.dataset.moduleIdx=i;
-        opt.dataset.moduleNom=nomPiece;
-        grpMod.appendChild(opt);
-      }
-    }
-  });
-  if(hasModules) sel.appendChild(grpMod);
-  document.getElementById('vente-stock-actuel').value='';
-  document.getElementById('vente-nb').value=1;
-  document.getElementById('vente-stock-warning').style.display='none';
-  var today=new Date().toISOString().split('T')[0];
-  document.getElementById('vente-date').value=today;
-  document.getElementById('vente-lieu').value='';
-  openModal('modal-vente');
+  var liste=Object.keys(parCouleur).map(function(c){return {couleur:c,label:c,max:Math.min(parCouleur[c],total)};});
+  if(total-somme>0) liste.push({couleur:null,label:liste.length?'Non précisée':'Sans détail de couleur',max:total-somme});
+  return liste;
 }
-function onVenteObjetChange(){
-  var sel=document.getElementById('vente-objet-id');
-  var opt=sel.options[sel.selectedIndex];
-  var stock=opt&&opt.dataset.stock!==undefined?parseInt(opt.dataset.stock):null;
-  document.getElementById('vente-stock-actuel').value=stock!=null?stock+' pièce(s)':'—';
-  document.getElementById('vente-nb').max=stock!=null?stock:'';
-  onVenteNbChange();
+function prixDefaut(o,piece){
+  var der=_dernieresVentes.find(function(x){return x.objet_id===o.id&&(x.module_index||0)===piece&&x.prix_unitaire!=null;});
+  if(der) return Number(der.prix_unitaire).toFixed(2);
+  var p=piece===0?prixDe(o):null;
+  return p?Number(p.val).toFixed(2):'';
 }
-function onVenteNbChange(){
-  var sel=document.getElementById('vente-objet-id');
-  var opt=sel.options[sel.selectedIndex];
-  var stock=opt&&opt.dataset.stock!==undefined?parseInt(opt.dataset.stock):null;
-  var nb=parseInt(document.getElementById('vente-nb').value)||0;
-  var warn=document.getElementById('vente-stock-warning');
-  warn.style.display=(stock!=null&&nb>stock)?'block':'none';
-}
-async function saveVente(e){
-  e.preventDefault();
-  var selEl=document.getElementById('vente-objet-id');
-  var rawVal=selEl.value; // "UUID|moduleIndex"
-  if(!rawVal){toast('Veuillez choisir un objet ou un module','error');return;}
-  var parts=rawVal.split('|');
-  var objetId=parts[0];
-  var moduleIdx=parseInt(parts[1])||0;
-  var opt=selEl.options[selEl.selectedIndex];
-  var moduleNom=opt?opt.dataset.moduleNom||'':'';
-  var stock=opt&&opt.dataset.stock!==undefined?parseInt(opt.dataset.stock):null;
-  var nb=parseInt(document.getElementById('vente-nb').value)||0;
-  var dateVente=document.getElementById('vente-date').value;
-  var lieu=document.getElementById('vente-lieu').value;
-  if(nb<1){toast('Quantité invalide','error');return;}
-  if(stock!=null&&nb>stock){toast('Quantité supérieure au stock !','error');return;}
-  if(!lieu){toast('Veuillez choisir un lieu de vente','error');return;}
+
+async function openVente(id){
   try{
-    // Enregistrer la vente
-    await api('POST','objets_vendus',{objet_id:objetId,module_index:moduleIdx,module_nom:moduleNom||null,nombre_vendus:nb,date_vente:dateVente,lieu_vente:lieu});
-    // Décrémenter le bon champ de stock
-    var newStock=stock!=null?Math.max(0,stock-nb):null;
-    if(newStock!=null){
-      var patch={};
-      patch[moduleIdx>0?'piece_'+moduleIdx+'_stock':'stock']=newStock;
-      await api('PATCH','objets_vente',patch,'?id=eq.'+objetId);
-    }
-    toast('Vente enregistrée ✓ — stock mis à jour','success');
-    logAction('ajout','vente',null,(moduleNom||'Objet complet')+' — '+nb+' pièce(s) via '+lieu);
-    closeModal('modal-vente');
-    objets=[]; // forcer rechargement complet au prochain openAddVente
-    await loadObjetsVendus();
+    await loadObjets();
+    _dernieresVentes=await api('GET','objets_vendus',null,'?order=created_at.desc&limit=200').catch(function(){return[];})||[];
+    _v={id:null,piece:0,choix:null,qte:1,prix:'',recherche:'',lieu:localStorage.getItem('tadam_dernier_lieu')||'Direct',date:new Date().toISOString().slice(0,10)};
+    if(id) choisirProduit(id); else renderVente();
+    openModal('modal-vente');
   }catch(err){toast('Erreur : '+err.message,'error');}
 }
+function choisirProduit(id){
+  _v.id=id;
+  var o=produitVente();
+  if(!o||!piecesVendables(o).length){toast('Ce produit est en rupture','error');_v.id=null;renderVente();return;}
+  choisirPiece(piecesVendables(o)[0]);
+}
+function choisirPiece(piece){
+  _v.piece=piece; _v.qte=1;
+  var o=produitVente(), liste=variantes(o,piece);
+  _v.choix=liste.length===1?0:null;
+  _v.prix=prixDefaut(o,piece);
+  renderVente();
+}
+function choisirCouleur(i){_v.choix=i;_v.qte=1;renderVente();}
+function choisirLieu(l){_v.lieu=l;renderVente();}
+function changerQte(d){
+  var liste=variantes(produitVente(),_v.piece), max=_v.choix!=null?liste[_v.choix].max:1;
+  _v.qte=Math.max(1,Math.min(max,_v.qte+d));
+  renderVente();
+}
+function changerPrix(val){_v.prix=val;majBoutonVente();}
+function chercherVente(q){_v.recherche=q.trim().toLowerCase();renderChoixProduit();}
+function majBoutonVente(){
+  var b=document.getElementById('btn-valider-vente'); if(!b) return;
+  var p=parseFloat(_v.prix);
+  b.textContent=_v.choix==null?'Choisissez une couleur':'Valider la vente'+(isNaN(p)?'':' · '+euros(p*_v.qte));
+  b.disabled=_v.choix==null;
+}
+
+function renderChoixProduit(){
+  var liste=objets.filter(function(o){return !o.archive&&stockTotal(o)>0&&(!_v.recherche||(o.nom||'').toLowerCase().indexOf(_v.recherche)>=0);});
+  document.getElementById('vente-liste').innerHTML=liste.length?liste.map(function(o){
+    var img=photoDe(o);
+    return '<button type="button" class="vente-produit" onclick="choisirProduit(\''+o.id+'\')">'
+      +'<span class="vente-vignette">'+(img?'<img src="'+esc(img)+'" alt="">':esc((o.nom||'?').charAt(0).toUpperCase()))+'</span>'
+      +'<span class="vente-nom">'+esc(o.nom)+'</span><small>'+stockTotal(o)+' en stock</small></button>';
+  }).join(''):'<div class="empty-state">Aucun produit en stock</div>';
+}
+
+function renderVente(){
+  var el=document.getElementById('vente-corps');
+  var annuler='<button type="button" class="btn btn-ghost" onclick="closeModal(\'modal-vente\')">Annuler</button>';
+  if(!_v.id){
+    el.innerHTML='<input type="search" class="vente-recherche" placeholder="Rechercher un produit" oninput="chercherVente(this.value)">'
+      +'<div class="vente-grille" id="vente-liste"></div><div class="form-actions">'+annuler+'</div>';
+    renderChoixProduit();
+    return;
+  }
+  var o=produitVente(), img=photoDe(o), pieces=piecesVendables(o), liste=variantes(o,_v.piece);
+  var max=_v.choix!=null?liste[_v.choix].max:1;
+  var puce=function(actif,action,contenu){return '<button type="button" class="chip'+(actif?' active':'')+'" onclick="'+action+'">'+contenu+'</button>';};
+  el.innerHTML='<div class="vente-entete"><span class="vente-vignette petite">'+(img?'<img src="'+esc(img)+'" alt="">':esc((o.nom||'?').charAt(0).toUpperCase()))+'</span>'
+      +'<b>'+esc(o.nom)+'</b><button type="button" class="back-link" onclick="_v.id=null;renderVente()">Changer</button></div>'
+    +(pieces.length>1||_v.piece>0?'<div class="vente-bloc"><label>Article</label><div class="chips">'+pieces.map(function(i){
+        return puce(i===_v.piece,'choisirPiece('+i+')',esc(i?o['piece_'+i+'_nom']:'Produit fini'));}).join('')+'</div></div>':'')
+    +'<div class="vente-bloc"><label>Couleur</label><div class="chips">'+liste.map(function(c,i){
+        return puce(i===_v.choix,'choisirCouleur('+i+')',(c.couleur?'<span class="color-dot" style="background:'+colorHex(c.couleur)+'"></span>':'')+esc(c.label)+' <b>'+c.max+'</b>');}).join('')+'</div></div>'
+    +'<div class="vente-duo"><div class="vente-bloc"><label>Quantité</label><div class="stepper">'
+        +'<button type="button" onclick="changerQte(-1)" aria-label="Une de moins"'+(_v.qte<=1?' disabled':'')+'>−</button><output>'+_v.qte+'</output>'
+        +'<button type="button" onclick="changerQte(1)" aria-label="Une de plus"'+(_v.qte>=max?' disabled':'')+'>+</button></div></div>'
+      +'<div class="vente-bloc"><label for="vente-prix">Prix par pièce (€)</label><input type="number" id="vente-prix" min="0" step="0.01" inputmode="decimal" value="'+esc(_v.prix)+'" oninput="changerPrix(this.value)"></div></div>'
+    +'<div class="vente-bloc"><label>Lieu</label><div class="chips">'+LIEUX.map(function(l){return puce(l[0]===_v.lieu,'choisirLieu(\''+l[0]+'\')',l[1]);}).join('')+'</div></div>'
+    +'<div class="vente-bloc"><label for="vente-date">Date</label><input type="date" id="vente-date" value="'+_v.date+'" onchange="_v.date=this.value"></div>'
+    +'<div class="form-actions">'+annuler+'<button type="button" class="btn btn-primary" id="btn-valider-vente" onclick="validerVente()"></button></div>';
+  majBoutonVente();
+}
+
+function colonneAbsente(err){return /couleur|prix_unitaire|image_url/.test(err.message)&&/column|schema cache/i.test(err.message);}
+
+async function validerVente(){
+  var o=produitVente(), c=o&&_v.choix!=null?variantes(o,_v.piece)[_v.choix]:null;
+  if(!c) return;
+  var b=document.getElementById('btn-valider-vente');
+  if(b.disabled) return;
+  b.disabled=true;
+  var v=_v, piece=v.piece, champ=piece?'piece_'+piece+'_stock':'stock';
+  var prix=parseFloat(v.prix); if(isNaN(prix)) prix=null;
+  var nomModule=piece?o['piece_'+piece+'_nom']:null;
+  try{
+    // Relire le stock juste avant d'écrire
+    var r=await Promise.all([
+      api('GET','objets_vente',null,'?id=eq.'+o.id+'&select=*'),
+      api('GET','objets_stock_couleur',null,'?objet_id=eq.'+o.id+'&piece_index=eq.'+piece)
+    ]);
+    var frais=r[0][0], lignes=(r[1]||[]).filter(function(x){return x.couleur===c.couleur&&x.quantite>0;});
+    var total=frais[champ]!=null?frais[champ]:c.max;
+    var dispo=c.couleur?Math.min(total,lignes.reduce(function(t,x){return t+x.quantite;},0)):total;
+    if(v.qte>dispo){toast('Stock insuffisant : '+dispo+' disponible(s)','error');await loadObjets();choisirPiece(piece);return;}
+    await api('POST','objets_vendus',{objet_id:o.id,module_index:piece,module_nom:nomModule,nombre_vendus:v.qte,date_vente:v.date,lieu_vente:v.lieu,couleur:c.couleur,prix_unitaire:prix});
+    var reste=v.qte;
+    for(var i=0;c.couleur&&i<lignes.length&&reste>0;i++){
+      var pris=Math.min(reste,lignes[i].quantite); reste-=pris;
+      await api('PATCH','objets_stock_couleur',{quantite:lignes[i].quantite-pris},'?id=eq.'+lignes[i].id);
+    }
+    var patch={}; patch[champ]=Math.max(0,total-v.qte);
+    await api('PATCH','objets_vente',patch,'?id=eq.'+o.id);
+    localStorage.setItem('tadam_dernier_lieu',v.lieu);
+    logAction('ajout','vente',null,o.nom+(nomModule?' / '+nomModule:'')+(c.couleur?' '+c.couleur:'')+' — '+v.qte+' pièce(s) via '+v.lieu);
+    closeModal('modal-vente');
+    toast('Vente enregistrée ✓'+(prix!=null?' '+euros(prix*v.qte):''),'success');
+    await rafraichirApresVente();
+  }catch(err){
+    toast(colonneAbsente(err)?'Exécutez d\'abord le script SQL dans Supabase':'Erreur : '+err.message,'error');
+    b.disabled=false;
+  }
+}
+
 async function deleteVente(id,objetId,nb,moduleIdx){
   moduleIdx=moduleIdx||0;
   if(!confirm('Supprimer cette vente ? Le stock sera restauré (+'+nb+' pièce(s)).')) return;
   try{
+    var vente=(await api('GET','objets_vendus',null,'?id=eq.'+id)||[])[0]||{};
     await api('DELETE','objets_vendus',null,'?id=eq.'+id);
-    // Restaurer le bon champ de stock
-    var stockField=moduleIdx>0?'piece_'+moduleIdx+'_stock':'stock';
-    var objetData=await api('GET','objets_vente',null,'?id=eq.'+objetId+'&select='+stockField);
-    if(objetData&&objetData.length){
-      var currentStock=objetData[0][stockField]||0;
-      var patch={}; patch[stockField]=currentStock+nb;
+    var champ=moduleIdx>0?'piece_'+moduleIdx+'_stock':'stock';
+    var data=await api('GET','objets_vente',null,'?id=eq.'+objetId+'&select=*');
+    if(data&&data.length){
+      var patch={}; patch[champ]=(data[0][champ]||0)+nb;
       await api('PATCH','objets_vente',patch,'?id=eq.'+objetId);
+      // Rendre aussi la couleur vendue
+      if(vente.couleur){
+        var lignes=await api('GET','objets_stock_couleur',null,'?objet_id=eq.'+objetId+'&piece_index=eq.'+moduleIdx)||[];
+        var l=lignes.find(function(x){return x.couleur===vente.couleur;});
+        if(l) await api('PATCH','objets_stock_couleur',{quantite:(l.quantite||0)+nb},'?id=eq.'+l.id);
+        else await api('POST','objets_stock_couleur',{objet_id:objetId,piece_index:moduleIdx,piece_nom:vente.module_nom||data[0].nom,couleur:vente.couleur,quantite:nb});
+      }
     }
     toast('Vente supprimée ✓ — stock restauré','success');
-    objets=[];
-    await loadObjetsVendus();
+    await rafraichirApresVente();
   }catch(err){toast('Erreur : '+err.message,'error');}
 }
 /* ======= FIN MODULE OBJETS VENDUS ======= */
@@ -4146,7 +4455,7 @@ async function saveCalculPrix(e){
     else{var ncp=await api('POST','calculs_prix',body);toast('Calcul enregistré ✓','success');
       logAction('ajout','calcul de prix',ncp&&ncp[0]&&ncp[0].id,body.nom_detail||'Calcul sans nom');}
     closeModal('modal-calculprix'); form.reset();
-    await loadCalculsPrix();
+    await (_view==='calculs'?loadCalculsPrix():loadObjets());
   }catch(err){toast('Erreur : '+err.message,'error');}
   btn.textContent='💾 Enregistrer'; btn.disabled=false;
 }
