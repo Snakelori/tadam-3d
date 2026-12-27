@@ -1637,6 +1637,7 @@
     <div class="modal-title">🎨 STOCK PAR COULEUR — <span id="sc-objet-nom"></span></div>
     <div id="sc-content"><div class="loading"><span class="spinner"></span></div></div>
     <div class="form-actions" style="margin-top:18px">
+      <button type="button" class="btn btn-danger" id="btn-vider-stock" onclick="viderStock()" style="margin-right:auto">🧹 Vider le stock</button>
       <button type="button" class="btn btn-ghost" onclick="closeModal('modal-stock-couleur');loadObjets()">Fermer &amp; actualiser</button>
     </div>
   </div>
@@ -1679,7 +1680,7 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='2.3.0';
+var APP_VERSION='2.4.0';
 var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
@@ -3418,6 +3419,47 @@ async function syncPieceStock(objetId,pieceIndex){
     var piece=currentStockObjet.pieces.find(function(p){return p.index===pieceIndex;});
     if(piece)piece.stock=total;
   }
+}
+async function viderStock(){
+  var obj=currentStockObjet;
+  if(!obj) return;
+  var btn=document.getElementById('btn-vider-stock');
+  btn.disabled=true;
+  try{
+    // Relire les quantités actuelles avant de les effacer
+    var res=await Promise.all([
+      api('GET','objets_vente',null,'?id=eq.'+obj.id+'&select=*'),
+      api('GET','objets_stock_couleur',null,'?objet_id=eq.'+obj.id+'&order=piece_index,couleur')
+    ]);
+    var o=res[0]&&res[0][0], couleursStock=res[1]||[];
+    if(!o) throw new Error('Produit introuvable');
+    var total=0, detail=[];
+    for(var i=0;i<=6;i++){
+      var lignes=couleursStock.filter(function(sc){return sc.piece_index===i&&sc.quantite>0;});
+      var global=(i?o['piece_'+i+'_stock']:o.stock)||0;
+      var nom=i?(o['piece_'+i+'_nom']||'Module '+i):'Produit fini';
+      if(lignes.length){
+        lignes.forEach(function(sc){total+=sc.quantite;detail.push(nom+' '+sc.couleur+' ×'+sc.quantite);});
+      }else if(global>0){
+        total+=global;detail.push(nom+' ×'+global);
+      }
+    }
+    if(!total){toast('Le stock est déjà vide','success');}
+    else if(confirm('Vider le stock de « '+obj.nom+' » ? '+total+' pièce(s) seront remises à zéro, sur le produit et tous ses modules. Cette action est irréversible.')){
+      // Les lignes couleur sont conservées (à 0) pour garder les photos
+      await api('PATCH','objets_stock_couleur',{quantite:0},'?objet_id=eq.'+obj.id);
+      var patch={stock:0};
+      for(var j=1;j<=6;j++) patch['piece_'+j+'_stock']=0;
+      await api('PATCH','objets_vente',patch,'?id=eq.'+obj.id);
+      // Les anciennes quantités restent consultables dans l'historique
+      logAction('modification','objet',obj.id,'Stock vidé : '+obj.nom+' ('+detail.join(', ')+')');
+      obj.pieces.forEach(function(piece){piece.stock=0;});
+      await loadObjets();
+      await renderStockCouleurModal();
+      toast('Stock vidé ✓','success');
+    }
+  }catch(err){toast('Erreur : '+err.message,'error');}
+  btn.disabled=false;
 }
 /* ======= FIN MODULE STOCK PAR COULEUR ======= */
 
