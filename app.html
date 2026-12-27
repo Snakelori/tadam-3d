@@ -411,11 +411,10 @@
       background:var(--bg2);border-right:1px solid var(--border);
       z-index:260;transform:translateX(-100%);
       transition:transform .25s cubic-bezier(0.4,0,0.2,1);
-      box-shadow:4px 0 32px rgba(0,0,0,0.45);
       display:flex;flex-direction:column;
       padding-top:max(env(safe-area-inset-top,0px),0px);
     }
-    .mobile-drawer.open{transform:translateX(0);}
+    .mobile-drawer.open{transform:translateX(0);box-shadow:4px 0 32px rgba(0,0,0,0.45);}
     .mobile-drawer-head{
       padding:18px 20px 16px;border-bottom:1px solid var(--border);
       display:flex;align-items:center;justify-content:space-between;
@@ -617,7 +616,6 @@
       nav,[data-theme="dark"] nav{display:none;}
       main{margin:0;padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px));}
       .mobile-bottom-nav{display:flex !important;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--bg2);border-top:1px solid var(--border);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));align-items:flex-end;}
-      .mobile-menu-btn{display:none;}
       .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
       .prod-line{flex-direction:column;align-items:flex-start;gap:4px;}
       .fiche-head{flex-direction:column;gap:14px;}
@@ -730,11 +728,11 @@
 <!-- APP -->
 <div id="app-screen">
   <header>
-    <div class="header-left"><img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo"><span class="trial-chip" title="Cette version utilise les mêmes données que l'application en ligne">Essai · données réelles</span></div>
+    <div class="header-left"><button class="mobile-menu-btn" id="btn-mobile-menu" onclick="toggleDrawer()" title="Menu" aria-label="Ouvrir le menu">☰</button><img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo"><span class="trial-chip" title="Cette version utilise les mêmes données que l'application en ligne">Essai · données réelles</span></div>
     <div class="header-right">
       <div class="header-status"><div class="dot" id="status-dot"></div><span id="status-text">Connecté</span></div>
       <span class="user-info" id="user-email"></span>
-      <button class="mobile-menu-btn" id="btn-mobile-menu" onclick="toggleDrawer()" title="Menu">☰</button>
+      
       <button class="about-btn" onclick="openModal('modal-about')" title="À propos de TADAM-3D">ℹ️</button>
       <button class="theme-toggle-btn" id="btn-bulles" onclick="basculerBulles()" data-tip="Afficher ou masquer les bulles de synthèse" aria-label="Afficher ou masquer les bulles de synthèse">💡</button>
       <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" title="Mode sombre / clair">🌙</button>
