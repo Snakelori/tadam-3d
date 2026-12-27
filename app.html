@@ -698,6 +698,49 @@
     .stepper output{min-width:40px;text-align:center;font-size:22px;font-weight:700;}
     #btn-valider-vente{flex:1;justify-content:center;padding:13px;font-size:15px;}
     @media(max-width:768px){.fiche-visuel{width:100%;}}
+
+    /* Pilotage */
+    .accueil-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .accueil-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;}
+    .accueil-grille .panel{margin:0;min-width:0;}
+    .panel-title .back-link{margin:0;}
+    .ligne{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--border);background:none;color:var(--text);font:inherit;text-align:left;flex-wrap:wrap;}
+    .ligne:first-of-type{border-top:0;}
+    .ligne.cliquable{cursor:pointer;}
+    .ligne.cliquable:hover{background:var(--bg3);}
+    .ligne .vente-vignette.petite{width:40px;font-size:15px;}
+    .ligne-texte{flex:1;min-width:150px;}
+    .ligne-texte small{display:block;color:var(--text3);font-size:12px;margin-top:2px;}
+    .ligne-pastilles{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+    button.stock-pill{border:0;cursor:pointer;font-family:inherit;}
+    .ligne-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;}
+    .ligne-nb{font-size:18px;font-weight:700;white-space:nowrap;}
+    .barre{display:block;height:5px;margin-top:5px;border-radius:3px;background:var(--bg3);overflow:hidden;}
+    .barre i{display:block;height:100%;background:var(--accent);border-radius:3px;}
+    .imp-ligne{display:flex;gap:6px;margin-bottom:6px;align-items:center;}
+    .imp-ligne select{flex:1 1 0;min-width:0;width:auto;}
+    .imp-ligne input[type=number]{flex:0 0 82px;width:82px;}
+    .case{display:flex;align-items:center;gap:8px;}
+    .case input{width:18px;height:18px;}
+    .export-ventes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    .fiche-marge{margin-bottom:10px;}
+    #vitrine{display:none;position:fixed;inset:0;z-index:400;background:var(--bg);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 40px;}
+    #vitrine.ouverte{display:block;animation:fadeIn .25s ease;}
+    .vitrine-tete{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:0 auto 18px;}
+    .vitrine-tete img{height:44px;}
+    #vitrine-corps{max-width:1100px;margin:0 auto;}
+    .vitrine-filtres{justify-content:center;margin-bottom:18px;}
+    .vitrine-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;}
+    .vitrine-carte{display:flex;flex-direction:column;gap:5px;padding:0 0 14px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--bg2);color:var(--text);font:600 16px var(--font-sans);cursor:pointer;transition:transform .2s;}
+    .vitrine-carte:hover{transform:translateY(-4px);}
+    .vitrine-carte small{font-weight:500;color:var(--text3);font-size:12px;}
+    .vitrine-photo{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:var(--bg3);overflow:hidden;}
+    .vitrine-photo img{width:100%;height:100%;object-fit:cover;}
+    .vitrine-photo em{font-style:normal;font-size:60px;font-weight:700;color:var(--text3);}
+    .vitrine-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:14px;}
+    .vitrine-detail .vitrine-photo{border-radius:18px;}
+    .vitrine-prix{font-size:30px;font-weight:700;color:var(--accent);margin:8px 0 14px;}
+    @media(max-width:768px){.vitrine-detail{grid-template-columns:1fr;}.vitrine-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.accueil-grille{grid-template-columns:minmax(0,1fr);}}
   </style>
 </head>
 <body>
@@ -740,20 +783,22 @@
     </div>
   </header>
   <nav>
+    <button class="side-btn" data-nav="accueil" data-tip="L'essentiel du jour" onclick="go('accueil')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></button>
     <button class="side-btn" data-nav="catalogue" data-tip="Vos produits, leur stock et leur prix" onclick="go('catalogue')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catalogue</span></button>
     <button class="side-btn" data-nav="ventes" data-tip="Enregistrer une vente et voir l'historique" onclick="go('ventes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventes</span></button>
-    <button class="side-btn" data-nav="atelier" data-tip="Filaments, accessoires et consommables" onclick="go('filaments')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
+    <button class="side-btn" data-nav="commandes" data-tip="Qui a commandé quoi, pour quand, payé ou non" onclick="go('commandes')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><span>Commandes</span></button>
+    <button class="side-btn" data-nav="atelier" data-tip="Filaments, accessoires et consommables" onclick="go('aimprimer')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
     <button class="side-btn" data-nav="rapport" data-tip="État des stocks en un coup d'œil" onclick="go('rapport')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg><span>Rapport</span></button>
     <button class="side-btn" data-nav="reglages" data-tip="Listes, calcul du prix, import, préférences" onclick="go('listes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Réglages</span></button>
   </nav>
 
   <!-- NAVIGATION BAS MOBILE -->
   <div class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <button class="tab-btn" data-nav="accueil" onclick="go('accueil')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></button>
     <button class="tab-btn" data-nav="catalogue" onclick="go('catalogue')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catalogue</span></button>
     <button class="tab-btn" data-nav="ventes" onclick="go('ventes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventes</span></button>
     <button class="tab-sell" onclick="openVente()"><b>+</b><span>Vendre</span></button>
-    <button class="tab-btn" data-nav="atelier" onclick="go('filaments')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
-    <button class="tab-btn" onclick="toggleDrawer()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Plus</span></button>
+    <button class="tab-btn" data-nav="atelier" onclick="go('aimprimer')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
   </div>
 
   <!-- DRAWER OVERLAY -->
@@ -766,9 +811,11 @@
       <button class="mobile-drawer-close" onclick="closeDrawer()" title="Fermer">✕</button>
     </div>
     <div class="mobile-drawer-nav">
+      <button class="mobile-drawer-item" data-nav="accueil" onclick="go('accueil')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></button>
       <button class="mobile-drawer-item" data-nav="catalogue" onclick="go('catalogue')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Catalogue</span></button>
       <button class="mobile-drawer-item" data-nav="ventes" onclick="go('ventes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventes</span></button>
-      <button class="mobile-drawer-item" data-nav="atelier" onclick="go('filaments')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
+      <button class="mobile-drawer-item" data-nav="commandes" onclick="go('commandes')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><span>Commandes</span></button>
+      <button class="mobile-drawer-item" data-nav="atelier" onclick="go('aimprimer')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Atelier</span></button>
       <button class="mobile-drawer-item" data-nav="rapport" onclick="go('rapport')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg><span>Rapport</span></button>
       <button class="mobile-drawer-item" data-nav="reglages" onclick="go('listes')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Réglages</span></button>
     </div>
@@ -782,8 +829,21 @@
     <div id="synthese" aria-live="polite"></div>
     <div class="section-tabs" id="section-tabs"></div>
 
+    <div class="page active" id="page-accueil">
+      <div class="page-head"><h1 class="page-title">Accueil</h1></div>
+      <div id="accueil"><div class="loading"><span class="spinner"></span></div></div>
+    </div>
+    <div class="page" id="page-commandes">
+      <div class="page-head"><h1 class="page-title">Commandes</h1><div class="head-actions"><button class="btn btn-primary" onclick="openCommande()">+ Commande</button></div></div>
+      <div id="commandes"><div class="loading"><span class="spinner"></span></div></div>
+    </div>
+    <div class="page" id="page-aimprimer">
+      <div class="page-head"><h1 class="page-title">À imprimer</h1><div class="head-actions"><button class="btn btn-primary" onclick="openImpression()">Impression terminée</button></div></div>
+      <div id="aimprimer"><div class="loading"><span class="spinner"></span></div></div>
+    </div>
+
     <!-- FILAMENTS -->
-    <div class="page active" id="page-filaments">
+    <div class="page" id="page-filaments">
       <div class="stats-row">
         <div class="stat-card"><div class="stat-label">Bobines en stock</div><div class="stat-value accent" id="stat-total">—</div></div>
         <div class="stat-card"><div class="stat-label">Valeur totale</div><div class="stat-value teal" id="stat-valeur">—</div></div>
@@ -1103,6 +1163,7 @@
       <div class="page-head">
         <h1 class="page-title">Catalogue</h1>
         <div class="head-actions">
+          <button class="btn btn-ghost" onclick="ouvrirVitrine()">Mode Vitrine</button>
           <button class="btn btn-ghost" onclick="go('calculs')">Tous les calculs de prix</button>
           <button class="btn btn-primary" onclick="openAddObjet()">+ Produit</button>
         </div>
@@ -1145,7 +1206,7 @@
             <span class="section-title">Historique des ventes</span>
             <span class="count-badge" id="count-ventes">0</span>
           </div>
-          <button class="btn btn-primary" onclick="openVente()">+ Vendre</button>
+          <div class="export-ventes"><select id="exp-mois" aria-label="Mois à exporter"></select><button class="btn btn-ghost" onclick="exporterVentes()">Exporter</button><button class="btn btn-primary" onclick="openVente()">+ Vendre</button></div>
         </div>
         <div class="table-wrap">
           <table>
@@ -1179,12 +1240,18 @@
       <div class="subnav">
         <button class="subnav-btn active" onclick="showSubPage('rapport','rapport-filaments',event)">🧵 Filaments</button>
         <button class="subnav-btn" onclick="showSubPage('rapport','rapport-produits',event)">🛍️ Produits / Modules</button>
+        <button class="subnav-btn" onclick="showSubPage('rapport','rapport-marges',event)">💶 Marges</button>
       </div>
 
       <!-- Rapport Filaments -->
       <div class="subpage active" id="subpage-rapport-filaments">
         <div class="section-header"><span class="section-title">Rapport — Stock filaments</span></div>
         <div id="rapport-fil-content"><div class="loading"><span class="spinner"></span></div></div>
+      </div>
+
+      <div class="subpage" id="subpage-rapport-marges">
+        <div class="section-header"><span class="section-title">Rapport — Marge par produit</span></div>
+        <div id="rapport-marges-content"><div class="loading"><span class="spinner"></span></div></div>
       </div>
 
       <!-- Rapport Produits -->
@@ -1688,6 +1755,41 @@
 </div>
 
 <!-- MODAL VENTE -->
+<div class="modal-overlay" id="modal-impression">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-title">Impression terminée</div>
+    <div id="impression-corps"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-commande">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-title" id="cmd-titre">Nouvelle commande</div>
+    <form id="form-commande" onsubmit="saveCommande(event)">
+      <div class="form-grid">
+        <div class="form-group"><label>Client *</label><input type="text" name="client" required></div>
+        <div class="form-group"><label>Contact</label><input type="text" name="contact" placeholder="Téléphone, e-mail…"></div>
+        <div class="form-group full"><label>Produit</label><select name="objet_id" onchange="onCommandeProduit(true)"></select></div>
+        <div class="form-group full" id="cmd-libre"><label>Article demandé *</label><input type="text" name="libelle"></div>
+        <div class="form-group"><label>Couleur</label><select name="couleur"></select></div>
+        <div class="form-group"><label>Quantité *</label><input type="number" name="quantite" min="1" value="1" required></div>
+        <div class="form-group"><label>Prix par pièce (€)</label><input type="number" name="prix_unitaire" min="0" step="0.01"></div>
+        <div class="form-group"><label>Statut</label><select name="statut"><option value="a_faire">À préparer</option><option value="prete">Prête</option><option value="livree">Livrée</option><option value="annulee">Annulée</option></select></div>
+        <div class="form-group"><label>Date de commande</label><input type="date" name="date_commande"></div>
+        <div class="form-group"><label>Pour le</label><input type="date" name="date_prevue"></div>
+        <div class="form-group full"><label class="case"><input type="checkbox" name="paye"> Déjà payée</label></div>
+        <div class="form-group full"><label>Notes</label><input type="text" name="notes"></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-commande')">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="btn-save-cmd">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="vitrine">
+  <div class="vitrine-tete"><img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D"><button class="btn btn-ghost" onclick="fermerVitrine()">✕ Quitter la vitrine</button></div>
+  <div id="vitrine-corps"></div>
+</div>
 <div class="modal-overlay" id="modal-vente">
   <div class="modal" style="max-width:520px">
     <div class="modal-title">Vendre</div>
@@ -1742,7 +1844,7 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='3.0.0-essai';
+var APP_VERSION='3.1.0-essai';
 var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
@@ -1841,8 +1943,9 @@ function showApp(){
   document.getElementById('user-email').textContent=email;
   var drawerEmail=document.getElementById('drawer-user-email');
   if(drawerEmail) drawerEmail.textContent=email;
+  remplirMois();
   init();
-  go('catalogue');
+  go('accueil');
 }
 
 async function checkSession(){
@@ -2599,6 +2702,9 @@ function pluriel(n,mot,motPluriel){return '<b>'+n+'</b> '+(n>1?(motPluriel||mot+
 function aide(texte){return '<span class="help" tabindex="0" role="button" aria-label="'+esc(texte)+'" data-tip="'+esc(texte)+'">?</span>';}
 
 function texteSynthese(){
+  if(_view==='accueil') return 'Vos chiffres du mois et ce qui demande votre attention. Touchez une ligne pour ouvrir le produit.';
+  if(_view==='commandes') return 'Notez chaque demande client. <b>Livrer</b> enregistre la vente, retire le stock et marque la commande payée.';
+  if(_view==='aimprimer') return 'La liste tient compte des commandes, des ventes des 30 derniers jours et du stock.';
   if(_view==='catalogue'){
     if(!objets.length) return 'Ajoutez un produit avec <b>+ Produit</b>.';
     var actifs=objets.filter(function(o){return !o.archive;});
@@ -2690,7 +2796,424 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Escape') masquerBulle();});
 window.addEventListener('scroll',masquerBulle,true);
 
+/* ═══ PILOTAGE : accueil, à imprimer, commandes, marges, vitrine, export ═══ */
+var _commandes=[], _cmdAbsentes=false, _histo=[], _bob=[], _cmdFiltre='a_faire', _cmdEdit=null, _imp=null, _vitrineFiltre='';
+var STATUTS={a_faire:'À préparer',prete:'Prête',livree:'Livrée',annulee:'Annulée'};
+var SEUIL_FILAMENT=200;
+
+function aujourdhui(){return new Date().toISOString().slice(0,10);}
+function joursAvant(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10);}
+function dateFr(d){return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—';}
+function somme(liste,f){return liste.reduce(function(t,x){return t+(f(x)||0);},0);}
+function vignette(o){var img=o&&photoDe(o);return '<span class="vente-vignette petite">'+(img?'<img src="'+esc(img)+'" alt="">':esc(((o&&o.nom)||'?').charAt(0).toUpperCase()))+'</span>';}
+function produit(id){return objets.find(function(o){return o.id===id;});}
+
+async function chargerPilotage(){
+  await loadObjets();
+  var r=await Promise.all([
+    api('GET','objets_vendus',null,'?order=date_vente.desc&limit=1000'),
+    api('GET','commandes',null,'?order=date_prevue.asc.nullslast,created_at.asc')
+      .then(function(d){_cmdAbsentes=false;return d;})
+      .catch(function(e){if(!/commandes/i.test(e.message)) throw e;_cmdAbsentes=true;return[];}),
+    api('GET','filaments',null,'?order=marque.asc,couleur.asc')
+  ]);
+  _histo=r[0]||[]; _commandes=r[1]||[]; _bob=r[2]||[];
+}
+async function afficherVue(vue,rendu,cible){
+  try{
+    await chargerPilotage();
+    if(_view===vue){rendu();majSynthese();}
+  }catch(err){document.getElementById(cible).innerHTML='<div class="empty-state">Erreur de chargement : '+esc(err.message)+'</div>';}
+}
+function loadAccueil(){return afficherVue('accueil',renderAccueil,'accueil');}
+function loadAImprimer(){return afficherVue('aimprimer',renderAImprimer,'aimprimer');}
+function loadCommandes(){return afficherVue('commandes',renderCommandes,'commandes');}
+
+/* ---- Filament ---- */
+function grammesRestants(f){
+  if(f.etat&&f.etat!=='disponible') return 0;
+  var q=f.quantite||1, p=Number(f.poids_g)||0;
+  if(f.entame&&f.quantite_restante_g!=null) return Number(f.quantite_restante_g)+(q-1)*p;
+  return q*p;
+}
+function nomBobine(f){return f.marque+' '+f.couleur+' '+f.type_matiere+' ('+f.id_bobine+')';}
+/* Grammes par pièce fabriquée, tirés du dernier calcul de prix */
+function recettePiece(o,piece){
+  var c=_calculs.find(function(x){if(x.objet_id!==o.id) return false;for(var i=1;i<=10;i++){if(x['fil_'+i+'_id']&&x['fil_'+i+'_qte']>0) return true;}return false;});
+  if(!c){
+    var memo=null; try{memo=JSON.parse(localStorage.getItem('tadam_recette_'+o.id+'_'+piece));}catch(e){}
+    return memo||[];
+  }
+  var modules=String(c.modules_selectionnes||'').split(',').filter(Boolean).map(Number), rangs=[];
+  if(modules.length>1&&modules.indexOf(piece)>=0) rangs=[modules.indexOf(piece)+1];
+  else if(piece>0&&modules.length&&modules.indexOf(piece)<0) rangs=[];
+  else for(var i=1;i<=10;i++) rangs.push(i);
+  var par={};
+  rangs.forEach(function(i){var f=c['fil_'+i+'_id'],q=Number(c['fil_'+i+'_qte'])||0;if(f&&q>0) par[f]=(par[f]||0)+q;});
+  return Object.keys(par).map(function(f){return {id:f,g:par[f]};});
+}
+
+/* ---- À imprimer ---- */
+function calculerAImprimer(){
+  var depuis=joursAvant(30);
+  return objets.filter(function(o){return !o.archive;}).map(function(o){
+    var cmd=somme(_commandes.filter(function(c){return c.objet_id===o.id&&c.statut==='a_faire';}),function(c){return c.quantite;});
+    var ventes=somme(_histo.filter(function(v){return v.objet_id===o.id&&v.date_vente>=depuis;}),function(v){return v.nombre_vendus;});
+    var stock=stockTotal(o);
+    return {o:o,cmd:cmd,ventes:ventes,stock:stock,besoin:cmd+Math.max(ventes,1)-stock};
+  }).filter(function(x){return x.besoin>0;}).sort(function(a,b){return (b.cmd-a.cmd)||(b.ventes-a.ventes)||(a.stock-b.stock);});
+}
+function renderAImprimer(){
+  var liste=calculerAImprimer(), besoins={}, sansRecette=0;
+  liste.forEach(function(x){
+    var r=recettePiece(x.o,0); if(!r.length) sansRecette++;
+    r.forEach(function(l){besoins[l.id]=(besoins[l.id]||0)+l.g*x.besoin;});
+  });
+  var filament=Object.keys(besoins).map(function(id){
+    var f=_bob.find(function(b){return b.id===id;}); if(!f) return '';
+    var dispo=grammesRestants(f), manque=besoins[id]-dispo;
+    return '<div class="ligne"><span class="color-dot" style="background:'+colorHex(f.couleur)+'"></span><span class="ligne-texte">'+esc(nomBobine(f))+'<small>Besoin '+Math.round(besoins[id])+' g · disponible '+Math.round(dispo)+' g</small></span>'
+      +(manque>0?'<span class="stock-pill out">Il manque '+Math.round(manque)+' g</span>':'<span class="stock-pill ok">Suffisant</span>')+'</div>';
+  }).join('');
+  document.getElementById('aimprimer').innerHTML=
+    '<div class="panel"><div class="panel-title">Produits à imprimer<span>'+somme(liste,function(x){return x.besoin;})+' pièce(s)</span></div>'
+    +(liste.length?liste.map(function(x){
+      var raisons=[x.cmd?x.cmd+' commandée(s)':'',x.ventes?x.ventes+' vendue(s) en 30 jours':'',x.stock+' en stock'].filter(Boolean).join(' · ');
+      return '<div class="ligne">'+vignette(x.o)+'<span class="ligne-texte"><b>'+esc(x.o.nom)+'</b><small>'+raisons+'</small></span><span class="ligne-nb">× '+x.besoin+'</span>'
+        +'<button class="btn btn-ghost btn-sm" onclick="openImpression(\''+x.o.id+'\','+x.besoin+')">Impression terminée</button></div>';
+    }).join(''):'<div class="muted">Rien à imprimer : le stock couvre les commandes et les ventes récentes.</div>')+'</div>'
+    +(filament?'<div class="panel"><div class="panel-title">Filament nécessaire</div>'+filament+(sansRecette?'<div class="warn-note">'+sansRecette+' produit(s) sans grammes connus : ajoutez un calcul de prix pour les inclure.</div>':'')+'</div>'
+      :(liste.length?'<div class="panel"><div class="muted">Pour estimer le filament, faites un calcul de prix sur ces produits.</div></div>':''));
+}
+
+/* ---- Impression terminée ---- */
+async function openImpression(id,qte){
+  try{
+    await chargerPilotage();
+    _imp={id:null,piece:0,couleur:'',qte:qte||1,lignes:[],recherche:''};
+    if(id) choisirImpression(id); else renderImpression();
+    openModal('modal-impression');
+  }catch(err){toast('Erreur : '+err.message,'error');}
+}
+function choisirImpression(id){_imp.id=id;choisirPieceImp(0);}
+function choisirPieceImp(piece){
+  var o=produit(_imp.id);
+  _imp.piece=piece;
+  _imp.lignes=recettePiece(o,piece).map(function(l){return {id:l.id,g:l.g};});
+  var deja=lignesStock(o,piece).map(function(s){return s.couleur;}).filter(function(c,i,t){return c&&t.indexOf(c)===i;});
+  var bobine=_imp.lignes.length===1&&_bob.find(function(b){return b.id===_imp.lignes[0].id;});
+  _imp.couleur=deja.length===1?deja[0]:(bobine?bobine.couleur:'');
+  renderImpression();
+}
+function changerQteImp(d){_imp.qte=Math.max(1,_imp.qte+d);renderImpression();}
+function ligneImp(i,champ,val){_imp.lignes[i][champ]=val;if(champ==='g') majTotalImp();else renderImpression();}
+function ajouterLigneImp(){_imp.lignes.push({id:'',g:''});renderImpression();}
+function retirerLigneImp(i){_imp.lignes.splice(i,1);renderImpression();}
+function majTotalImp(){
+  var el=document.getElementById('imp-total'); if(!el) return;
+  var g=somme(_imp.lignes,function(l){return l.id?Number(l.g):0;})*_imp.qte;
+  el.textContent=g?'Filament déduit : '+Math.round(g)+' g':'Aucun filament ne sera déduit';
+}
+function chercherImp(q){_imp.recherche=q.trim().toLowerCase();renderChoixImp();}
+function renderChoixImp(){
+  var liste=objets.filter(function(o){return !o.archive&&(!_imp.recherche||(o.nom||'').toLowerCase().indexOf(_imp.recherche)>=0);});
+  document.getElementById('imp-liste').innerHTML=liste.length?liste.map(function(o){
+    var img=photoDe(o);
+    return '<button type="button" class="vente-produit" onclick="choisirImpression(\''+o.id+'\')"><span class="vente-vignette">'+(img?'<img src="'+esc(img)+'" alt="">':esc((o.nom||'?').charAt(0).toUpperCase()))+'</span><span>'+esc(o.nom)+'</span><small>'+stockTotal(o)+' en stock</small></button>';
+  }).join(''):'<div class="empty-state">Aucun produit</div>';
+}
+function renderImpression(){
+  var el=document.getElementById('impression-corps');
+  var annuler='<button type="button" class="btn btn-ghost" onclick="closeModal(\'modal-impression\')">Annuler</button>';
+  if(!_imp.id){
+    el.innerHTML='<input type="search" class="vente-recherche" placeholder="Quel produit avez-vous imprimé ?" oninput="chercherImp(this.value)"><div class="vente-grille" id="imp-liste"></div><div class="form-actions">'+annuler+'</div>';
+    renderChoixImp(); return;
+  }
+  var o=produit(_imp.id), pieces=piecesDe(o);
+  var noms=couleurs.map(function(c){return c.nom;}).concat(lignesStock(o,_imp.piece).map(function(s){return s.couleur;}),_imp.couleur?[_imp.couleur]:[])
+    .filter(function(c,i,t){return c&&t.indexOf(c)===i;});
+  el.innerHTML='<div class="vente-entete">'+vignette(o)+'<b>'+esc(o.nom)+'</b><button type="button" class="back-link" onclick="_imp.id=null;renderImpression()">Changer</button></div>'
+    +(pieces.length>1?'<div class="vente-bloc"><label>Article</label><div class="chips">'+pieces.map(function(i){return '<button type="button" class="chip'+(i===_imp.piece?' active':'')+'" onclick="choisirPieceImp('+i+')">'+esc(i?o['piece_'+i+'_nom']:'Produit fini')+'</button>';}).join('')+'</div></div>':'')
+    +'<div class="vente-duo"><div class="vente-bloc"><label>Quantité imprimée</label><div class="stepper"><button type="button" onclick="changerQteImp(-1)" aria-label="Une de moins"'+(_imp.qte<=1?' disabled':'')+'>−</button><output>'+_imp.qte+'</output><button type="button" onclick="changerQteImp(1)" aria-label="Une de plus">+</button></div></div>'
+      +'<div class="vente-bloc"><label for="imp-couleur">Couleur</label><select id="imp-couleur" onchange="_imp.couleur=this.value"><option value="">Sans détail de couleur</option>'+noms.map(function(c){return '<option'+(c===_imp.couleur?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></div></div>'
+    +'<div class="vente-bloc"><label>Filament utilisé, en grammes pour une pièce</label>'+_imp.lignes.map(function(l,i){
+        return '<div class="imp-ligne"><select aria-label="Bobine" onchange="ligneImp('+i+',\'id\',this.value)"><option value="">— Bobine —</option>'
+          +_bob.filter(function(f){return grammesRestants(f)>0||f.id===l.id;}).map(function(f){return '<option value="'+f.id+'"'+(f.id===l.id?' selected':'')+'>'+esc(nomBobine(f))+' · '+Math.round(grammesRestants(f))+' g</option>';}).join('')
+          +'</select><input type="number" aria-label="Grammes" min="0" step="0.1" inputmode="decimal" placeholder="g" value="'+esc(l.g)+'" oninput="ligneImp('+i+',\'g\',this.value)"><button type="button" class="btn btn-ghost btn-sm" aria-label="Retirer" onclick="retirerLigneImp('+i+')">✕</button></div>';
+      }).join('')
+      +'<button type="button" class="btn btn-ghost btn-sm" onclick="ajouterLigneImp()">+ Filament</button><div class="muted" id="imp-total"></div></div>'
+    +'<div class="form-actions">'+annuler+'<button type="button" class="btn btn-primary" id="btn-valider-imp" onclick="validerImpression()">Ajouter '+_imp.qte+' au stock</button></div>';
+  majTotalImp();
+}
+function deduireFilament(f,g){
+  var p=Number(f.poids_g)||0, q=f.quantite||1;
+  var reste=(f.entame&&f.quantite_restante_g!=null?Number(f.quantite_restante_g):p)-g;
+  while(reste<=0&&q>1&&p>0){q--;reste+=p;}
+  var patch={entame:true,quantite:q,quantite_restante_g:Math.max(0,Math.round(reste))};
+  if(!f.date_premiere_utilisation) patch.date_premiere_utilisation=aujourdhui();
+  if(reste<=0){patch.etat='epuise';patch.date_epuise=aujourdhui();}
+  return patch;
+}
+async function validerImpression(){
+  var b=document.getElementById('btn-valider-imp'), imp=_imp, o=produit(imp.id);
+  if(!o||b.disabled) return;
+  var conso={};
+  imp.lignes.forEach(function(l){if(l.id&&Number(l.g)>0) conso[l.id]=(conso[l.id]||0)+Number(l.g)*imp.qte;});
+  var manque=Object.keys(conso).filter(function(id){var f=_bob.find(function(x){return x.id===id;});return f&&conso[id]>grammesRestants(f);});
+  if(manque.length&&!confirm('D\'après l\'application, il n\'y a pas assez de filament sur '+manque.length+' bobine(s). Enregistrer quand même ?')) return;
+  b.disabled=true;
+  var piece=imp.piece, champ=piece?'piece_'+piece+'_stock':'stock', nomPiece=piece?o['piece_'+piece+'_nom']:o.nom;
+  try{
+    var frais=(await api('GET','objets_vente',null,'?id=eq.'+o.id+'&select=*'))[0];
+    var patch={}; patch[champ]=(frais[champ]||0)+imp.qte;
+    await api('PATCH','objets_vente',patch,'?id=eq.'+o.id);
+    if(imp.couleur){
+      var lignes=await api('GET','objets_stock_couleur',null,'?objet_id=eq.'+o.id+'&piece_index=eq.'+piece)||[];
+      var l=lignes.find(function(x){return x.couleur===imp.couleur;});
+      if(l) await api('PATCH','objets_stock_couleur',{quantite:(l.quantite||0)+imp.qte},'?id=eq.'+l.id);
+      else await api('POST','objets_stock_couleur',{objet_id:o.id,piece_index:piece,piece_nom:nomPiece,couleur:imp.couleur,quantite:imp.qte});
+    }
+    var ids=Object.keys(conso);
+    if(ids.length){
+      var bobines=await api('GET','filaments',null,'?order=marque.asc');
+      for(var i=0;i<ids.length;i++){
+        var f=bobines.find(function(x){return x.id===ids[i];});
+        if(f) await api('PATCH','filaments',deduireFilament(f,conso[ids[i]]),'?id=eq.'+f.id);
+      }
+      localStorage.setItem('tadam_recette_'+o.id+'_'+piece,JSON.stringify(imp.lignes.filter(function(x){return x.id&&x.g>0;})));
+    }
+    logAction('ajout','impression',o.id,nomPiece+(imp.couleur?' '+imp.couleur:'')+' — '+imp.qte+' pièce(s), '+Math.round(somme(ids,function(k){return conso[k];}))+' g de filament');
+    closeModal('modal-impression');
+    toast(imp.qte+' pièce(s) ajoutée(s) au stock ✓','success');
+    if(ids.length) loadFilaments().catch(function(){});
+    await rafraichirApresVente();
+  }catch(err){
+    toast('Erreur : '+err.message+' — vérifiez le stock avant de recommencer','error');
+    b.disabled=false;
+  }
+}
+
+/* ---- Commandes ---- */
+function enRetard(c){return (c.statut==='a_faire'||c.statut==='prete')&&c.date_prevue&&c.date_prevue<aujourdhui();}
+function ligneCommande(c){
+  var o=c.objet_id&&produit(c.objet_id), total=c.prix_unitaire!=null?c.prix_unitaire*c.quantite:null;
+  var ouverte=c.statut==='a_faire'||c.statut==='prete', id="'"+c.id+"'";
+  return '<div class="ligne commande">'+vignette(o||{nom:c.libelle})
+    +'<span class="ligne-texte"><b>'+esc(c.client)+'</b> · '+c.quantite+' × '+esc(c.libelle)+(c.couleur?' ('+esc(c.couleur)+')':'')
+      +'<small>'+STATUTS[c.statut]+(c.date_prevue?' · pour le '+dateFr(c.date_prevue):'')+(c.contact?' · '+esc(c.contact):'')+(c.notes?' · '+esc(c.notes):'')+'</small>'
+      +'<span class="ligne-pastilles">'+(total!=null?'<span class="stock-pill">'+euros(total)+'</span>':'')
+        +(c.statut!=='annulee'?'<button type="button" class="stock-pill '+(c.paye?'ok':'low')+'" onclick="basculerPaye('+id+')">'+(c.paye?'Payée':'Non payée')+'</button>':'')
+        +(enRetard(c)?'<span class="stock-pill out">En retard</span>':'')+'</span></span>'
+    +'<span class="ligne-actions">'
+      +(c.statut==='a_faire'?'<button class="btn btn-ghost btn-sm" onclick="statutCommande('+id+',\'prete\')">Prête</button>':'')
+      +(ouverte?'<button class="btn btn-primary btn-sm" onclick="livrerCommande('+id+')">Livrer</button>':'')
+      +'<button class="btn btn-ghost btn-sm" onclick="openCommande('+id+')">Modifier</button>'
+      +'<button class="btn btn-danger btn-sm" aria-label="Supprimer" onclick="supprimerCommande('+id+')">✕</button></span></div>';
+}
+var MSG_SQL='<div class="panel"><div class="warn-note">La table des commandes n\'existe pas encore : exécutez le script SQL dans Supabase.</div></div>';
+function filtrerCommandes(f){_cmdFiltre=f;renderCommandes();}
+function renderCommandes(){
+  var el=document.getElementById('commandes');
+  if(_cmdAbsentes){el.innerHTML=MSG_SQL;return;}
+  var filtres=[['a_faire','À préparer'],['prete','Prêtes'],['livree','Livrées'],['','Toutes']];
+  var liste=_commandes.filter(function(c){return !_cmdFiltre||c.statut===_cmdFiltre;});
+  el.innerHTML='<div class="chips" style="margin-bottom:14px">'+filtres.map(function(f){
+      var n=_commandes.filter(function(c){return !f[0]||c.statut===f[0];}).length;
+      return '<button class="chip'+(f[0]===_cmdFiltre?' active':'')+'" onclick="filtrerCommandes(\''+f[0]+'\')">'+f[1]+' <b>'+n+'</b></button>';
+    }).join('')+'</div>'
+    +'<div class="panel">'+(liste.length?liste.map(ligneCommande).join(''):'<div class="muted">Aucune commande ici.</div>')+'</div>';
+}
+async function openCommande(id){
+  try{
+    await chargerPilotage();
+    if(_cmdAbsentes){toast('Exécutez d\'abord le script SQL dans Supabase','error');return;}
+    _cmdEdit=id||null;
+    var c=(id&&_commandes.find(function(x){return x.id===id;}))||{quantite:1,date_commande:aujourdhui(),statut:'a_faire'};
+    var f=document.getElementById('form-commande'); f.reset();
+    document.getElementById('cmd-titre').textContent=id?'Modifier la commande':'Nouvelle commande';
+    f.objet_id.innerHTML='<option value="">Autre (saisie libre)</option>'+objets.filter(function(o){return !o.archive||o.id===c.objet_id;}).map(function(o){return '<option value="'+o.id+'">'+esc(o.nom)+'</option>';}).join('');
+    f.couleur.innerHTML='<option value="">— Peu importe —</option>'+couleurs.map(function(x){return '<option>'+esc(x.nom)+'</option>';}).join('');
+    ['client','contact','libelle','couleur','quantite','prix_unitaire','date_commande','date_prevue','statut','notes'].forEach(function(k){if(c[k]!=null) f[k].value=c[k];});
+    f.objet_id.value=c.objet_id||''; f.paye.checked=!!c.paye;
+    onCommandeProduit(false);
+    openModal('modal-commande');
+  }catch(err){toast('Erreur : '+err.message,'error');}
+}
+function onCommandeProduit(remplirPrix){
+  var f=document.getElementById('form-commande'), o=produit(f.objet_id.value);
+  document.getElementById('cmd-libre').style.display=o?'none':'';
+  f.libelle.required=!o;
+  if(remplirPrix){var p=o&&prixDe(o);f.prix_unitaire.value=p?Number(p.val).toFixed(2):'';}
+}
+async function saveCommande(e){
+  e.preventDefault();
+  var f=e.target, btn=document.getElementById('btn-save-cmd'), o=produit(f.objet_id.value);
+  if(btn.disabled) return;
+  var prix=parseFloat(f.prix_unitaire.value);
+  var body={client:f.client.value.trim(),contact:f.contact.value.trim()||null,objet_id:o?o.id:null,libelle:o?o.nom:f.libelle.value.trim(),couleur:f.couleur.value||null,
+    quantite:parseInt(f.quantite.value)||1,prix_unitaire:isNaN(prix)?null:prix,date_commande:f.date_commande.value||aujourdhui(),date_prevue:f.date_prevue.value||null,
+    statut:f.statut.value,paye:f.paye.checked,notes:f.notes.value.trim()||null};
+  if(!body.client||!body.libelle){toast('Indiquez le client et l\'article','error');return;}
+  btn.disabled=true;
+  try{
+    if(_cmdEdit) await api('PATCH','commandes',body,'?id=eq.'+_cmdEdit);
+    else await api('POST','commandes',body);
+    logAction(_cmdEdit?'modification':'ajout','commande',_cmdEdit,body.client+' — '+body.quantite+' × '+body.libelle);
+    closeModal('modal-commande');
+    toast('Commande enregistrée ✓','success');
+    await rafraichirApresVente();
+  }catch(err){toast('Erreur : '+err.message,'error');}
+  btn.disabled=false;
+}
+async function majCommande(id,champs){
+  try{await api('PATCH','commandes',champs,'?id=eq.'+id);await rafraichirApresVente();}
+  catch(err){toast('Erreur : '+err.message,'error');}
+}
+function statutCommande(id,statut){return majCommande(id,{statut:statut});}
+function basculerPaye(id){var c=_commandes.find(function(x){return x.id===id;});if(c) return majCommande(id,{paye:!c.paye});}
+async function supprimerCommande(id){
+  var c=_commandes.find(function(x){return x.id===id;});
+  if(!c||!confirm('Supprimer la commande de '+c.client+' ('+c.quantite+' × '+c.libelle+') ?')) return;
+  try{await api('DELETE','commandes',null,'?id=eq.'+id);logAction('suppression','commande',id,c.client+' — '+c.libelle);await rafraichirApresVente();}
+  catch(err){toast('Erreur : '+err.message,'error');}
+}
+/* Livrer un produit du catalogue passe par la vente, qui retire le stock */
+async function livrerCommande(id){
+  var c=_commandes.find(function(x){return x.id===id;}); if(!c) return;
+  var o=c.objet_id&&produit(c.objet_id);
+  if(!o){
+    if(confirm('Marquer la commande de '+c.client+' comme livrée ?')) await majCommande(id,{statut:'livree'});
+    return;
+  }
+  if(stockTotal(o)===0){toast('« '+o.nom+' » est en rupture : enregistrez d\'abord l\'impression','error');return;}
+  await openVente(o.id);
+  if(!_v||_v.id!==o.id) return;
+  var liste=variantes(o,_v.piece), i=liste.findIndex(function(x){return x.couleur===c.couleur;});
+  if(i>=0) _v.choix=i;
+  _v.commande={id:c.id,quantite:c.quantite,client:c.client};
+  if(c.prix_unitaire!=null) _v.prix=Number(c.prix_unitaire).toFixed(2);
+  _v.qte=_v.choix!=null?Math.min(c.quantite,liste[_v.choix].max):1;
+  _v.voulue=c.quantite;
+  renderVente();
+}
+
+/* ---- Accueil ---- */
+function renderAccueil(){
+  var mois=aujourdhui().slice(0,7), depuis=joursAvant(90), actifs=objets.filter(function(o){return !o.archive;});
+  var duMois=_histo.filter(function(v){return (v.date_vente||'').slice(0,7)===mois;});
+  var ouvertes=_commandes.filter(function(c){return c.statut==='a_faire'||c.statut==='prete';});
+  var ruptures=actifs.filter(function(o){return stockTotal(o)===0;});
+  var bas=_bob.filter(function(f){return (!f.etat||f.etat==='disponible')&&grammesRestants(f)<SEUIL_FILAMENT;});
+  var par={}; _histo.filter(function(v){return v.date_vente>=depuis;}).forEach(function(v){par[v.objet_id]=(par[v.objet_id]||0)+(v.nombre_vendus||0);});
+  var top=Object.keys(par).map(function(id){return {o:produit(id),n:par[id]};}).filter(function(x){return x.o;}).sort(function(a,b){return b.n-a.n;}).slice(0,5);
+  var valeur=somme(actifs,function(o){var p=prixDe(o);return p?stockPiece(o,0)*p.val:0;});
+  var stat=function(t,v){return '<div class="stat-card"><div class="stat-label">'+t+'</div><div class="stat-value accent">'+v+'</div></div>';};
+  var bloc=function(titre,contenu,vide){return '<div class="panel"><div class="panel-title">'+titre+'</div>'+(contenu||'<div class="muted">'+vide+'</div>')+'</div>';};
+  document.getElementById('accueil').innerHTML=
+    '<div class="stats-row">'+stat('Chiffre d\'affaires du mois',euros(montantDuMois(_histo)))+stat('Pièces vendues ce mois',somme(duMois,function(v){return v.nombre_vendus;}))
+      +stat('Commandes en cours',_cmdAbsentes?'—':ouvertes.length)+stat('Valeur du stock à vendre',euros(valeur))+'</div>'
+    +'<div class="accueil-actions"><button class="btn btn-primary" onclick="openVente()">Vendre</button><button class="btn btn-ghost" onclick="openImpression()">Impression terminée</button>'
+      +'<button class="btn btn-ghost" onclick="openCommande()">Nouvelle commande</button><button class="btn btn-ghost" onclick="ouvrirVitrine()">Mode Vitrine</button></div>'
+    +'<div class="accueil-grille">'
+      +bloc('Commandes à traiter<button class="back-link" onclick="go(\'commandes\')">Tout voir</button>',ouvertes.slice(0,4).map(ligneCommande).join(''),_cmdAbsentes?'Disponible après le script SQL.':'Aucune commande en cours.')
+      +bloc('Ruptures<button class="back-link" onclick="go(\'aimprimer\')">À imprimer</button>',ruptures.slice(0,6).map(function(o){return '<button class="ligne cliquable" onclick="ouvrirFiche(\''+o.id+'\')">'+vignette(o)+'<span class="ligne-texte">'+esc(o.nom)+'</span><span class="stock-pill out">Rupture</span></button>';}).join(''),'Aucun produit en rupture.')
+      +bloc('Meilleures ventes, 90 jours',top.map(function(x){return '<button class="ligne cliquable" onclick="ouvrirFiche(\''+x.o.id+'\')">'+vignette(x.o)+'<span class="ligne-texte">'+esc(x.o.nom)+'<span class="barre"><i style="width:'+Math.round(x.n/top[0].n*100)+'%"></i></span></span><span class="ligne-nb">'+x.n+'</span></button>';}).join(''),'Pas encore de vente sur la période.')
+      +bloc('Filament presque vide (moins de '+SEUIL_FILAMENT+' g)',bas.slice(0,6).map(function(f){return '<div class="ligne"><span class="color-dot" style="background:'+colorHex(f.couleur)+'"></span><span class="ligne-texte">'+esc(nomBobine(f))+'</span><span class="stock-pill low">'+Math.round(grammesRestants(f))+' g</span></div>';}).join(''),'Aucune bobine presque vide.')
+    +'</div>';
+}
+
+/* ---- Marges ---- */
+function coutDe(o){
+  var c=_calculs.find(function(x){return x.objet_id===o.id&&(x.cout_produit_echec!=null||x.cout_produit_reel!=null);});
+  return c?Number(c.cout_produit_echec!=null?c.cout_produit_echec:c.cout_produit_reel):null;
+}
+function margeDe(o){
+  var p=prixDe(o), c=coutDe(o);
+  return p&&c!=null?{prix:Number(p.val),cout:c,marge:p.val-c,taux:p.val>0?(p.val-c)/p.val*100:0}:null;
+}
+async function loadRapportMarges(){
+  var el=document.getElementById('rapport-marges-content');
+  try{
+    await chargerPilotage();
+    var lignes=objets.filter(function(o){return !o.archive;}).map(function(o){
+      var cout=coutDe(o), ventes=_histo.filter(function(v){return v.objet_id===o.id&&!v.module_index;});
+      return {o:o,m:margeDe(o),vendus:somme(ventes,function(v){return v.nombre_vendus;}),
+        gagne:cout==null?null:somme(ventes.filter(function(v){return v.prix_unitaire!=null;}),function(v){return (v.prix_unitaire-cout)*v.nombre_vendus;})};
+    }).sort(function(a,b){return (b.m?b.m.taux:-1e9)-(a.m?a.m.taux:-1e9);});
+    el.innerHTML='<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix de vente</th><th>Coût de revient</th><th>Marge</th><th>Marge %</th><th>Vendus</th><th>Gagné sur les ventes</th></tr></thead><tbody>'
+      +(lignes.length?lignes.map(function(x){
+        return '<tr onclick="ouvrirFiche(\''+x.o.id+'\')" style="cursor:pointer"><td><strong>'+esc(x.o.nom)+'</strong></td>'
+          +(x.m?'<td>'+euros(x.m.prix)+'</td><td>'+euros(x.m.cout)+'</td><td><span class="stock-pill '+(x.m.marge>0?'ok':'out')+'">'+euros(x.m.marge)+'</span></td><td>'+Math.round(x.m.taux)+' %</td>':'<td colspan="4" class="muted">Calcul de prix à faire</td>')
+          +'<td>'+x.vendus+'</td><td>'+(x.gagne!=null&&x.gagne!==0?euros(x.gagne):'—')+'</td></tr>';
+      }).join(''):'<tr class="empty-row"><td colspan="7">Aucun produit</td></tr>')+'</tbody></table></div>';
+  }catch(err){el.innerHTML='<div class="empty-state">Erreur : '+esc(err.message)+'</div>';}
+}
+
+/* ---- Vitrine : ce que voit un client, sans aucun coût ---- */
+async function ouvrirVitrine(){
+  if(!objets.length) await loadObjets();
+  _vitrineFiltre='';
+  document.getElementById('vitrine').classList.add('ouverte');
+  document.body.style.overflow='hidden';
+  renderVitrine();
+}
+function fermerVitrine(){document.getElementById('vitrine').classList.remove('ouverte');document.body.style.overflow='';}
+function filtrerVitrine(i){var cats=categoriesVitrine();_vitrineFiltre=i<0?'':cats[i];renderVitrine();}
+function categoriesVitrine(){return objets.filter(function(o){return !o.archive&&o.categorie;}).map(function(o){return o.categorie;}).filter(function(c,i,t){return t.indexOf(c)===i;}).sort();}
+function prixVitrine(o){var p=prixDe(o);return p?euros(p.val):'Prix sur demande';}
+function renderVitrine(){
+  var cats=categoriesVitrine();
+  var liste=objets.filter(function(o){return !o.archive&&(!_vitrineFiltre||o.categorie===_vitrineFiltre);});
+  document.getElementById('vitrine-corps').innerHTML=(cats.length>1?'<div class="chips vitrine-filtres"><button class="chip'+(_vitrineFiltre?'':' active')+'" onclick="filtrerVitrine(-1)">Tout</button>'
+      +cats.map(function(c,i){return '<button class="chip'+(c===_vitrineFiltre?' active':'')+'" onclick="filtrerVitrine('+i+')">'+esc(c)+'</button>';}).join('')+'</div>':'')
+    +'<div class="vitrine-grille">'+liste.map(function(o){
+      var img=photoDe(o);
+      return '<button class="vitrine-carte" onclick="detailVitrine(\''+o.id+'\')"><span class="vitrine-photo">'+(img?'<img src="'+esc(img)+'" alt="">':'<em>'+esc((o.nom||'?').charAt(0).toUpperCase())+'</em>')+'</span><b>'+esc(o.nom)+'</b><span>'+prixVitrine(o)+'</span><small>'+(stockTotal(o)>0?'Disponible':'Sur commande')+'</small></button>';
+    }).join('')+'</div>';
+}
+function detailVitrine(id){
+  var o=produit(id), img=photoDe(o), dispo=couleursDe(o);
+  var noms=lignesStock(o,0).filter(function(s){return s.quantite>0&&s.couleur;}).map(function(s){return s.couleur;}).filter(function(c,i,t){return t.indexOf(c)===i;});
+  document.getElementById('vitrine-corps').innerHTML='<button class="back-link" onclick="renderVitrine()">← Tous les produits</button><div class="vitrine-detail">'
+    +'<div class="vitrine-photo">'+(img?'<img src="'+esc(img)+'" alt="">':'<em>'+esc((o.nom||'?').charAt(0).toUpperCase())+'</em>')+'</div>'
+    +'<div><h2>'+esc(o.nom)+'</h2><p class="vitrine-prix">'+prixVitrine(o)+'</p>'+(o.description?'<p>'+esc(o.description)+'</p>':'')
+    +(noms.length?'<p>'+dispo+' '+esc(noms.join(', '))+'</p>':'')+'<p class="muted">'+(stockTotal(o)>0?'Disponible':'Sur commande')+'</p></div></div>';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('vitrine').classList.contains('ouverte')) fermerVitrine();});
+
+/* ---- Export des ventes par mois ---- */
+function remplirMois(){
+  var s=document.getElementById('exp-mois'); if(!s||s.options.length) return;
+  var d=new Date(); d.setDate(1);
+  for(var i=0;i<24;i++){
+    var v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    s.add(new Option(d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),v));
+    d.setMonth(d.getMonth()-1);
+  }
+}
+async function exporterVentes(){
+  var mois=document.getElementById('exp-mois').value;
+  var fin=new Date(Date.UTC(+mois.slice(0,4),+mois.slice(5,7),0)).toISOString().slice(0,10);
+  try{
+    var ventes=await api('GET','objets_vendus',null,'?date_vente=gte.'+mois+'-01&date_vente=lte.'+fin+'&order=date_vente.asc&select=*,objets_vente(nom)')||[];
+    if(!ventes.length){toast('Aucune vente sur ce mois','error');return;}
+    var rows=ventes.map(function(v){
+      return {'Date':dateFr(v.date_vente),'Produit':(v.objets_vente&&v.objets_vente.nom)||'Produit supprimé','Article':v.module_nom||'Produit fini','Couleur':v.couleur||'',
+        'Quantité':v.nombre_vendus,'Prix unitaire':v.prix_unitaire!=null?Number(v.prix_unitaire):'','Montant':v.prix_unitaire!=null?Math.round(v.prix_unitaire*v.nombre_vendus*100)/100:'','Lieu':v.lieu_vente||''};
+    });
+    rows.push({'Date':'TOTAL','Produit':'','Article':'','Couleur':'','Quantité':somme(ventes,function(v){return v.nombre_vendus;}),'Prix unitaire':'',
+      'Montant':Math.round(somme(ventes,function(v){return v.prix_unitaire!=null?v.prix_unitaire*v.nombre_vendus:0;})*100)/100,'Lieu':''});
+    if(window.XLSX) exportXlsx(rows,'ventes_'+mois+'.xlsx');
+    else downloadBlob('\ufeff'+toCSVString(rows),'ventes_'+mois+'.csv','text/csv;charset=utf-8');
+    var sansPrix=ventes.filter(function(v){return v.prix_unitaire==null;}).length;
+    toast('Export prêt ✓'+(sansPrix?' ('+sansPrix+' vente(s) sans prix)':''),'success');
+  }catch(err){toast('Erreur export : '+err.message,'error');}
+}
+
 var VIEWS={
+  accueil:{page:'page-accueil',nav:'accueil',pilotage:true,load:function(){return loadAccueil();}},
+  commandes:{page:'page-commandes',nav:'commandes',pilotage:true,load:function(){return loadCommandes();}},
+  aimprimer:{page:'page-aimprimer',nav:'atelier',label:'À imprimer',pilotage:true,load:function(){return loadAImprimer();}},
   catalogue:{page:'page-objets',nav:'catalogue',load:function(){loadObjets();}},
   produit:{page:'page-produit',nav:'catalogue',load:function(){loadObjets();}},
   calculs:{page:'page-calculs',nav:'catalogue',load:function(){loadCalculsPrix();}},
@@ -2699,14 +3222,15 @@ var VIEWS={
   accessoires:{page:'page-accessoires',nav:'atelier',label:'Accessoires'},
   consommables:{page:'page-consommables',nav:'atelier',label:'Consommables',load:function(){loadConsommables();}},
   rapport:{page:'page-rapport',nav:'rapport',load:function(){
-    if(document.getElementById('subpage-rapport-produits').classList.contains('active')) loadRapportProduits(); else loadRapportFilaments();}},
+    if(document.getElementById('subpage-rapport-marges').classList.contains('active')) loadRapportMarges();
+    else if(document.getElementById('subpage-rapport-produits').classList.contains('active')) loadRapportProduits(); else loadRapportFilaments();}},
   listes:{page:'page-parametres',nav:'reglages',sub:'listes',label:'Listes',load:function(){loadParamsPage();}},
   paramcalcul:{page:'page-parametres',nav:'reglages',sub:'paramcalcul',label:'Calcul du prix',load:function(){loadParamCalcul();}},
   importexport:{page:'page-parametres',nav:'reglages',sub:'importexport',label:'Import / Export'},
   preferences:{page:'page-parametres',nav:'reglages',sub:'preferences',label:'Préférences',load:function(){updatePrefThemeUI(localStorage.getItem('tadam-theme')||'light');}},
   historique:{page:'page-parametres',nav:'reglages',sub:'historique',label:'Historique',load:function(){initRetentionUI();loadHistorique();}}
 };
-var _view='catalogue';
+var _view='accueil';
 
 function go(view){
   var v=VIEWS[view]; if(!v) return;
@@ -2736,7 +3260,7 @@ function go(view){
 }
 
 /* Après une vente, rafraîchir l'écran affiché */
-function rafraichirApresVente(){ return _view==='ventes'?loadObjetsVendus():loadObjets(); }
+function rafraichirApresVente(){ var v=VIEWS[_view]; return _view==='ventes'?loadObjetsVendus():(v.pilotage?v.load():loadObjets()); }
 
 function toggleDrawer(){
   document.getElementById('mobile-drawer').classList.toggle('open');
@@ -2749,7 +3273,7 @@ function closeDrawer(){
 }
 
 /* ═══ PROTECTION FORMULAIRES — abandon accidentel ═══ */
-var FORM_MODALS_PROTECTED=['modal-filament','modal-accessoire','modal-fournisseur','modal-edit-item',
+var FORM_MODALS_PROTECTED=['modal-commande','modal-filament','modal-accessoire','modal-fournisseur','modal-edit-item',
   'modal-consommable','modal-objet','modal-calculprix','modal-import'];
 var _modalSnapshots={};
 var _pendingCloseId=null;
@@ -2888,6 +3412,7 @@ function showSubPage(pageId, subName, e) {
   if(subName==='objetsvendus') loadObjetsVendus();
   if(subName==='rapport-filaments') loadRapportFilaments();
   if(subName==='rapport-produits') loadRapportProduits();
+  if(subName==='rapport-marges') loadRapportMarges();
   if(subName==='preferences') updatePrefThemeUI(localStorage.getItem('tadam-theme')||'light');
   if(subName==='historique'){ initRetentionUI(); loadHistorique(); }
 }
@@ -3208,6 +3733,7 @@ function renderFiche(){
   var actions=(o.archive
       ?'<button class="btn btn-primary" onclick="setObjetArchive('+id+',false)">Remettre au catalogue</button>'
       :'<button class="btn btn-primary" onclick="openVente('+id+')" data-tip="Enregistre une vente et retire les pièces du stock">Vendre</button>')
+    +(o.archive?'':'<button class="btn btn-ghost" onclick="openImpression('+id+')" data-tip="Ajoute les pièces au stock et déduit le filament">Impression terminée</button>')
     +'<button class="btn btn-ghost" onclick="openStockCouleur('+id+')" data-tip="Quantités par couleur, photos, et remise à zéro">Gérer le stock et les photos</button>'
     +'<button class="btn btn-ghost" onclick="openEditObjet('+id+')">Modifier</button>'
     +(o.archive?'':'<button class="btn btn-ghost" onclick="setObjetArchive('+id+',true)" data-tip="Sort le produit du catalogue et des ventes, sans rien supprimer">Archiver</button>')
@@ -3225,6 +3751,7 @@ function renderFiche(){
         +'<div class="prod-cat">'+esc(o.categorie||'Sans catégorie')+(o.temps_total?' · '+esc(o.temps_total)+' d\'impression':'')+(o.archive?' · archivé'+(o.date_archivage?' le '+esc(o.date_archivage):''):'')+'</div>'
         +(o.description?'<p class="fiche-desc">'+esc(o.description)+'</p>':'')
         +'<div class="fiche-price">'+(prix?euros(prix.val)+' <small>'+prix.label+'</small>'+aide(prix.label==='prix constaté'?'Prix moyen constaté, saisi dans le dernier calcul de prix':'Prix de vente proposé par le dernier calcul, échecs d\'impression compris'):'<small>Prix à calculer</small>'+aide('Créez un calcul dans « Prix de revient » pour afficher un prix'))+' '+badgeStock(o)+'</div>'
+        +(margeDe(o)?'<div class="muted fiche-marge">Marge '+euros(margeDe(o).marge)+' ('+Math.round(margeDe(o).taux)+' %)'+aide('Prix de vente moins coût de revient, impressions ratées comprises')+'</div>':'')
         +'<div class="fiche-actions">'+actions+'</div>'
       +'</div>'
     +'</div>'
@@ -3800,6 +4327,7 @@ async function openVente(id){
   }catch(err){toast('Erreur : '+err.message,'error');}
 }
 function choisirProduit(id){
+  if(_v.commande&&_v.id!==id) _v.commande=null;
   _v.id=id;
   var o=produitVente();
   if(!o||!piecesVendables(o).length){toast('Ce produit est en rupture','error');_v.id=null;renderVente();return;}
@@ -3851,7 +4379,7 @@ function renderVente(){
   var max=_v.choix!=null?liste[_v.choix].max:1;
   var puce=function(actif,action,contenu){return '<button type="button" class="chip'+(actif?' active':'')+'" onclick="'+action+'">'+contenu+'</button>';};
   el.innerHTML='<div class="vente-entete"><span class="vente-vignette petite">'+(img?'<img src="'+esc(img)+'" alt="">':esc((o.nom||'?').charAt(0).toUpperCase()))+'</span>'
-      +'<b>'+esc(o.nom)+'</b><button type="button" class="back-link" onclick="_v.id=null;renderVente()">Changer</button></div>'
+      +'<b>'+esc(o.nom)+'</b><button type="button" class="back-link" onclick="_v.id=null;_v.commande=null;renderVente()">Changer</button></div>'
     +(pieces.length>1||_v.piece>0?'<div class="vente-bloc"><label>Article</label><div class="chips">'+pieces.map(function(i){
         return puce(i===_v.piece,'choisirPiece('+i+')',esc(i?o['piece_'+i+'_nom']:'Produit fini'));}).join('')+'</div></div>':'')
     +'<div class="vente-bloc"><label>Couleur</label><div class="chips">'+liste.map(function(c,i){
@@ -3862,6 +4390,7 @@ function renderVente(){
       +'<div class="vente-bloc"><label for="vente-prix">Prix par pièce (€)</label><input type="number" id="vente-prix" min="0" step="0.01" inputmode="decimal" value="'+esc(_v.prix)+'" oninput="changerPrix(this.value)"></div></div>'
     +'<div class="vente-bloc"><label>Lieu</label><div class="chips">'+LIEUX.map(function(l){return puce(l[0]===_v.lieu,'choisirLieu(\''+l[0]+'\')',l[1]);}).join('')+'</div></div>'
     +'<div class="vente-bloc"><label for="vente-date">Date</label><input type="date" id="vente-date" value="'+_v.date+'" onchange="_v.date=this.value"></div>'
+    +(_v.commande?'<div class="warn-note">Commande de '+esc(_v.commande.client)+' : '+_v.commande.quantite+' pièce(s). Valider la vente la marque livrée et payée.</div>':'')
     +'<div class="form-actions">'+annuler+'<button type="button" class="btn btn-primary" id="btn-valider-vente" onclick="validerVente()"></button></div>';
   majBoutonVente();
 }
@@ -3895,6 +4424,11 @@ async function validerVente(){
     }
     var patch={}; patch[champ]=Math.max(0,total-v.qte);
     await api('PATCH','objets_vente',patch,'?id=eq.'+o.id);
+    if(v.commande){
+      var encore=v.commande.quantite-v.qte;
+      await api('PATCH','commandes',encore>0?{quantite:encore}:{statut:'livree',paye:true},'?id=eq.'+v.commande.id);
+      if(encore>0) toast('Il reste '+encore+' pièce(s) à livrer sur cette commande','success');
+    }
     localStorage.setItem('tadam_dernier_lieu',v.lieu);
     logAction('ajout','vente',null,o.nom+(nomModule?' / '+nomModule:'')+(c.couleur?' '+c.couleur:'')+' — '+v.qte+' pièce(s) via '+v.lieu);
     closeModal('modal-vente');
