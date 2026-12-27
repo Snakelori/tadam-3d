@@ -913,10 +913,13 @@
         </div>
         <div class="section-header">
           <div style="display:flex;align-items:center;gap:12px">
-            <span class="section-title">Objets à vendre</span>
+            <span class="section-title" id="title-objets">Objets à vendre</span>
             <span class="count-badge" id="count-objets">0</span>
           </div>
-          <button class="btn btn-primary" onclick="openAddObjet()">+ Ajouter</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn btn-ghost" id="btn-obj-archives" onclick="toggleArchivesObjets()" style="display:none"></button>
+            <button class="btn btn-primary" id="btn-add-objet" onclick="openAddObjet()">+ Ajouter</button>
+          </div>
         </div>
         <div class="table-wrap table-cards">
           <table>
@@ -1676,7 +1679,7 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='2.2.0';
+var APP_VERSION='2.3.0';
 var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
@@ -2886,6 +2889,49 @@ async function saveParamCalcul(e){
 
 /* ======= MODULE OBJETS À VENDRE ======= */
 var objets=[];
+var _objStocks=[], _objVueArchives=false;
+
+function toggleArchivesObjets(){
+  _objVueArchives=!_objVueArchives;
+  renderObjets(objets,_objStocks);
+}
+
+function objetActions(r){
+  var stockBtn='<button class="btn btn-sm" style="background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none" onclick="openStockCouleur(\''+r.id+'\')" title="Stock par couleur">🎨</button>';
+  var editBtn='<button class="btn btn-warning btn-sm" onclick="openEditObjet(\''+r.id+'\')">✏️</button>';
+  var archiveBtn=r.archive
+    ?'<button class="btn btn-ghost btn-sm" onclick="setObjetArchive(\''+r.id+'\',false)" title="Remettre au catalogue">♻️</button>'
+    :'<button class="btn btn-ghost btn-sm" onclick="setObjetArchive(\''+r.id+'\',true)" title="Archiver (sortir du catalogue)">📥</button>';
+  var delBtn='<button class="btn btn-danger btn-sm" onclick="deleteRow(\'objets_vente\',\''+r.id+'\',loadObjets)">✕</button>';
+  return stockBtn+editBtn+archiveBtn+delBtn;
+}
+
+function objetArchiveNote(r){
+  if(!r.archive||!r.date_archivage) return '';
+  return '<div style="font-size:11px;color:var(--text3);font-weight:400">Archivé le '+esc(r.date_archivage)+'</div>';
+}
+
+async function setObjetArchive(id,archiver){
+  var o=objets.find(function(x){return x.id===id;});
+  if(!o) return;
+  if(archiver){
+    var details=_objStocks.filter(function(sc){return sc.objet_id===id;});
+    var stock=details.reduce(function(t,sc){return t+(sc.quantite||0);},0);
+    if(!details.length){
+      stock=o.stock||0;
+      for(var i=1;i<=6;i++) stock+=o['piece_'+i+'_stock']||0;
+    }
+    if(stock>0 && !confirm('« '+o.nom+' » a encore '+stock+' pièce(s) en stock. Elles ne seront plus proposées à la vente. Archiver quand même ?')) return;
+  }
+  try{
+    await api('PATCH','objets_vente',{archive:archiver,date_archivage:archiver?new Date().toISOString().slice(0,10):null},'?id=eq.'+id);
+    logAction('modification','objet',id,(archiver?'Archivé : ':'Restauré : ')+o.nom);
+    await loadObjets();
+    toast(archiver?'Produit archivé ✓':'Produit remis au catalogue ✓','success');
+  }catch(err){
+    toast(/archiv/i.test(err.message)?'Colonnes d\'archivage absentes : exécutez le script SQL dans Supabase':'Erreur : '+err.message,'error');
+  }
+}
 
 async function loadObjets(){
   try{
@@ -2904,6 +2950,15 @@ async function loadObjets(){
 function renderObjets(data,stocksCouleur){
   var tbody=document.getElementById('tbody-objets');
   stocksCouleur=stocksCouleur||[];
+  _objStocks=stocksCouleur;
+  var nbArchives=data.filter(function(r){return r.archive;}).length;
+  if(!nbArchives) _objVueArchives=false;
+  data=data.filter(function(r){return !!r.archive===_objVueArchives;});
+  var btnArch=document.getElementById('btn-obj-archives');
+  btnArch.style.display=nbArchives?'':'none';
+  btnArch.textContent=_objVueArchives?'← Catalogue':'📥 Archivés ('+nbArchives+')';
+  document.getElementById('btn-add-objet').style.display=_objVueArchives?'none':'';
+  document.getElementById('title-objets').textContent=_objVueArchives?'Produits archivés':'Objets à vendre';
   document.getElementById('count-objets').textContent=data.length;
   document.getElementById('stat-obj-total').textContent=data.length;
   document.getElementById('stat-obj-multi').textContent=data.filter(function(r){return r.multi_couleur;}).length;
@@ -2947,12 +3002,10 @@ function renderObjets(data,stocksCouleur){
         +'<div class="m-card-top">'
           +'<div style="min-width:0">'
             +'<div class="m-card-name">'+esc(r.nom||'—')+'</div>'
-            +'<div class="m-card-sub">'+esc(r.categorie||'—')+(r.temps_total?' · ⏱️ '+esc(r.temps_total):'')+'</div>'
+            +'<div class="m-card-sub">'+esc(r.categorie||'—')+(r.temps_total?' · ⏱️ '+esc(r.temps_total):'')+'</div>'+objetArchiveNote(r)
           +'</div>'
           +'<div style="display:flex;gap:5px;flex-shrink:0">'
-            +'<button class="btn btn-sm" style="background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none;padding:6px 10px" onclick="openStockCouleur(\''+r.id+'\')" title="Stock couleurs">🎨</button>'
-            +'<button class="btn btn-warning btn-sm" onclick="openEditObjet(\''+r.id+'\')">✏️</button>'
-            +'<button class="btn btn-danger btn-sm" onclick="deleteRow(\'objets_vente\',\''+r.id+'\',loadObjets)">✕</button>'
+            +objetActions(r)
           +'</div>'
         +'</div>'
         +(totalStock>0?'<div class="m-card-badges"><span class="badge badge-yes" style="font-family:var(--font-mono)">'+totalStock+' en stock</span></div>':'')
@@ -2963,17 +3016,13 @@ function renderObjets(data,stocksCouleur){
 }
 
 function buildObjetRows(r,entries){
-  var actions='<div style="display:flex;gap:6px">'
-    +'<button class="btn btn-sm" style="background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none" onclick="openStockCouleur(\''+r.id+'\')" title="Stock par couleur">🎨</button>'
-    +'<button class="btn btn-warning btn-sm" onclick="openEditObjet(\''+r.id+'\')">✏️</button>'
-    +'<button class="btn btn-danger btn-sm" onclick="deleteRow(\'objets_vente\',\''+r.id+'\',loadObjets)">✕</button>'
-    +'</div>';
+  var actions='<div style="display:flex;gap:6px">'+objetActions(r)+'</div>';
   // Aucune entrée couleur → ligne de repli avec stock global
   if(!entries||!entries.length){
     var stock=r.stock!=null?r.stock:0;
     var couleur=r.couleur_principale||'—';
     return '<tr style="border-top:2px solid var(--border)">'
-      +'<td><strong>'+esc(r.nom||'—')+'</strong></td>'
+      +'<td><strong>'+esc(r.nom||'—')+'</strong>'+objetArchiveNote(r)+'</td>'
       +'<td>'+esc(r.categorie||'—')+'</td>'
       +'<td style="font-size:12px;color:var(--text3)">'+esc(r.nom_produit_principal||'Produit principal')+'</td>'
       +'<td><span class="color-dot" style="background:'+colorHex(couleur)+'"></span>'+esc(couleur)+'</td>'
@@ -2996,7 +3045,7 @@ function buildObjetRows(r,entries){
     if(idx===0){
       // Première ligne du groupe — rowspan sur Nom, Catégorie, Temps, Actions
       return '<tr style="border-top:2px solid var(--border)">'
-        +'<td rowspan="'+n+'"><strong>'+esc(r.nom||'—')+'</strong></td>'
+        +'<td rowspan="'+n+'"><strong>'+esc(r.nom||'—')+'</strong>'+objetArchiveNote(r)+'</td>'
         +'<td rowspan="'+n+'">'+esc(r.categorie||'—')+'</td>'
         +'<td style="font-size:12px;color:var(--text3)">'+esc(module)+'</td>'
         +'<td>'+couleurCell+'</td>'
@@ -3094,7 +3143,7 @@ async function saveObjet(e){
     }
     if(editId){await api('PATCH','objets_vente',body,'?id=eq.'+editId);toast('Objet modifié ✓','success');
       logAction('modification','objet',editId,body.nom+(body.categorie?' ('+body.categorie+')':''));}
-    else{var no=await api('POST','objets_vente',body);toast('Objet ajouté ✓','success');
+    else{var no=await api('POST','objets_vente',body);_objVueArchives=false;toast('Objet ajouté ✓','success');
       logAction('ajout','objet',no&&no[0]&&no[0].id,body.nom+(body.categorie?' ('+body.categorie+')':''));}
     closeModal('modal-objet'); form.reset();
     await loadObjets();
@@ -3417,12 +3466,13 @@ async function openAddVente(){
   var sel=document.getElementById('vente-objet-id');
   sel.innerHTML='<option value="">— Choisir un objet ou un module —</option>';
   // Toujours recharger avec toutes les données de pièces
-  var od=await api('GET','objets_vente',null,'?select=id,nom,stock,piece_1_nom,piece_1_stock,piece_2_nom,piece_2_stock,piece_3_nom,piece_3_stock,piece_4_nom,piece_4_stock,piece_5_nom,piece_5_stock,piece_6_nom,piece_6_stock&order=nom');
+  var od=await api('GET','objets_vente',null,'?order=nom');
   objets=od||[];
   // --- Groupe : Objets complets ---
   var grpObj=document.createElement('optgroup');
   grpObj.label='📦 Objets complets';
   objets.forEach(function(o){
+    if(o.archive) return;
     var opt=document.createElement('option');
     opt.value=o.id+'|0';
     opt.textContent=o.nom+(o.stock!=null?' (stock: '+o.stock+')':'');
@@ -3437,6 +3487,7 @@ async function openAddVente(){
   grpMod.label='🧩 Modules individuels';
   var hasModules=false;
   objets.forEach(function(o){
+    if(o.archive) return;
     for(var i=1;i<=6;i++){
       var nomPiece=o['piece_'+i+'_nom'];
       var stockPiece=o['piece_'+i+'_stock'];
@@ -3536,7 +3587,7 @@ var calculsData=[];
 async function loadCalculsPrix(){
   try{
     // Charger objets si besoin (pour lookup nom côté client, pas de FK join)
-    if(!objets||!objets.length){var od=await api('GET','objets_vente',null,'?select=id,nom&order=nom');objets=od||[];}
+    if(!objets||!objets.length){var od=await api('GET','objets_vente',null,'?order=nom');objets=od||[];}
     var data=await api('GET','calculs_prix',null,'?select=*&order=created_at.desc');
     calculsData=data||[];
     renderCalculsPrix(calculsData);
@@ -3702,7 +3753,7 @@ async function openAddCalculPrix(){
   var sel=document.getElementById('sel-calc-objet');
   sel.innerHTML='<option value="">— Choisir un objet —</option>';
   if(!objets.length){var od=await api('GET','objets_vente',null,'?order=nom');objets=od||[];}
-  objets.forEach(function(o){var opt=document.createElement('option');opt.value=o.id;opt.textContent=o.nom;sel.appendChild(opt);});
+  objets.forEach(function(o){if(o.archive) return;var opt=document.createElement('option');opt.value=o.id;opt.textContent=o.nom;sel.appendChild(opt);});
   openModal('modal-calculprix');
   }catch(err){toast('Erreur ouverture formulaire : '+err.message,'error');}
 }
@@ -4068,6 +4119,9 @@ async function openEditCalculPrix(id){
     document.getElementById('modal-calc-title').textContent='✏️ MODIFIER CALCUL';
     var ndEl=document.getElementById('calc-nom-detail'); if(ndEl) ndEl.value=r.nom_detail||'';
     var form=document.getElementById('form-calculprix');
+    // Un calcul existant garde son produit, même archivé
+    var lie=objets.find(function(o){return o.id===r.objet_id;});
+    if(lie&&lie.archive){var optA=document.createElement('option');optA.value=lie.id;optA.textContent=lie.nom+' (archivé)';form.objet_id.appendChild(optA);}
     form.objet_id.value=r.objet_id||'';
     onObjetChange(); // crée les cases cochées par défaut
 
@@ -4197,7 +4251,7 @@ async function loadRapportProduits(){
   var el=document.getElementById('rapport-prod-content');
   if(el) el.innerHTML='<div class="loading"><span class="spinner"></span></div>';
   try{
-    var produits=await api('GET','objets_vente',null,'?order=nom');
+    var produits=(await api('GET','objets_vente',null,'?order=nom')||[]).filter(function(p){return !p.archive;});
     var couleurs=await api('GET','objets_stock_couleur',null,'?order=piece_index,couleur');
     var couleursMap={};
     (couleurs||[]).forEach(function(c){
