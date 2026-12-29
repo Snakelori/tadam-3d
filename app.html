@@ -548,7 +548,6 @@
     header{background:var(--bg2);box-shadow:none;}
     [data-theme="dark"] header{background:var(--bg2);}
     .header-left{display:flex;align-items:center;gap:10px;}
-    .trial-chip{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(245,158,11,0.16);color:var(--text);white-space:nowrap;}
     .btn-primary,.btn-primary:hover{background:var(--accent);box-shadow:none;}
 
     nav,[data-theme="dark"] nav{position:fixed;top:56px;left:0;bottom:0;width:200px;flex-direction:column;align-items:stretch;gap:2px;padding:16px 10px;background:var(--bg2);border:0;border-right:1px solid var(--border);box-shadow:none;z-index:50;}
@@ -771,7 +770,7 @@
 <!-- APP -->
 <div id="app-screen">
   <header>
-    <div class="header-left"><button class="mobile-menu-btn" id="btn-mobile-menu" onclick="toggleDrawer()" title="Menu" aria-label="Ouvrir le menu">☰</button><img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo"><span class="trial-chip" title="Cette version utilise les mêmes données que l'application en ligne">Essai · données réelles</span></div>
+    <div class="header-left"><button class="mobile-menu-btn" id="btn-mobile-menu" onclick="toggleDrawer()" title="Menu" aria-label="Ouvrir le menu">☰</button><img src="Logo_officiel_TADAM-3D_V1.png" alt="TADAM-3D" class="logo"></div>
     <div class="header-right">
       <div class="header-status"><div class="dot" id="status-dot"></div><span id="status-text">Connecté</span></div>
       <span class="user-info" id="user-email"></span>
@@ -1844,7 +1843,7 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='3.1.0-essai';
+var APP_VERSION='3.1.0';
 var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
