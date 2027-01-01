@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Tadam-3D">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script><!-- SheetJS 0.20.3, cdn.sheetjs.com -->
   <style>
     /* ═══════════════════════════════
        MINIMAL PRO — TADAM-3D
@@ -1843,7 +1843,7 @@
 
 <script>
 /* ═══ VERSIONING ═══ */
-var APP_VERSION='3.1.0';
+var APP_VERSION='3.1.1';
 var APP_DATE='2026-12-27';
 var APP_CHANGELOG=[
   {v:'2.0.0', d:'2026-08-07', notes:['Migration vers version Web pure (fin de la version Electron)','Librairie XLSX chargée via CDN','Police et zoom natifs — plus de sur-agrandissement']},
@@ -2084,7 +2084,10 @@ function renderList(containerId, data, table, reloadFn){
   var el=document.getElementById(containerId);
   if(!data.length){el.innerHTML='<div style="color:var(--text3);font-size:13px;padding:8px 0">Aucun élément</div>';return;}
   el.innerHTML=data.map(function(item){
-    return '<div class="list-item" id="item-row-'+item.id+'"><span class="list-item-name" id="item-name-'+item.id+'">'+esc(item.nom)+'</span><div class="list-item-actions"><button class="btn btn-warning btn-sm" onclick="openEditItem(\''+item.id+'\',\''+esc(item.nom)+'\',\''+table+'\',\''+reloadFn+'\')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteItem(\''+table+'\','+item.id+',\''+reloadFn+'\')">✕</button></div></div>';
+    var infos=' data-id="'+esc(item.id)+'" data-nom="'+esc(item.nom)+'" data-table="'+table+'" data-reload="'+reloadFn+'"';
+    return '<div class="list-item" id="item-row-'+item.id+'"><span class="list-item-name" id="item-name-'+item.id+'">'+esc(item.nom)+'</span><div class="list-item-actions">'
+      +'<button class="btn btn-warning btn-sm"'+infos+' onclick="openEditItem(this.dataset.id,this.dataset.nom,this.dataset.table,this.dataset.reload)">✏️</button>'
+      +'<button class="btn btn-danger btn-sm"'+infos+' onclick="deleteItem(this.dataset.table,this.dataset.id,this.dataset.reload)">✕</button></div></div>';
   }).join('');
 }
 
@@ -4014,8 +4017,8 @@ function renderPieceStockSection(piece,stocks,coulList){
     html+='<div class="sc-rows">';
     stocks.forEach(function(s){
       var imgSection=s.image_url
-        ?'<img class="sc-img-thumb" src="'+esc(s.image_url)+'" onclick="previewImage(\''+esc(s.image_url)+'\')" title="Voir l\'image">'
-         +'<button class="sc-img-btn del" onclick="deleteImageStockCouleur(\''+s.id+'\','+piece.index+',\''+esc(s.image_url)+'\')" title="Supprimer l\'image">🗑</button>'
+        ?'<img class="sc-img-thumb" src="'+esc(s.image_url)+'" onclick="previewImage(this.getAttribute(\'src\'))" title="Voir l\'image">'
+         +'<button class="sc-img-btn del" data-url="'+esc(s.image_url)+'" onclick="deleteImageStockCouleur(\''+s.id+'\','+piece.index+',this.dataset.url)" title="Supprimer l\'image">🗑</button>'
         :'<button class="sc-img-btn" onclick="uploadImageStockCouleur(\''+s.id+'\','+piece.index+')" title="Ajouter une image">📷</button>';
       html+='<div class="sc-row">';
       html+='<span class="color-dot" style="background:'+colorHex(s.couleur)+'"></span>';
